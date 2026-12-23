@@ -496,8 +496,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 scripts/saqr-posture_check_test.py
-      - run: python3 scripts/saqr-test_saqr-xbow_bench.py
-      - run: python3 -m unittest discover -s scripts -p 'saqr-test_saqr-assessment_waf_check.py' -v
+      - run: python3 scripts/saqr-test_xbow_bench.py
+      - run: python3 -m unittest discover -s scripts -p 'saqr-test_assessment_waf_check.py' -v
       - run: python3 -m unittest discover -s scripts/benchmark -p 'saqr-test_*.py' -v
       - run: python3 -m unittest discover -s skills/api-recon/scripts -p 'saqr-test_*.py' -v
       - run: python3 -m unittest discover -s scripts/submission_review -p 'saqr-test_*.py' -v
