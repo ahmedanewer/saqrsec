@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/norma/llm"
+	"github.com/Autumn-27/saqrsec/db"
 )
 
 // roleInnerHooks stands for the hooks of the server: it records the calls that

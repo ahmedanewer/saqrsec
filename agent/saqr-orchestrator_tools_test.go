@@ -9,9 +9,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/norma/llm"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/Autumn-27/saqrsec/db"
 )
 
 // captureToolNamesProvider records the tool names offered to the model on its

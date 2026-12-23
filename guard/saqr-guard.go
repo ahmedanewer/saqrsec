@@ -19,8 +19,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/saqrsec/intercept"
 	"github.com/Autumn-27/norma/hook"
+	"github.com/Autumn-27/saqrsec/intercept"
 )
 
 // AuditEntry records one gated tool call.

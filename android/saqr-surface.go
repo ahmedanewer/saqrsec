@@ -50,7 +50,7 @@ type AppInfo struct {
 	Label              string `json:"label,omitempty"`
 	Debuggable         *bool  `json:"debuggable,omitempty"`
 	AllowBackup        *bool  `json:"allow_backup,omitempty"`
-	UsesClesaqrsect      *bool  `json:"uses_clesaqrsect_traffic,omitempty"`
+	UsesClesaqrsect    *bool  `json:"uses_clesaqrsect_traffic,omitempty"`
 	TestOnly           *bool  `json:"test_only,omitempty"`
 	NetworkSecurityRef string `json:"network_security_config_ref,omitempty"`
 
@@ -119,14 +119,14 @@ type Component struct {
 
 // DomainConfig is one <domain-config> in a network security configuration.
 type DomainConfig struct {
-	Domain    string `json:"domain"`
+	Domain      string `json:"domain"`
 	Clesaqrsect *bool  `json:"clesaqrsect,omitempty"`
 }
 
 // NetworkSecurityConfig summarizes one res/xml network security config.
 type NetworkSecurityConfig struct {
 	File                string         `json:"file"`
-	BaseClesaqrsect       *bool          `json:"base_clesaqrsect,omitempty"`
+	BaseClesaqrsect     *bool          `json:"base_clesaqrsect,omitempty"`
 	TrustUserCerts      bool           `json:"trust_user_certs,omitempty"`
 	DebugTrustUserCerts bool           `json:"debug_trust_user_certs,omitempty"`
 	Domains             []DomainConfig `json:"domains,omitempty"`

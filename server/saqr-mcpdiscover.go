@@ -6,11 +6,11 @@ import (
 	"log"
 	"time"
 
+	"github.com/Autumn-27/norma/mcp"
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/agent"
 	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/saqrsec/mcphttp"
-	"github.com/Autumn-27/norma/mcp"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 // mcpClient is the shared surface of a connected MCP server (stdio, Streamable HTTP,

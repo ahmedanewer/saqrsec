@@ -26,12 +26,12 @@ func TestIsPaceMarker(t *testing.T) {
 	enc := func(s string) string { return base64.StdEncoding.EncodeToString([]byte(s)) }
 	for v, want := range map[string]bool{
 		"Basic " + enc("saqrsec-pace:saqrsec-pace"):  true,
-		"basic " + enc("saqrsec-pace:x"):           true,
-		"Basic " + enc("user:pass"):              false,
+		"basic " + enc("saqrsec-pace:x"):             true,
+		"Basic " + enc("user:pass"):                  false,
 		"Bearer " + enc("saqrsec-pace:saqrsec-pace"): false,
-		"Basic !!!":                              false,
-		"Basic":                                  false,
-		"":                                       false,
+		"Basic !!!": false,
+		"Basic":     false,
+		"":          false,
 	} {
 		if got := IsPaceMarker(v); got != want {
 			t.Errorf("IsPaceMarker(%q) = %v, want %v", v, got, want)

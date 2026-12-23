@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/norma/llm"
+	"github.com/Autumn-27/saqrsec/db"
 )
 
 type dreamerFixtureProvider struct {

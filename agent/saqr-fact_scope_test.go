@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/saqrsec/db"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/Autumn-27/saqrsec/db"
 )
 
 func TestRecordFactObservationScopeRoundTripAndNormalization(t *testing.T) {

@@ -16,9 +16,9 @@ import (
 
 func TestLoadMigrationsValidation(t *testing.T) {
 	ms, err := loadMigrations(fstest.MapFS{
-		"0010_b.sql": {Data: []byte("SELECT 10;")},
-		"0002_a.sql": {Data: []byte("SELECT 2;")},
-		"saqr-README.md":  {Data: []byte("not a migration")},
+		"0010_b.sql":     {Data: []byte("SELECT 10;")},
+		"0002_a.sql":     {Data: []byte("SELECT 2;")},
+		"saqr-README.md": {Data: []byte("not a migration")},
 	})
 	if err != nil {
 		t.Fatal(err)

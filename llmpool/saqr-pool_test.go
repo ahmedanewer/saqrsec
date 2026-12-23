@@ -14,8 +14,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/saqrsec/agent"
 	"github.com/Autumn-27/norma/llm"
+	"github.com/Autumn-27/saqrsec/agent"
 )
 
 // fakeProv is a scripted provider: script[i] is what the i-th call yields —

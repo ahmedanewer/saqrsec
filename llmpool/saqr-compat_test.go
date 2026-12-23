@@ -6,8 +6,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Autumn-27/saqrsec/llmpolicy"
 	"github.com/Autumn-27/norma/llm"
+	"github.com/Autumn-27/saqrsec/llmpolicy"
 )
 
 type compatFakeProvider struct {

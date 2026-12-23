@@ -14,12 +14,12 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/Autumn-27/norma/harness"
+	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/saqrsec/agent"
 	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/saqrsec/intercept"
 	"github.com/Autumn-27/saqrsec/sandbox"
-	"github.com/Autumn-27/norma/harness"
-	"github.com/Autumn-27/norma/llm"
 	"github.com/jackc/pgx/v5/pgconn"
 )
 

@@ -9,13 +9,13 @@ import (
 	"sync/atomic"
 	"testing"
 
+	"github.com/Autumn-27/norma/llm"
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/agent"
 	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/saqrsec/guard"
 	"github.com/Autumn-27/saqrsec/intercept"
 	"github.com/Autumn-27/saqrsec/sandbox"
-	"github.com/Autumn-27/norma/llm"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 func TestRuntimeScriptTargetsThroughCustomHandlers(t *testing.T) {

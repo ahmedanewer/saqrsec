@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/saqrsec/intercept"
 	"github.com/Autumn-27/saqrsec/traffic"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 // The gate wired into the server: the exemption API, the exemptions derived

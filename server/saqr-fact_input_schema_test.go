@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/saqrsec/agent"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/Autumn-27/saqrsec/agent"
 )
 
 func TestRecordFactInputSchemaUpgrade(t *testing.T) {

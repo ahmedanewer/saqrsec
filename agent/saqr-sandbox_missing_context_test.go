@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/saqrsec/sandbox"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/Autumn-27/saqrsec/sandbox"
 )
 
 // TestExecInSandboxMissingContextIsNotRunnerUnavailable covers the error-

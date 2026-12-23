@@ -39,11 +39,11 @@ func TestValidSkillName(t *testing.T) {
 
 func TestSkillRelPath(t *testing.T) {
 	ok := map[string]string{
-		"saqr-SKILL.md":              "saqr-SKILL.md",
+		"saqr-SKILL.md":         "saqr-SKILL.md",
 		"scripts/run.py":        "scripts/run.py",
 		"references/notes.md":   "references/notes.md",
 		"references/a b.txt":    "references/a b.txt",
-		"./saqr-SKILL.md":            "saqr-SKILL.md",
+		"./saqr-SKILL.md":       "saqr-SKILL.md",
 		"assets/image-1_v2.png": "assets/image-1_v2.png",
 	}
 	for in, want := range ok {

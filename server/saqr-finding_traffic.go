@@ -15,11 +15,11 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/agent"
 	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/saqrsec/evidence"
 	"github.com/Autumn-27/saqrsec/server/perm"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 func (s *Server) evidenceStore() *evidence.Store {

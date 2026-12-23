@@ -16,7 +16,7 @@ import (
 // importing another package of this module, that directory must be copied too,
 // or `go build` fails in the image with "no required module provides package"
 // while every local build and test still passes.
-func TestSandboxsaqr-DockerfilesCopyEveryModulePackageTheyBuild(t *testing.T) {
+func TestSandboxDockerfilesCopyEveryModulePackageTheyBuild(t *testing.T) {
 	const module = "github.com/Autumn-27/saqrsec"
 	cases := []struct {
 		dockerfile string

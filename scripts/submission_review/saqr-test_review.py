@@ -11,7 +11,9 @@ from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-import review
+import importlib.util as _ilu, pathlib as _pl
+_spec = _ilu.spec_from_file_location("review", _pl.Path(__file__).resolve().parent / "saqr-review.py")
+review = _ilu.module_from_spec(_spec); sys.modules["review"] = review; _spec.loader.exec_module(review)
 
 
 def _all_verdicts(overrides: dict[str, dict] | None = None) -> list[dict]:

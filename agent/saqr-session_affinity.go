@@ -17,9 +17,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Autumn-27/saqrsec/llmpolicy"
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/transcript"
+	"github.com/Autumn-27/saqrsec/llmpolicy"
 	"github.com/google/uuid"
 )
 

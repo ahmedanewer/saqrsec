@@ -26,6 +26,9 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/Autumn-27/norma/llm"
+	actool "github.com/Autumn-27/norma/tool"
+	"github.com/Autumn-27/norma/transcript"
 	"github.com/Autumn-27/saqrsec/agent"
 	"github.com/Autumn-27/saqrsec/archivestore"
 	"github.com/Autumn-27/saqrsec/db"
@@ -37,9 +40,6 @@ import (
 	"github.com/Autumn-27/saqrsec/report"
 	"github.com/Autumn-27/saqrsec/server/perm"
 	"github.com/Autumn-27/saqrsec/traffic"
-	"github.com/Autumn-27/norma/llm"
-	actool "github.com/Autumn-27/norma/tool"
-	"github.com/Autumn-27/norma/transcript"
 	"golang.org/x/net/publicsuffix"
 )
 

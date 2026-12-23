@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/saqrsec/sandbox"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 // The health columns must reflect the outcome of every connect attempt and

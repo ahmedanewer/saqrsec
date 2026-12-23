@@ -7,10 +7,10 @@ import (
 	"sync"
 	"time"
 
+	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/saqrsec/agent"
 	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/saqrsec/llmpool"
-	"github.com/Autumn-27/norma/llm"
 )
 
 // Server-side wiring for LLM pooling (failover). Design: docs/llm-polling-design.md:

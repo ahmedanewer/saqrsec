@@ -710,7 +710,9 @@ func (c *checker) variations(reqs []recorded) {
 	w("hostAliases", func(p *corev1.Pod) {
 		p.Spec.HostAliases = []corev1.HostAlias{{IP: "10.0.0.1", Hostnames: []string{"example.com"}}}
 	})
-	w("pull secret", func(p *corev1.Pod) { p.Spec.ImagePullSecrets = []corev1.LocalObjectReference{{Name: "saqrsec-secrets"}} })
+	w("pull secret", func(p *corev1.Pod) {
+		p.Spec.ImagePullSecrets = []corev1.LocalObjectReference{{Name: "saqrsec-secrets"}}
+	})
 	w("owner reference", func(p *corev1.Pod) {
 		p.OwnerReferences = []metav1.OwnerReference{{APIVersion: "v1", Kind: "Secret", Name: "saqrsec-secrets", UID: "1"}}
 	})

@@ -14,10 +14,10 @@ import (
 	"testing/synctest"
 	"time"
 
+	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/saqrsec/agent"
 	pgdb "github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/saqrsec/llmrec"
-	"github.com/Autumn-27/norma/llm"
 )
 
 func clearBudgetEnv(t *testing.T) {

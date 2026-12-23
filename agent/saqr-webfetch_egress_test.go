@@ -6,9 +6,9 @@ import (
 	"sync/atomic"
 	"testing"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/egress"
 	"github.com/Autumn-27/saqrsec/intercept"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 // pinNoiseOff runs t with the off noise profile, whatever SAQRSEC_NOISE_PROFILE says.

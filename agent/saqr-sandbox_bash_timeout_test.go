@@ -7,8 +7,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Autumn-27/saqrsec/sandbox"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/Autumn-27/saqrsec/sandbox"
 )
 
 // timeoutRecordingRunner keeps the timeout of every exec it is asked to run.

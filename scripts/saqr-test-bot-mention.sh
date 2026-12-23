@@ -73,14 +73,14 @@ log=$(printf '%0100d' 0)
 check ping "the same comment, one character too long for it" "$fits" $'[code block left out]\n@saqrsec-bot why?' $((${#fits} + 9))
 check ping "question after a long log" $'```\n'"$(printf '%09000d' 0)"$'\n```\n@saqrsec-bot what caused this?' $'[code block left out]\n@saqrsec-bot what caused this?'
 check ping "mention last, below a long quote and two long logs" "> $log"$'\n'"> $log"$'\n\n```\n'"$log"$'\n```\nthen\n```\n'"$log"$'\n```\nWhere is the proxy configured? cc @saqrsec-bot' $'[quoted text left out]\n\n[code block left out]\nthen\n[code block left out]\nWhere is the proxy configured? cc @saqrsec-bot' 240
-check ping "question after a long log that is not in a code block" "$log"$'\n@saqrsec-bot what caused this?' "[...]${log:0:26}"$'\n@saqrsec-bot what caused this?' 120
-check ping "long text after the mention" "@saqrsec-bot $log" "@saqrsec-bot ${log:0:24}[...]" 80
-check ping "long text on both sides of the mention" "$log@saqrsec-bot$log" "[...]${log:0:5}@saqrsec-bot${log:0:15}[...]" 80
-check ping "mention after a code span in a long comment" "\`$log\` and $log @saqrsec-bot why?" "[...]${log:0:19} @saqrsec-bot why?" 80
-check ping "second mention on a later line of a long comment" "$log@saqrsec-bot what?"$'\ncc @saqrsec-bot' "[...]${log:0:25}@saqrsec-bot what?"$'\ncc @saqrsec-bot' 120
-check ping "separator character in a long comment" $'a\037b @saqrsec-bot '"$log" "ab @saqrsec-bot ${log:0:21}[...]" 80
-check ping "backslashes in a long comment" '@saqrsec-bot see C:\tmp\new '"$log" '@saqrsec-bot see C:\tmp\new '"${log:0:9}[...]" 80
-check ping "long comment whose own words take exactly half the input" $'```\n'"$log"$'\n```\n@saqrsec-bot why now' $'[code block left out]\n@saqrsec-bot why now' 80
+check ping "question after a long log that is not in a code block" "$log"$'\n@saqrsec-bot what caused this?' "[...]${log:0:24}"$'\n@saqrsec-bot what caused this?' 120
+check ping "long text after the mention" "@saqrsec-bot $log" "@saqrsec-bot ${log:0:22}[...]" 80
+check ping "long text on both sides of the mention" "$log@saqrsec-bot$log" "[...]${log:0:3}@saqrsec-bot${log:0:15}[...]" 80
+check ping "mention after a code span in a long comment" "\`$log\` and $log @saqrsec-bot why?" "[...]${log:0:17} @saqrsec-bot why?" 80
+check ping "second mention on a later line of a long comment" "$log@saqrsec-bot what?"$'\ncc @saqrsec-bot' "[...]${log:0:21}@saqrsec-bot what?"$'\ncc @saqrsec-bot' 120
+check ping "separator character in a long comment" $'a\037b @saqrsec-bot '"$log" "ab @saqrsec-bot ${log:0:19}[...]" 80
+check ping "backslashes in a long comment" '@saqrsec-bot see C:\tmp\new '"$log" '@saqrsec-bot see C:\tmp\new '"${log:0:7}[...]" 80
+check ping "long comment whose own words take exactly half the input" $'```\n'"$log"$'\n```\n@saqrsec-bot why now' $'[code block left out]\n@saqrsec-bot why now' 84
 
 # The commenter does not: the string is there, but not in their words.
 check skip "no mention" 'Thanks, that fixed it.'

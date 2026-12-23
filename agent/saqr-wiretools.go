@@ -10,12 +10,12 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/Autumn-27/norma/permission"
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/guard"
 	"github.com/Autumn-27/saqrsec/intercept"
 	"github.com/Autumn-27/saqrsec/traffic"
 	"github.com/Autumn-27/saqrsec/wire"
-	"github.com/Autumn-27/norma/permission"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 // WireRecorder stores a raw HTTP exchange in the task traffic store.

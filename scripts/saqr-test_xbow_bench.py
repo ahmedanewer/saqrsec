@@ -11,7 +11,11 @@ import tempfile
 import threading
 import unittest
 
-import xbow_bench
+import importlib.util as _ilu, pathlib as _pl, sys as _sys
+def _load_sibling(_name, _file):
+    _spec = _ilu.spec_from_file_location(_name, _pl.Path(__file__).resolve().parent / _file)
+    _mod = _ilu.module_from_spec(_spec); _sys.modules[_name] = _mod; _spec.loader.exec_module(_mod); return _mod
+xbow_bench = _load_sibling("xbow_bench", "saqr-xbow_bench.py")
 
 # Mirrors server/saqr-goal_gate.go: goal must be >= 80 chars and name a target URL/host/IP.
 _GOAL_TARGET_RE = re.compile(r"(?i)(\bhttps?://\S+|\blocalhost:[0-9]+\b|\b\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?\b)")

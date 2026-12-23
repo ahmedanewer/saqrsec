@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/landlock"
 	"github.com/Autumn-27/saqrsec/sandbox"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 type fakeShellRunner struct {

@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"testing"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/agent"
 	"github.com/Autumn-27/saqrsec/db"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 // In required mode a run with no task sandbox (a standalone chat, #805) is not

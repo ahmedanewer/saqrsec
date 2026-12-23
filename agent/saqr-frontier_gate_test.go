@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/saqrsec/traffic"
-	"github.com/Autumn-27/norma/llm"
 )
 
 func TestDebriefFalsifiedClaimsPropagateVerifiedScopesWithoutSecrets(t *testing.T) {

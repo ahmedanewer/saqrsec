@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/Autumn-27/saqrsec/sandbox"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/Autumn-27/saqrsec/sandbox"
 )
 
 type instantBashRunner struct{ *blockingBashRunner }

@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/landlock"
 	"github.com/Autumn-27/saqrsec/sandbox"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 // TestFormatSandboxScriptOutputKeepsTheWarningVisible is the script path's half

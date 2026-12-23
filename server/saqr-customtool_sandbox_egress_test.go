@@ -10,10 +10,10 @@ import (
 	"sync/atomic"
 	"testing"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/agent"
 	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/saqrsec/sandbox"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 // sandboxRequired puts the process in SAQRSEC_SANDBOX=required mode for one test.

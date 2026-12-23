@@ -131,12 +131,12 @@ for set in "${SETS[@]}"; do
 done
 # A Service IP outside both CIDR lists: the backend adds it to SAQRSEC_NEVER_CIDRS
 # and the policies refuse its egress proxy pods (fail closed).
-"$OUT/chartcheck" env "$OUT/minimal-1.31.0.yaml" saqrsec 192.0.2.10 >"$OUT/req/minimal+svcout-env.json"
+"$OUT/chartcheck" env "$OUT/saqr-minimal-1.31.0.yaml" saqrsec 192.0.2.10 >"$OUT/req/saqr-minimal+svcout-env.json"
 (cd "$ROOT" && SAQRSEC_CHART_CHECK_DIR=$OUT/req go test ./sandbox -run '^TestKubeChartRequests$' -count=1 -v) >"$OUT/requests.log" 2>&1 || true
 if ! grep -q '^--- PASS: TestKubeChartRequests ' "$OUT/requests.log"; then
 	fail "TestKubeChartRequests did not pass: $(tail -20 "$OUT/requests.log")"
 fi
-for set in "${SETS[@]}" minimal+svcout; do
+for set in "${SETS[@]}" saqr-minimal+svcout; do
 	flag=()
 	if [[ $set == *+svcout ]]; then flag=(-svcout); fi
 	if "$OUT/chartcheck" check "${flag[@]}" "$OUT/${set%+svcout}-1.31.0.yaml" "$VALUES/${set%+svcout}.yaml" "$OUT/req/$set-requests.json" >"$OUT/check-$set.log" 2>&1; then

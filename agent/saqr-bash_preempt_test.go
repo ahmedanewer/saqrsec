@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/sandbox"
 	"github.com/Autumn-27/saqrsec/traffic"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 type blockingBashRunner struct {

@@ -15,10 +15,10 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/saqrsec/agent"
 	"github.com/Autumn-27/saqrsec/chatbridge"
 	"github.com/Autumn-27/saqrsec/db"
-	"github.com/Autumn-27/norma/llm"
 )
 
 // A single process-wide worker bounds optional work independently of task

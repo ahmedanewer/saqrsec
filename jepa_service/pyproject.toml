@@ -33,4 +33,5 @@ packages = ["src/jepa_service"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+python_files = ["saqr-test_*.py", "test_*.py"]
 pythonpath = ["src"]

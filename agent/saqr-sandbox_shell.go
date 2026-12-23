@@ -17,10 +17,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Autumn-27/saqrsec/landlock"
-	"github.com/Autumn-27/saqrsec/sandbox"
 	"github.com/Autumn-27/norma/permission"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/Autumn-27/saqrsec/landlock"
+	"github.com/Autumn-27/saqrsec/sandbox"
 )
 
 // SandboxInteractiveShellEnv opts a deployment into tmux-backed interactive

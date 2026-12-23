@@ -18,10 +18,10 @@ import (
 	"sync/atomic"
 	"time"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/intercept"
 	"github.com/Autumn-27/saqrsec/landlock"
 	"github.com/Autumn-27/saqrsec/sandbox"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 // SandboxRunner is the minimal execution interface the agent package needs from

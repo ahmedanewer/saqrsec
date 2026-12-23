@@ -7,9 +7,9 @@ import (
 	"log"
 	"strconv"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/agent"
 	"github.com/Autumn-27/saqrsec/oob"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 type oobLink struct {

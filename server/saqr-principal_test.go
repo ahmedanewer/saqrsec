@@ -26,11 +26,11 @@ import (
 // in-memory store or on PostgreSQL, and the store changes the table tests
 // need.
 type principalFixture struct {
-	s            *Server
+	s              *Server
 	saqrsec, alice *db.User
-	expireRow    func(t *testing.T, jti string)
-	disable      func(t *testing.T, u *db.User)
-	breakStore   func(t *testing.T) (restore func())
+	expireRow      func(t *testing.T, jti string)
+	disable        func(t *testing.T, u *db.User)
+	breakStore     func(t *testing.T) (restore func())
 }
 
 func memPrincipalFixture(t *testing.T) *principalFixture {

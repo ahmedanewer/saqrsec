@@ -12,7 +12,7 @@ import (
 // Every image the repository's saqr-Dockerfiles build from must be pinned by
 // digest (tag@sha256:...), so a rebuild runs the reviewed base and not
 // whatever the tag points to that day. Dependabot keeps the digests current.
-func Testsaqr-DockerfileBaseImagesArePinnedByDigest(t *testing.T) {
+func TestDockerfileBaseImagesArePinnedByDigest(t *testing.T) {
 	files, err := filepath.Glob(filepath.Join("..", "saqr-Dockerfile*"))
 	if err != nil {
 		t.Fatal(err)
@@ -68,7 +68,7 @@ func Testsaqr-DockerfileBaseImagesArePinnedByDigest(t *testing.T) {
 // saqr-Dockerfile.worker must install the same pinned ffuf release and SHA-256
 // checksums as the main saqr-Dockerfile, verify sha256sum before extracting, and
 // place the binary on /usr/local/bin/ffuf alongside /opt/wordlists.
-func TestWorkersaqr-DockerfilePinsFfufMatchingMainsaqr-Dockerfile(t *testing.T) {
+func TestWorkerDockerfilePinsFfufMatchingMainDockerfile(t *testing.T) {
 	parseArgs := func(path string) (string, map[string]string) {
 		raw, err := os.ReadFile(path)
 		if err != nil {

@@ -19,6 +19,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/agent"
 	"github.com/Autumn-27/saqrsec/config"
 	pgdb "github.com/Autumn-27/saqrsec/db"
@@ -30,7 +31,6 @@ import (
 	"github.com/Autumn-27/saqrsec/sandbox"
 	"github.com/Autumn-27/saqrsec/traffic"
 	"github.com/Autumn-27/saqrsec/traffic/rewrite"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 // Task is one engagement: a description + goal + its own exploration store,

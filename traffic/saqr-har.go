@@ -45,7 +45,7 @@ const (
 	DefaultHARMaxExportJSONBytes int64 = 31 << 20
 
 	maxHARImportErrors = 50
-	maxSaqrSecIDLen      = 128
+	maxSaqrSecIDLen    = 128
 )
 
 // ErrInvalidHAR marks a malformed or unsupported HAR document (mapped to HTTP 400).
@@ -82,12 +82,12 @@ type HARTimings struct {
 }
 
 type HAREntry struct {
-	StartedDateTime string      `json:"startedDateTime"`
-	Time            float64     `json:"time"`
-	Request         HARRequest  `json:"request"`
-	Response        HARResponse `json:"response"`
-	Cache           HARCache    `json:"cache"`
-	Timings         HARTimings  `json:"timings"`
+	StartedDateTime   string      `json:"startedDateTime"`
+	Time              float64     `json:"time"`
+	Request           HARRequest  `json:"request"`
+	Response          HARResponse `json:"response"`
+	Cache             HARCache    `json:"cache"`
+	Timings           HARTimings  `json:"timings"`
 	SaqrSecExchangeID string      `json:"_saqrsecExchangeId,omitempty"`
 }
 
@@ -816,12 +816,12 @@ func (t *Traffic) ExportHAR(f PageQuery, opts HARExportOptions) (HAR, HARExportM
 		}
 
 		entry := HAREntry{
-			StartedDateTime: time.Unix(r.ts, 0).UTC().Format(time.RFC3339),
-			Time:            0,
-			Request:         harReq,
-			Response:        harResp,
-			Cache:           HARCache{},
-			Timings:         HARTimings{Send: -1, Wait: -1, Receive: -1},
+			StartedDateTime:   time.Unix(r.ts, 0).UTC().Format(time.RFC3339),
+			Time:              0,
+			Request:           harReq,
+			Response:          harResp,
+			Cache:             HARCache{},
+			Timings:           HARTimings{Send: -1, Wait: -1, Receive: -1},
 			SaqrSecExchangeID: r.id,
 		}
 

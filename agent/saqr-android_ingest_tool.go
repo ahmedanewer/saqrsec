@@ -15,10 +15,10 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/saqrsec/android"
-	"github.com/Autumn-27/saqrsec/db"
 	acperm "github.com/Autumn-27/norma/permission"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/Autumn-27/saqrsec/android"
+	"github.com/Autumn-27/saqrsec/db"
 )
 
 const (

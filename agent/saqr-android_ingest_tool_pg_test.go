@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/saqrsec/android"
 	"github.com/Autumn-27/saqrsec/db"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 func manyAndroidSources() []string {

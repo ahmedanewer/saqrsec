@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/saqrsec/llmpolicy"
 	"github.com/Autumn-27/norma/llm"
+	"github.com/Autumn-27/saqrsec/llmpolicy"
 )
 
 // Member is one LLM profile in the chain, already built into a provider (wrapped
