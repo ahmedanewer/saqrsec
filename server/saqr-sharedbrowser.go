@@ -43,7 +43,7 @@ import (
 //     --remote-debugging-pipe on Unix so it binds no unauthenticated DevTools
 //     TCP port and writes no DevToolsActivePort file for agent Bash to read.
 //     Playwright MCP connects only through SAQRSEC's per-run token-authenticated
-//     CDP proxy (saqr-sharedbrowser_cdp_saqr-proxy.go).
+//     CDP proxy (saqr-sharedbrowser_cdp_proxy.go).
 //   - Browser profiles are isolated per task or per chat session under
 //     <data>/browser-profiles/<scope> so cookies and storage never leak across
 //     tasks or sessions.

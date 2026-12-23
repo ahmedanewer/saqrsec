@@ -11,7 +11,7 @@ import (
 	"golang.org/x/net/idna"
 )
 
-// Matching/enforcement layer for asset interception rules. saqr-asset_saqr-intercept.go only
+// Matching/enforcement layer for asset interception rules. saqr-asset_intercept.go only
 // stores rules; this file matches a target asset's domain/IP/URL candidates against
 // the enabled rules. Called by agent tools (add_intent, insert_assets) before
 // dispatching an intent / inserting assets; a hit means rejection.

@@ -49,7 +49,7 @@ func wireAgentAugment(pg *db.DB, skillDir string, hostTools func(context.Context
 	}
 	agent.SetToolAugment(func(ctx context.Context, agentKey string) ([]actool.CoreTool, agent.DeferredInfo, func()) {
 		ssrfGuidance := ssrfVerificationGuidance(pg)
-		// The run's identity for the shared browser's lease & profile isolation (saqr-sharedbrowser_saqr-guard.go).
+		// The run's identity for the shared browser's lease & profile isolation (saqr-sharedbrowser_guard.go).
 		browserRunInfo := agent.RunInfoFrom(ctx)
 		browserHolder, browserLabel := browserRunHolder(browserRunInfo, agentKey)
 		usedSharedBrowser := false

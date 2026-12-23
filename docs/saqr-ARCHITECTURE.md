@@ -11,12 +11,12 @@ SAQRSEC keeps two linked graphs, both in PostgreSQL (`db/saqr-schema.sql`):
 
 | Graph | Answers | Main tables | Code |
 | --- | --- | --- | --- |
-| **Asset graph** | *What exists?* | `companies`, `company_scope`, `assets`, `task_scope` | `db/saqr-assets.go`, `db/saqr-companies.go`, `db/saqr-company_scope.go`, `db/saqr-task_saqr-assets.go` |
-| **Exploration graph** | *What was tried, with what result and why?* | `explorations`, `exploration_nodes`, `activity`, `intent_*`, `coverage_*` | `db/saqr-exploration.go`, `db/saqr-coverage_ledger.go`, `db/saqr-finding_saqr-assets.go` |
+| **Asset graph** | *What exists?* | `companies`, `company_scope`, `assets`, `task_scope` | `db/saqr-assets.go`, `db/saqr-companies.go`, `db/saqr-company_scope.go`, `db/saqr-task_assets.go` |
+| **Exploration graph** | *What was tried, with what result and why?* | `explorations`, `exploration_nodes`, `activity`, `intent_*`, `coverage_*` | `db/saqr-exploration.go`, `db/saqr-coverage_ledger.go`, `db/saqr-finding_assets.go` |
 
-Anchors tie a finding to the assets that justify it (`db/saqr-finding_saqr-assets.go`). Traffic
+Anchors tie a finding to the assets that justify it (`db/saqr-finding_assets.go`). Traffic
 snapshots are archived separately and referenced from findings
-(`db/saqr-finding_saqr-traffic.go`, `db/saqr-finding_traffic_saqr-archive.go`, `traffic/saqr-archive.go`).
+(`db/saqr-finding_traffic.go`, `db/saqr-finding_traffic_archive.go`, `traffic/saqr-archive.go`).
 
 `db.Open` executes the idempotent `saqr-schema.sql` on every startup, then applies pending
 numbered migrations from `db/migrations/*.sql`, recording name + SHA-256 in
@@ -70,7 +70,7 @@ binary via `server/saqr-webui_embed.go` when built with `-tags embedui`.
    a proxy) always goes to the addresses it compared, whatever proxy is set.
 7. **Findings.** `addFinding` (`agent/saqr-tools.go`) records severity, class, confidence and
    asset references; `db/saqr-findings.go` dedups and keeps the status workflow. Evidence is
-   linked to captured traffic (`traffic/saqr-evidence.go`, `db/saqr-finding_saqr-traffic.go`).
+   linked to captured traffic (`traffic/saqr-evidence.go`, `db/saqr-finding_traffic.go`).
 8. **Completion.** `prove_goal` marks a goal met; the last met goal completes the task.
    `goal_met` is deliberately unbound by default because it bypasses per-goal proof.
 

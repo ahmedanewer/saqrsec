@@ -15,7 +15,7 @@
 // or about the finding itself.
 //
 // The package imports only the standard library so the command built from it
-// stays small. server/saqr-finding_evidence_saqr-verify_test.go holds it to the real
+// stays small. server/saqr-finding_evidence_verify_test.go holds it to the real
 // export writer and to db.TrafficSnapshotID.
 package exportverify
 

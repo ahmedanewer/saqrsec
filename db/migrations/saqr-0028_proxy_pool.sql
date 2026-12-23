@@ -7,7 +7,7 @@
 -- address is sealed at rest by db/saqr-secrets.go (AAD "proxy_pool.address"): it may
 -- carry user:pass. Because sealing is randomized, uniqueness is enforced on
 -- address_hash, an HMAC of the normalized address under a sub-key of the secret
--- key (db/saqr-proxy_saqr-pool.go), recomputed when the key is rotated.
+-- key (db/saqr-proxy_pool.go), recomputed when the key is rotated.
 --
 -- At most one entry is active, and the active entry is enabled.
 -- egress_ip, last_check_at and last_check_ok are written by the health check;

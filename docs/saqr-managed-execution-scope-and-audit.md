@@ -28,7 +28,7 @@ what this revision replaces and what remains an acceptance requirement.
 | --- | --- | --- |
 | Isolated command execution and no silent host fallback | **Main: implemented with Docker** | [agent/saqr-sandbox.go](../agent/saqr-sandbox.go), [server/saqr-sandbox.go](../server/saqr-sandbox.go), [sandbox/saqr-docker.go](../sandbox/saqr-docker.go). `SAQRSEC_SANDBOX=required` is the default; `off` explicitly degrades isolation. One worker container per task, not per logical worker/run. |
 | Private execution network and final-dial scope checks | **Main: implemented for enrolled paths** | [sandbox/saqr-policy.go](../sandbox/saqr-policy.go), [sandbox/saqr-proxy.go](../sandbox/saqr-proxy.go), [saqr-docker-compose.yml](../saqr-docker-compose.yml). Per-task internal network and domain/CIDR proxy; panel HTTP/WebFetch have separate scope checks. This is not the entire proposed policy gateway. |
-| Operator scope cannot be widened by agent-discovered assets | **Main: implemented with regression coverage** | [server/saqr-sandbox.go](../server/saqr-sandbox.go), [scope-drift tests](../server/saqr-sandbox_scope_drift_test.go), [company-grant tests](../server/saqr-sandbox_company_saqr-egress_test.go). Operator-approved scope and approved company snapshots; task intercept allow rules also enter the egress scope. Target-gate approval alone does not widen task egress. |
+| Operator scope cannot be widened by agent-discovered assets | **Main: implemented with regression coverage** | [server/saqr-sandbox.go](../server/saqr-sandbox.go), [scope-drift tests](../server/saqr-sandbox_scope_drift_test.go), [company-grant tests](../server/saqr-sandbox_company_egress_test.go). Operator-approved scope and approved company snapshots; task intercept allow rules also enter the egress scope. Target-gate approval alone does not widen task egress. |
 | Execution failure/timeout cleanup and deletion | **Main: hardened by merged #764** | [PR #764](https://github.com/BaaRai/SAQRSEC/pull/764), [exec cleanup tests](../sandbox/saqr-exec_cleanup_test.go), [concurrency tests](../sandbox/saqr-exec_concurrency_test.go). Unprovable completion/timeouts remove the captured worker; Delete removes worker before network and retains failed cleanup state. This does not prove all policy-revocation/tunnel semantics. |
 | Process and resource containment | **Main: baseline limits implemented** | Non-root worker, read-only rootfs, dropped capabilities, no-new-privileges, Docker CPU/memory/PID limits and bounded exec output. Whole-task network quotas, accounting across panel/MCP/proxy paths and a complete capability matrix remain open. |
 | Connection metadata outside worker control | **Main: implemented** | Proxy-only `egress.jsonl` contains task, host/port, resolved address, decision/protocol and bytes. Main's CONNECT/SOCKS are opaque; these logs are not a full URL index. |
@@ -84,8 +84,8 @@ Bash must not be described as wrapping every tool, service or goroutine.
 
 See [agent/saqr-sandbox.go](../agent/saqr-sandbox.go),
 [server/saqr-customtool.go](../server/saqr-customtool.go),
-[server/saqr-sharedbrowser_saqr-guard.go](../server/saqr-sharedbrowser_saqr-guard.go) and
-[server/saqr-mcpdiscover_saqr-sandbox_test.go](../server/saqr-mcpdiscover_saqr-sandbox_test.go).
+[server/saqr-sharedbrowser_guard.go](../server/saqr-sharedbrowser_guard.go) and
+[server/saqr-mcpdiscover_sandbox_test.go](../server/saqr-mcpdiscover_sandbox_test.go).
 
 ## Scope enforcement already in main
 
@@ -193,7 +193,7 @@ storage quotas. Those omitted areas must not acquire an unsupported guarantee.
 
 ## Remote-content injection and indirect-access investigation
 
-Retain the existing [code-owned prompt rules](../agent/saqr-untrusted_saqr-prompt.go),
+Retain the existing [code-owned prompt rules](../agent/saqr-untrusted_prompt.go),
 [nonce framing](../agent/saqr-untrusted_boundary.go), MCP-description boundaries and
 [judge input rules](../intercept/saqr-prompt.go). Returned pages, headers, MCP output,
 scanner output, downloaded artifacts and their summaries are untrusted data even

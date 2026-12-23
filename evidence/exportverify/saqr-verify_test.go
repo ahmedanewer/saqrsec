@@ -18,7 +18,7 @@ import (
 
 // The fixtures here lay entries out the way server/saqr-finding_traffic_export.go
 // does, so each test can alter one thing and rebuild a valid ZIP. The writer
-// itself is exercised in server/saqr-finding_evidence_saqr-verify_test.go.
+// itself is exercised in server/saqr-finding_evidence_verify_test.go.
 
 // secret must never reach verifier output: it stands in for captured traffic.
 const secret = "Authorization: Bearer synthetic-secret-token"

@@ -40,5 +40,5 @@ python3 scripts/saqr-xbow_bench.py \
 ## Offline Unit Tests
 
 ```bash
-python3 scripts/saqr-test_saqr-xbow_bench.py
+python3 scripts/saqr-test_xbow_bench.py
 ```

@@ -19,7 +19,7 @@ import (
 )
 
 // The MITM CA files under the traffic directory's _ca, in go-mitmproxy's format
-// (cert/self_sign_saqr-ca.go): a CA either side wrote loads on the other.
+// (cert/self_sign_ca.go): a CA either side wrote loads on the other.
 const (
 	caKeyName  = "mitmproxy-ca.pem"      // the PKCS#8 key, then the certificate, in PEM
 	caCertName = "mitmproxy-ca-cert.pem" // the certificate in PEM (CACertPath)

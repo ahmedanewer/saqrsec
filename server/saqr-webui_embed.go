@@ -24,7 +24,7 @@ var webuiDist embed.FS
 //
 // Responses carry an ETag and, for the content-hashed Next chunks, immutable
 // caching; compressible bodies are gzipped when the client accepts it. See
-// saqr-webui_saqr-assets.go for why (embed.FS has no mtime, so the previous
+// saqr-webui_assets.go for why (embed.FS has no mtime, so the previous
 // http.ServeFileFS path emitted no validator at all and re-sent ~1.5 MB of
 // assets on every load).
 func (s *Server) webuiHandler() http.Handler {

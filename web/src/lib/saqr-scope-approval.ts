@@ -350,7 +350,7 @@ function scopeGrantCovers(grants: ScopeNetwork[], pending: TaskScopeRow): boolea
   return pendingNet !== null && grants.some((grant) => networkContains(grant, pendingNet));
 }
 
-// Egress is granted only by an approved, unexpanded row of THIS task (db/saqr-task_scope_saqr-egress.go),
+// Egress is granted only by an approved, unexpanded row of THIS task (db/saqr-task_scope_egress.go),
 // or by a CIDR frozen there from an approved company grant (egress, as db.TaskEgressGrants
 // reports it); an approved row inherited from a source task grants nothing, so it must not
 // mask a pending own row. A key approved here still clears identical inherited rows.

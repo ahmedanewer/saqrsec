@@ -232,5 +232,5 @@ or, with an interpreter that already has the dependencies:
 PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider
 ```
 
-The tests that need PyTorch (`saqr-test_saqr-model.py`, `saqr-test_checkpoint.py`, the two
-training runs of `saqr-test_saqr-train.py`) are skipped without it.
+The tests that need PyTorch (`saqr-test_model.py`, `saqr-test_checkpoint.py`, the two
+training runs of `saqr-test_train.py`) are skipped without it.

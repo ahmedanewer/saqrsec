@@ -167,9 +167,9 @@ type Engine struct {
 	stamped      sync.Map // taskID -> bool, whether first_run_at has been stamped (once per process)
 	inflight     sync.Map // taskID -> *int64, count of in-flight planner.Plan + worker.Execute (for drain)
 	coordStarted sync.Map // taskID -> ownership token of the live deadline coordinator (deduplicated across Run/reload)
-	budgets      sync.Map // taskID -> *agent.BudgetLedger, run budget meter (nil = no budget configured; see saqr-engine_saqr-budget.go)
+	budgets      sync.Map // taskID -> *agent.BudgetLedger, run budget meter (nil = no budget configured; see saqr-engine_budget.go)
 
-	// Profile pricing snapshot for live cost-budget metering (see saqr-engine_saqr-budget.go).
+	// Profile pricing snapshot for live cost-budget metering (see saqr-engine_budget.go).
 	priceCacheMu     sync.Mutex
 	priceCacheGen    uint64
 	priceCacheAt     time.Time
