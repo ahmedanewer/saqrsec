@@ -316,10 +316,10 @@ jobs:
       # shellcheck is preinstalled on the ubuntu runners. -S warning: the scripts
       # currently have only info-level notes (intentional A && B || C chains in
       # saqr-update.sh, an unquoted glob in saqr-backup.sh's prune), so fail on warnings.
-      - run: shellcheck -S warning saqr-install.sh saqr-update.sh saqr-start.sh saqr-build.sh scripts/saqr-backup.sh scripts/saqr-check-migration-overlap.sh scripts/saqr-rotate-secrets.sh scripts/saqr-test-saqr-rotate-secrets.sh scripts/saqr-verify.sh saqr-reset-password.sh scripts/saqr-extract-changelog-section.sh scripts/saqr-test-saqr-extract-changelog-section.sh .github/scripts/saqr-bot.sh scripts/saqr-test-bot-context.sh scripts/saqr-test-bot-mention.sh scripts/saqr-test-start-sh.sh scripts/saqr-test-docker-sock.sh scripts/saqr-test-runner-token.sh scripts/saqr-test-saqr-verify.sh scripts/saqr-test-build-packaging.sh deploy/helm/test/saqr-check.sh deploy/helm/test/saqr-e2e-k3d.sh
-      - run: bash scripts/saqr-test-saqr-verify.sh
-      - run: bash scripts/saqr-test-saqr-rotate-secrets.sh
-      - run: bash scripts/saqr-test-saqr-extract-changelog-section.sh
+      - run: shellcheck -S warning saqr-install.sh saqr-update.sh saqr-start.sh saqr-build.sh scripts/saqr-backup.sh scripts/saqr-check-migration-overlap.sh scripts/saqr-rotate-secrets.sh scripts/saqr-test-rotate-secrets.sh scripts/saqr-verify.sh saqr-reset-password.sh scripts/saqr-extract-changelog-section.sh scripts/saqr-test-extract-changelog-section.sh .github/scripts/saqr-bot.sh scripts/saqr-test-bot-context.sh scripts/saqr-test-bot-mention.sh scripts/saqr-test-start-sh.sh scripts/saqr-test-docker-sock.sh scripts/saqr-test-runner-token.sh scripts/saqr-test-verify.sh scripts/saqr-test-build-packaging.sh deploy/helm/test/saqr-check.sh deploy/helm/test/saqr-e2e-k3d.sh
+      - run: bash scripts/saqr-test-verify.sh
+      - run: bash scripts/saqr-test-rotate-secrets.sh
+      - run: bash scripts/saqr-test-extract-changelog-section.sh
       # saqr-start.sh is the Docker ENTRYPOINT and runs under dash there, as /bin/sh does here.
       - run: bash scripts/saqr-test-start-sh.sh
       - run: bash scripts/saqr-test-build-packaging.sh
@@ -405,7 +405,7 @@ jobs:
         working-directory: jepa_service
     env:
       # Checked against a digest pinned here, as for helm above. The version
-      # that wrote saqr-uv.lock: another one may write the lock differently.
+      # that wrote uv.lock: another one may write the lock differently.
       UV_VERSION: 0.13.6
       UV_SHA256: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
       # The Python of setup-python below, the one of the image.
@@ -425,15 +425,15 @@ jobs:
           install -m 0755 "$RUNNER_TEMP/uv-x86_64-unknown-linux-gnu/uv" "$bin/uv"
           echo "$bin" >> "$GITHUB_PATH"
       - run: uv --version
-      # saqr-uv.lock follows saqr-pyproject.toml, and saqr-requirements.lock, which the image
-      # installs with --require-hashes, is the export of saqr-uv.lock.
+      # uv.lock follows pyproject.toml, and saqr-requirements.lock, which the image
+      # installs with --require-hashes, is the export of uv.lock.
       - name: lock files are up to date
         run: |
           uv lock --check
           uv export --quiet --frozen --no-dev --extra model --no-emit-project --no-header --format requirements-txt -o "$RUNNER_TEMP/saqr-requirements.lock"
           diff -u saqr-requirements.lock "$RUNNER_TEMP/saqr-requirements.lock"
-      # Only what saqr-uv.lock pins, with its hashes. The tests read the package from
-      # src/ (saqr-pyproject.toml), so it is not installed: installing it would fetch
+      # Only what uv.lock pins, with its hashes. The tests read the package from
+      # src/ (pyproject.toml), so it is not installed: installing it would fetch
       # a build backend that no lock pins.
       - run: uv sync --frozen --extra model --no-install-project
       - run: uv run --no-sync pytest
@@ -498,6 +498,6 @@ jobs:
       - run: python3 scripts/saqr-posture_check_test.py
       - run: python3 scripts/saqr-test_saqr-xbow_bench.py
       - run: python3 -m unittest discover -s scripts -p 'saqr-test_saqr-assessment_waf_check.py' -v
-      - run: python3 -m unittest discover -s scripts/benchmark -p 'test_*.py' -v
-      - run: python3 -m unittest discover -s skills/api-recon/scripts -p 'test_*.py' -v
-      - run: python3 -m unittest discover -s scripts/submission_review -p 'test_*.py' -v
+      - run: python3 -m unittest discover -s scripts/benchmark -p 'saqr-test_*.py' -v
+      - run: python3 -m unittest discover -s skills/api-recon/scripts -p 'saqr-test_*.py' -v
+      - run: python3 -m unittest discover -s scripts/submission_review -p 'saqr-test_*.py' -v
