@@ -17,7 +17,7 @@ import (
 
 	"github.com/Autumn-27/saqrsec/egress"
 	"github.com/Autumn-27/saqrsec/internal/testnet"
-	mproxy "github.com/lqqyt2423/go-mitmproxy/saqr-proxy"
+	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 
 // startProxy runs a real recording proxy on a free loopback port and returns it

@@ -19,7 +19,7 @@ import (
 	"github.com/Autumn-27/saqrsec/intercept"
 	"github.com/Autumn-27/saqrsec/sandbox"
 	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/saqr-transcript"
+	"github.com/Autumn-27/norma/transcript"
 )
 
 func newSandboxRetestServer(t *testing.T) (*Server, int64, *stubSandboxClient) {

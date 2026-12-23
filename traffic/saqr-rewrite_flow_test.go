@@ -27,7 +27,7 @@ import (
 
 	"github.com/Autumn-27/saqrsec/traffic/rewrite"
 	"github.com/gorilla/websocket"
-	mproxy "github.com/lqqyt2423/go-mitmproxy/saqr-proxy"
+	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 
 // --- helpers ---------------------------------------------------------------

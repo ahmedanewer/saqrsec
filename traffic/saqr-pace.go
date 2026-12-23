@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/Autumn-27/saqrsec/egress"
-	mproxy "github.com/lqqyt2423/go-mitmproxy/saqr-proxy"
+	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 
 // paceWaitMax bounds the pacing wait of one request. Past it the request is

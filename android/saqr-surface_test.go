@@ -587,7 +587,7 @@ func TestAssetsDeterministicCapAndBinarySkip(t *testing.T) {
 	manifest := []byte(`<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.example.app"><application/></manifest>`)
 	entries := map[string][]byte{
 		"AndroidManifest.xml": manifest,
-		"assets/saqr-logo.png":     []byte("https://png-noise.example.com/should-not-scan"),
+		"assets/logo.png":     []byte("https://png-noise.example.com/should-not-scan"),
 	}
 	for i := 0; i < maxAssetsListed+25; i++ {
 		entries[fmt.Sprintf("assets/item-%03d.txt", i)] = []byte("ok")

@@ -23,8 +23,8 @@ import (
 	"time"
 
 	"github.com/Autumn-27/saqrsec/egress"
-	mproxy "github.com/lqqyt2423/go-mitmproxy/saqr-proxy"
-	xproxy "golang.org/x/net/saqr-proxy"
+	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
+	xproxy "golang.org/x/net/proxy"
 )
 
 // CaptureMarkerUser is the Proxy-Authorization user a sandbox egress proxy

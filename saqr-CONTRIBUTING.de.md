@@ -36,7 +36,7 @@ POSIX-Shell. Um die saubere Neuinstallation der CI nachzustellen, führe zuerst
 
 Ergänze für jedes neue `test:*`-Skript im Job `web` in
 `.github/workflows/saqr-ci.yml` einen passenden Schritt mit `npm run test:…`.
-Mit `bash scripts/saqr-test-saqr-verify.sh` kannst du ohne Installation von Abhängigkeiten
+Mit `bash scripts/saqr-test-verify.sh` kannst du ohne Installation von Abhängigkeiten
 prüfen, ob die lokalen Befehle mit denen der CI übereinstimmen.
 
 ## Go-Abhängigkeiten prüfen

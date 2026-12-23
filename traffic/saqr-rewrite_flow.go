@@ -16,7 +16,7 @@ import (
 	"time"
 
 	"github.com/Autumn-27/saqrsec/traffic/rewrite"
-	mproxy "github.com/lqqyt2423/go-mitmproxy/saqr-proxy"
+	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 
 // Applying the rewrite rules to the proxied flows.

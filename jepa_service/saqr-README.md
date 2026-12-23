@@ -193,22 +193,22 @@ service answers zeros.
 
 ## Dependencies and locks
 
-The project is managed with `uv` (`saqr-pyproject.toml`). Runtime needs `numpy`;
+The project is managed with `uv` (`pyproject.toml`). Runtime needs `numpy`;
 the extra `model` adds `torch` and `safetensors`; the `dev` group adds
 `pytest`.
 
 Two lock files are committed:
 
-- `saqr-uv.lock`, for every platform. On Linux, and only there, `torch` comes from
-  the CPU index of PyTorch (`sys_platform == 'linux'` in `saqr-pyproject.toml`):
+- `uv.lock`, for every platform. On Linux, and only there, `torch` comes from
+  the CPU index of PyTorch (`sys_platform == 'linux'` in `pyproject.toml`):
   the default Linux wheel bundles the CUDA libraries, several gigabytes the
   CPU-only service never uses. Other platforms keep the wheel of the package
   index, so `uv sync --extra model` on an Apple Silicon Mac installs the
   build with Metal (MPS) support.
-- `saqr-requirements.lock`, the hash-pinned export of `saqr-uv.lock` that
+- `saqr-requirements.lock`, the hash-pinned export of `uv.lock` that
   `saqr-Dockerfile.jepa` installs with `pip install --require-hashes`.
 
-After a change to `saqr-pyproject.toml`, with network access, write both again
+After a change to `pyproject.toml`, with network access, write both again
 with the version of `uv` the CI job pins (`UV_VERSION` in
 `.github/workflows/saqr-ci.yml`):
 

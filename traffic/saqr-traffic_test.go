@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	mproxy "github.com/lqqyt2423/go-mitmproxy/saqr-proxy"
+	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 
 func TestRequestHeaderLinesIncludesHost(t *testing.T) {

@@ -17,7 +17,7 @@ import (
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/permission"
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/Autumn-27/norma/saqr-transcript"
+	"github.com/Autumn-27/norma/transcript"
 )
 
 // ChatAgent is the generic, task-independent conversational runner behind the chat

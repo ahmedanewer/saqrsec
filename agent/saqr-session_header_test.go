@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/norma/saqr-transcript"
+	"github.com/Autumn-27/norma/transcript"
 )
 
 // fakeRT records the request it saw and returns a minimal 200 response.

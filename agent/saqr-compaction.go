@@ -34,7 +34,7 @@ import (
 	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/saqrsec/llmpolicy"
 	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/saqr-transcript"
+	"github.com/Autumn-27/norma/transcript"
 )
 
 // Compactor performs background cold-node compaction for many explorations.

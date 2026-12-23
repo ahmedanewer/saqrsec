@@ -25,7 +25,7 @@ func TestLegacySSEClientDiscoverAndCall(t *testing.T) {
 
 	srv := newLocalMCPServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/saqr-sse":
+		case "/sse":
 			id := "test-session"
 			mu.Lock()
 			sessions[id] = true
@@ -44,7 +44,7 @@ func TestLegacySSEClientDiscoverAndCall(t *testing.T) {
 					return
 				}
 			}
-		case "/saqr-message":
+		case "/message":
 			mu.Lock()
 			knownSession := sessions["test-session"]
 			mu.Unlock()
@@ -65,7 +65,7 @@ func TestLegacySSEClientDiscoverAndCall(t *testing.T) {
 			switch req.Method {
 			case "initialize":
 				result = map[string]any{"protocolVersion": "2024-11-05", "capabilities": map[string]any{"tools": map[string]any{}}, "serverInfo": map[string]any{"name": "test", "version": "1"}}
-			case "tools/saqr-list":
+			case "tools/list":
 				result = map[string]any{"tools": []any{map[string]any{"name": "echo", "description": "echo input", "inputSchema": map[string]any{"type": "object"}}}}
 			case "tools/call":
 				result = map[string]any{"content": []any{map[string]any{"type": "text", "text": "ok"}}}
@@ -159,9 +159,9 @@ func TestReadSSEEndpointSameOrigin(t *testing.T) {
 	}
 	for _, line := range []string{
 		"/message?sessionId=1",
-		"https://mcp.example.com:8443/saqr-message",
-		"HTTPS://MCP.EXAMPLE.COM:8443/saqr-message",
-		"//mcp.example.com:8443/saqr-message",
+		"https://mcp.example.com:8443/message",
+		"HTTPS://MCP.EXAMPLE.COM:8443/message",
+		"//mcp.example.com:8443/message",
 	} {
 		got, err := read(line)
 		if err != nil {
@@ -174,12 +174,12 @@ func TestReadSSEEndpointSameOrigin(t *testing.T) {
 		}
 	}
 	for _, line := range []string{
-		"https://evil.example/saqr-message",
-		"http://mcp.example.com:8443/saqr-message",
-		"https://mcp.example.com:444/saqr-message",
-		"//evil.example/saqr-message",
-		"http://user:pass@mcp.example.com:8443/saqr-message",
-		"ftp://mcp.example.com/saqr-message",
+		"https://evil.example/message",
+		"http://mcp.example.com:8443/message",
+		"https://mcp.example.com:444/message",
+		"//evil.example/message",
+		"http://user:pass@mcp.example.com:8443/message",
+		"ftp://mcp.example.com/message",
 	} {
 		if got, err := read(line); err == nil {
 			t.Errorf("%q: accepted as %q, want a refusal", line, got)

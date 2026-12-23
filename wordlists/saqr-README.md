@@ -118,7 +118,7 @@ fails with `checksum mismatch`; upstream data never changes silently.
 - GitHub sources (SecLists, OneListForAll, n0kovo, chrislockard) are pinned to a commit.
 - The two Jhaddix gists are pinned to a gist revision.
 - The Assetnote `automated` feeds are pinned to a dated CDN file (`2026_08_27`).
-- The two Assetnote `manual` files (`best-dns-wordlist.txt`, `2m-saqr-subdomains.txt`) are not
+- The two Assetnote `manual` files (`best-dns-wordlist.txt`, `2m-subdomains.txt`) are not
   versioned upstream. If upstream replaces one, the run fails on its checksum rather than
   using the new content; nothing else is affected.
 

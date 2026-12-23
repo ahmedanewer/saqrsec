@@ -80,7 +80,7 @@ var aiRAGPathMarkers = []string{"/embeddings", "/rag"}
 
 var aiMCPMethods = map[string]bool{
 	"initialize": true, "tools/saqr-list": true, "tools/call": true,
-	"resources/saqr-list": true, "resources/read": true, "prompts/saqr-list": true,
+	"resources/list": true, "resources/read": true, "prompts/saqr-list": true,
 	"prompts/get": true,
 }
 

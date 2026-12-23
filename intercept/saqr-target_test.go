@@ -309,7 +309,7 @@ func TestExtractTargets(t *testing.T) {
 		"ip link show; echo 00:11:22:33:44:55",
 		"echo 999.1.1.1 1.2.3 1.2.3.4.5",
 		"python3 -c 'print(a[::-1])'; g++ -std=c++17 x.cc && echo std::cout",
-		"cat ./src/saqr-main.go:42",
+		"cat ./src/main.go:42",
 	} {
 		wantTargets(t, "Bash "+cmd, targetsOf("Bash", command(cmd)))
 	}

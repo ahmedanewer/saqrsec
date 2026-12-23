@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	mproxy "github.com/lqqyt2423/go-mitmproxy/saqr-proxy"
+	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 
 // flowOpt tweaks the synthetic flow built by newFlow.

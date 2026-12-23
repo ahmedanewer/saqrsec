@@ -53,7 +53,7 @@ function limitInvalid(raw: string, max: number): boolean {
 
 // This page only orchestrates: loading data, holding form state, calling the API.
 // Field definitions and parsing live in _components/saqr-channel-fields.ts, controls and the filter summary in
-// _components/saqr-channel-form.tsx, and the delivery log in _components/saqr-delivery-saqr-list.tsx —
+// _components/saqr-channel-form.tsx, and the delivery log in _components/saqr-delivery-list.tsx —
 // they are split out because each stays readable on its own, whereas crammed into one file this page neared 1100 lines.
 export default function NotifyPage() {
   const [state, dispatch] = React.useReducer(notifyPageReducer, emptyForm("dingtalk"), initNotifyPageState);

@@ -91,7 +91,7 @@ func AbortReason(ctx context.Context) (code, short, text string, ok bool) {
 			"The upstream context reached its deadline, but the setter did not attach a named reason via WithTimeoutCause: " + c.Error(), true
 	case errors.Is(c, context.Canceled):
 		return "canceled_no_cause", "The canceller did not attach a named reason",
-			"The upstream context was cancelled, but the canceller did not attach a named reason via context.WithCancelCause; please register the reason in agent/saqr-cancelcause.go and wire it into that cancellation point", true
+			"The upstream context was cancelled, but the canceller did not attach a named reason via context.WithCancelCause; please register the reason in agent/cancelcause.go and wire it into that cancellation point", true
 	default:
 		return "other", firstLine(c.Error(), 80), c.Error(), true
 	}

@@ -73,12 +73,12 @@ func TestCheckpointRedactionPreservesOrdinaryCommandsAndAttachedCredentials(t *t
 		"sort -u urls.txt > unique.txt",
 		"ls -a /work/tasks/1/i1",
 		"ps -ax",
-		"curl --cookie-jar /work/cookies.txt https://target/saqr-api",
+		"curl --cookie-jar /work/cookies.txt https://target/api",
 		"timeout 30 sort -u urls.txt > unique.txt",
 		"Note: avoid --http-password flags in logs",
 		"Note: avoid --proxy-password flags in logs",
 		"Note: use --proxy-user user:pass only when needed",
-		"curl --proxy-user proxyonly https://target/saqr-api",
+		"curl --proxy-user proxyonly https://target/api",
 		"timeout reached while checking sort -u urls.txt",
 	} {
 		if got := redactCheckpointText(keep); got != keep {

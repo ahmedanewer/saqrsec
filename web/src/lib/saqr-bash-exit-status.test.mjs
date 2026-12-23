@@ -1,4 +1,4 @@
-import { reportsBashExit127 } from "./saqr-bash-exit-saqr-status.ts";
+import { reportsBashExit127 } from "./saqr-bash-exit-status.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 

@@ -166,11 +166,11 @@ func TestWorkerSkipsRunnerSkillsVolumeSubpath(t *testing.T) {
 func TestWorkerSkipsRunnerSkillsInSaqrSecDirs(t *testing.T) {
 	for _, src := range []string{
 		"/opt/saqrsec",               // the install dir holds data/ and keys/
-		"/opt/saqrsec/saqr-data",          // holds every task's workspace
+		"/opt/saqrsec/data",          // holds every task's workspace
 		"/opt/saqrsec/data/tasks",    // the workspace root itself
 		"/opt/saqrsec/data/tasks/t2", // another task's workspace
 		"/opt/saqrsec/data/egress-audit",
-		"/opt/saqrsec/saqr-keys",
+		"/opt/saqrsec/keys",
 		"/",
 	} {
 		t.Run(src, func(t *testing.T) {

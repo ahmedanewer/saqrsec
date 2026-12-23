@@ -57,7 +57,7 @@ func TestStreamableClientRequestTimeout(t *testing.T) {
 			fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%d,"result":{"protocolVersion":"2025-06-18","capabilities":{},"serverInfo":{"name":"t","version":"0"}}}`, req.ID)
 		case "notifications/initialized":
 			w.WriteHeader(http.StatusAccepted)
-		case "tools/saqr-list":
+		case "tools/list":
 			fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%d,"result":{"tools":[{"name":"slow_call","description":"slow","inputSchema":{"type":"object"}}]}}`, req.ID)
 		default:
 			http.NotFound(w, r)
@@ -143,7 +143,7 @@ func TestStreamableClientProtocolVersions(t *testing.T) {
 					fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%d,"result":{"protocolVersion":%q,"capabilities":{},"serverInfo":{"name":"t","version":"0"}}}`, req.ID, supported)
 				case "notifications/initialized":
 					w.WriteHeader(http.StatusAccepted)
-				case "tools/saqr-list":
+				case "tools/list":
 					fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%d,"result":{"tools":[]}}`, req.ID)
 				default:
 					http.NotFound(w, r)
@@ -206,7 +206,7 @@ func TestStreamableClientHostOverrideAcrossSession(t *testing.T) {
 			fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%d,"result":{"protocolVersion":"2025-06-18","capabilities":{},"serverInfo":{"name":"t","version":"0"}}}`, req.ID)
 		case "notifications/initialized":
 			w.WriteHeader(http.StatusAccepted)
-		case "tools/saqr-list":
+		case "tools/list":
 			fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%d,"result":{"tools":[{"name":"echo","inputSchema":{"type":"object"}}]}}`, req.ID)
 		case "tools/call":
 			fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%d,"result":{"content":[{"type":"text","text":"ok"}]}}`, req.ID)

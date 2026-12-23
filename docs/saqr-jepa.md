@@ -54,7 +54,7 @@ An invalid value is a startup error.
    docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.jepa.yml up -d --build
    ```
 
-`saqr-Dockerfile.jepa` installs the Python dependencies from `jepa_service/saqr-requirements.lock` with `pip install --require-hashes --only-binary :all:`: every file is checked against a pinned hash and nothing is compiled. That file is the export of `jepa_service/saqr-uv.lock`, in which PyTorch is the CPU build on Linux. [jepa_service/saqr-README.md](../jepa_service/saqr-README.md#dependencies-and-locks) says how to change a dependency.
+`saqr-Dockerfile.jepa` installs the Python dependencies from `jepa_service/saqr-requirements.lock` with `pip install --require-hashes --only-binary :all:`: every file is checked against a pinned hash and nothing is compiled. That file is the export of `jepa_service/uv.lock`, in which PyTorch is the CPU build on Linux. [jepa_service/saqr-README.md](../jepa_service/saqr-README.md#dependencies-and-locks) says how to change a dependency.
 
 The overlay builds that image as `saqrsec-jepa:local`, the way `saqr-docker-compose.yml` builds its own. Releases also publish it as `ghcr.io/baarai/saqrsec-jepa`, starting with the first release that has the sidecar, with the tags of the panel image. To pull it instead of building, set `SAQRSEC_JEPA_IMAGE` in `.env` and start without `--build`, for example on the released images:
 

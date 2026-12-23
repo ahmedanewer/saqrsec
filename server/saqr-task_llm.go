@@ -20,7 +20,7 @@ import (
 	"github.com/Autumn-27/saqrsec/llmpool"
 	"github.com/Autumn-27/saqrsec/llmrec"
 	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/saqr-transcript"
+	"github.com/Autumn-27/norma/transcript"
 )
 
 type taskAgentBundle struct {

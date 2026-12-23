@@ -2,7 +2,7 @@
 # saqr-docker-compose.jepa.yml. The panel and the sandbox images do not need it.
 #
 # The Python dependencies come from jepa_service/saqr-requirements.lock, the fully
-# hashed export of jepa_service/saqr-uv.lock. After a change to saqr-pyproject.toml, with
+# hashed export of jepa_service/uv.lock. After a change to pyproject.toml, with
 # network access, inside jepa_service/:
 #
 #   uv lock

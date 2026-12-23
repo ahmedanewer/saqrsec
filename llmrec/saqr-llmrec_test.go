@@ -8,7 +8,7 @@ import (
 
 	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/saqr-transcript"
+	"github.com/Autumn-27/norma/transcript"
 	"github.com/google/uuid"
 )
 

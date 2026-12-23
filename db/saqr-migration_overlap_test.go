@@ -10,7 +10,7 @@ func TestMigrationOverlap(t *testing.T) {
 	// The three pull requests in #1764 each added a different 0043 file.
 	// Each one is contiguous alone. Together they are not.
 	err := MigrationOverlap(MigrationOverlapFocus, []string{
-		"this pull request\tdb/migrations/saqr-0043_llm_profile_request_timeout.sql",
+		"this pull request\tdb/migrations/0043_llm_profile_request_timeout.sql",
 		"#1566\tdb/migrations/0043_other.sql",
 		"#1761\tdb/migrations/0043_dreamer_completed_lease.sql",
 		"#1566\tdb/migrations/0044_unrelated.sql",

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 const source = readFileSync(
-  process.env.FINDINGS_TABLE_SOURCE ?? new URL("../_components/saqr-findings-saqr-table.tsx", import.meta.url),
+  process.env.FINDINGS_TABLE_SOURCE ?? new URL("../_components/saqr-findings-table.tsx", import.meta.url),
   "utf8",
 );
 

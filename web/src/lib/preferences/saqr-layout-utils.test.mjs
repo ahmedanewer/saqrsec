@@ -1,4 +1,4 @@
-import { readPreferenceAttribute } from "./saqr-layout-saqr-utils.ts";
+import { readPreferenceAttribute } from "./saqr-layout-utils.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 

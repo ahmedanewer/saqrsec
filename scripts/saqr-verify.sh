@@ -197,27 +197,27 @@ if [ "$GO_ONLY" -eq 0 ] && [ "$WEB_ONLY" -eq 0 ]; then
   if command -v shellcheck >/dev/null 2>&1; then
     run_step "shellcheck" shellcheck -S warning \
       saqr-install.sh saqr-update.sh saqr-start.sh saqr-build.sh scripts/saqr-backup.sh scripts/saqr-check-migration-overlap.sh scripts/saqr-rotate-secrets.sh \
-      scripts/saqr-test-saqr-rotate-secrets.sh scripts/saqr-verify.sh \
+      scripts/saqr-test-rotate-secrets.sh scripts/saqr-verify.sh \
       wordlists/saqr-fetch-seclists.sh \
       saqr-reset-password.sh scripts/saqr-extract-changelog-section.sh \
-      scripts/saqr-test-saqr-extract-changelog-section.sh .github/scripts/saqr-bot.sh \
+      scripts/saqr-test-extract-changelog-section.sh .github/scripts/saqr-bot.sh \
       scripts/saqr-test-bot-context.sh scripts/saqr-test-bot-mention.sh \
-      scripts/saqr-test-docker-sock.sh scripts/saqr-test-saqr-verify.sh \
+      scripts/saqr-test-docker-sock.sh scripts/saqr-test-verify.sh \
       scripts/saqr-test-build-packaging.sh scripts/saqr-test-runner-token.sh
   else
     printf 'note: shellcheck is not installed; skipping the shellcheck step\n'
   fi
   run_step "posture check" python3 scripts/saqr-posture_check_test.py
-  run_step "benchmark tests" python3 -m unittest discover -s scripts/benchmark -p 'test_*.py' -v
-  run_step "submission review tests" python3 -m unittest discover -s scripts/submission_review -p 'test_*.py' -v
-  run_step "changelog section tests" bash scripts/saqr-test-saqr-extract-changelog-section.sh
+  run_step "benchmark tests" python3 -m unittest discover -s scripts/benchmark -p 'saqr-test_*.py' -v
+  run_step "submission review tests" python3 -m unittest discover -s scripts/submission_review -p 'saqr-test_*.py' -v
+  run_step "changelog section tests" bash scripts/saqr-test-extract-changelog-section.sh
   run_step "bot context tests" bash scripts/saqr-test-bot-context.sh
   run_step "bot mention tests" bash scripts/saqr-test-bot-mention.sh
   run_step "docker socket tests" bash scripts/saqr-test-docker-sock.sh
   run_step "runner token tests" bash scripts/saqr-test-runner-token.sh
   run_step "build packaging tests" bash scripts/saqr-test-build-packaging.sh
-  run_step "rotate secrets tests" bash scripts/saqr-test-saqr-rotate-secrets.sh
-  run_step "verification script tests" bash scripts/saqr-test-saqr-verify.sh
+  run_step "rotate secrets tests" bash scripts/saqr-test-rotate-secrets.sh
+  run_step "verification script tests" bash scripts/saqr-test-verify.sh
 fi
 
 printf '\n'

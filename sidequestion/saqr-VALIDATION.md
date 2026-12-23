@@ -39,7 +39,7 @@ go test -race ./agent ./db ./server ./sidequestion ./llmrec ./llmpool \
   -run 'Test(Side|Checkpoint|Snapshot|BuildRequest|Service|MainSide|CaptureRun|TaskArchive|CompleteForwards|StopIntent|CancelIntent)' -count=1
 cd web
 npx tsc --noEmit
-npx biome check src/lib/saqr-side-questions.ts src/hooks/saqr-use-saqr-side-questions.ts src/components/saqr-side-question-workspace.tsx
+npx biome check src/lib/saqr-side-questions.ts src/hooks/saqr-use-side-questions.ts src/components/saqr-side-question-workspace.tsx
 npm run build
 ```
 

@@ -428,7 +428,7 @@ func (s *mcpServer) handleRequest(ctx context.Context, req rpcRequest) *rpcRespo
 		return nil
 	case "ping":
 		return reply(map[string]any{}, nil)
-	case "tools/saqr-list":
+	case "tools/list":
 		return reply(map[string]any{"tools": s.tools}, nil)
 	case "tools/call":
 		var p struct {

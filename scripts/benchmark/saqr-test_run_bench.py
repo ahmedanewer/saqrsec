@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Benchmark judge contract tests; no model, server or Docker calls.
 
-Run: python3 -m unittest discover -s scripts/benchmark -p 'test_*.py' -v
+Run: python3 -m unittest discover -s scripts/benchmark -p 'saqr-test_*.py' -v
 """
 from __future__ import annotations
 

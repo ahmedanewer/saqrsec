@@ -211,7 +211,7 @@ tier_full_extra() {
   echo "dns|n0kovo-large|$N0KOVO_RAW/n0kovo_subdomains_large.txt|8cb0c11f26cc9e3010e519d9fa8c53a676a735f83f72ec4f0be997b2727e7bbc"
   echo "dns|n0kovo-huge|$N0KOVO_RAW/n0kovo_subdomains_huge.txt|f0d5d80a9043ba57e82d238e170a68f5014f568d82f03b1425df6752670a47d6"
   echo "dns|assetnote-best-dns|$ASSETNOTE_MANUAL/best-dns-wordlist.txt|94e4996ea309da719baefb14d507ef466e7b91db49e8b0705a0be0fb7da1a10e"
-  echo "dns|assetnote-2m-subdomains|$ASSETNOTE_MANUAL/2m-saqr-subdomains.txt|5cc603d05d8728cd028147918c8540d037e5cc10e8dd8460076a07a099736709"
+  echo "dns|assetnote-2m-subdomains|$ASSETNOTE_MANUAL/2m-subdomains.txt|5cc603d05d8728cd028147918c8540d037e5cc10e8dd8460076a07a099736709"
   echo "dns|assetnote-subdomains|$ASSETNOTE_AUTO/httparchive_subdomains_$ASSETNOTE_DATE.txt|d1109e3d381fb25ce64452e465b48708458365bc71ff1ad39986379bf961e847"
 }
 

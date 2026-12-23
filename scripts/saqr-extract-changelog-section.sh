@@ -12,7 +12,7 @@ if [ $# -lt 1 ] || [ $# -gt 2 ] || [ -z "$1" ]; then
   exit 2
 fi
 version=$1
-changelog=${2:-saqr-CHANGELOG.md}
+changelog=${2:-CHANGELOG.md}
 
 awk -v head="## [$version]" '
   { sub(/\r$/, "") } # tolerate a CRLF checkout

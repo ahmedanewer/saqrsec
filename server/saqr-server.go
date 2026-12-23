@@ -39,7 +39,7 @@ import (
 	"github.com/Autumn-27/saqrsec/traffic"
 	"github.com/Autumn-27/norma/llm"
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/Autumn-27/norma/saqr-transcript"
+	"github.com/Autumn-27/norma/transcript"
 	"golang.org/x/net/publicsuffix"
 )
 

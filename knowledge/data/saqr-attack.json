@@ -3,7 +3,7 @@
   "title": "MITRE ATT&CK Enterprise",
   "license": "MITRE ATT&CK Terms of Use",
   "license_url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/LICENSE.txt",
-  "source_url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-saqr-attack.json",
+  "source_url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json",
   "retrieved_at": "2026-11-24",
   "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
   "entries": [
@@ -6898,7 +6898,7 @@
       "category": [
         "execution"
       ],
-      "description": "Adversaries may manipulate continuous integration / continuous development (CI/CD) processes by injecting malicious code into the build process. There are several mechanisms for poisoning pipelines: * In a <b>Direct Pipeline Execution</b> scenario, the threat actor directly modifies the CI configuration file (e.g., `gitlab-saqr-ci.yml` in GitLab). They may include a command to exfiltrate credentials l…",
+      "description": "Adversaries may manipulate continuous integration / continuous development (CI/CD) processes by injecting malicious code into the build process. There are several mechanisms for poisoning pipelines: * In a <b>Direct Pipeline Execution</b> scenario, the threat actor directly modifies the CI configuration file (e.g., `gitlab-ci.yml` in GitLab). They may include a command to exfiltrate credentials l…",
       "truncated": true,
       "url": "https://attack.mitre.org/techniques/T1677"
     },

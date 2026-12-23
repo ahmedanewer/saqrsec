@@ -17,7 +17,7 @@ import (
 
 	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/saqrsec/traffic/rewrite"
-	mproxy "github.com/lqqyt2423/go-mitmproxy/saqr-proxy"
+	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 
 // Stream recording (WebSocket and Server-Sent Events). go-mitmproxy reports a

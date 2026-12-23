@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { DeliveryList } from "./saqr-delivery-saqr-list.tsx";
+import { DeliveryList } from "./saqr-delivery-list.tsx";
 import assert from "node:assert/strict";
 import test from "node:test";
 

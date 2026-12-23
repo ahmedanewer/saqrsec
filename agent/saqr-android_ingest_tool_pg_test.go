@@ -48,7 +48,7 @@ func androidTestSurface() android.Surface {
 			"https://api.example.test/v1/orders?token=secret#frag",
 			"https://api.example.test/v1/login",
 			"https://firebaseio.com/collect",
-			"https://outside.example.org/saqr-api",
+			"https://outside.example.org/api",
 		},
 		Secrets: []android.SecretRef{
 			{Kind: "google_api_key", Preview: "AIza...abcd", SHA256: "aa", Sources: []string{"res/values.xml"}},

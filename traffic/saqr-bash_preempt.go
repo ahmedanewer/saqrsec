@@ -15,7 +15,7 @@ import (
 	"github.com/Autumn-27/saqrsec/db"
 	"github.com/Autumn-27/saqrsec/egress"
 	"github.com/Autumn-27/saqrsec/jepa"
-	mproxy "github.com/lqqyt2423/go-mitmproxy/saqr-proxy"
+	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 
 const (

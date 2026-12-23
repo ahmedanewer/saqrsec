@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	"github.com/Autumn-27/saqrsec/egress"
-	mproxy "github.com/lqqyt2423/go-mitmproxy/saqr-proxy"
+	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 
 // go-mitmproxy dials one upstream connection per client connection, for the

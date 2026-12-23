@@ -21,7 +21,7 @@ import (
 	"github.com/Autumn-27/saqrsec/server/perm"
 	"github.com/Autumn-27/saqrsec/sidequestion"
 	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/saqr-transcript"
+	"github.com/Autumn-27/norma/transcript"
 )
 
 type sideRun struct {
