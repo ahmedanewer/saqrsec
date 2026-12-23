@@ -1,0 +1,16 @@
+# Optional SELinux overlay for enforcing hosts (Fedora, RHEL, Rocky, Alma).
+# Labels ./keys (jwt.key, secret.key) and ./data as private (:Z) so no other
+# container can read them. ./skills gets a shared label (:z) instead: the runner
+# mounts it read-only into every task worker, which a private label would deny.
+#
+# Usage:
+#   docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.selinux.yml up -d
+services:
+  saqrsec:
+    volumes: !override
+      - ./data:/app/data:Z
+      - ./keys:/app/keys:Z
+      - ./skills:/app/skills:z
+  saqrsec-runner:
+    volumes:
+      - ./skills:/app/skills:ro,z

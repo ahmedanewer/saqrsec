@@ -1,0 +1,275 @@
+# Log rotation for the long-running services: Docker's default json-file driver
+# keeps container logs without a size limit, so a chatty task can fill the disk
+# (on Docker Desktop, a full VM disk turns the whole VM read-only).
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  postgres:
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-saqrsec}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Please set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-saqrsec}
+      # Password (SCRAM) for every TCP connection from another container, saqrsec's
+      # included; the server's isolation self-test checks that the agent cannot
+      # connect without it. Applied when the database is first initialised (a new
+      # pgdata volume); the image keeps trust for connections from inside this
+      # container only, which no agent process reaches.
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Smooth background checkpoints under sustained traffic capture: a longer
+    # interval, a larger WAL, paced writes and compressed WAL pages keep disk
+    # write bursts from stalling query handling.
+    command:
+      - postgres
+      - -c
+      - checkpoint_timeout=15min
+      - -c
+      - max_wal_size=4GB
+      - -c
+      - checkpoint_completion_target=0.9
+      - -c
+      - wal_compression=on
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-saqrsec} -d ${POSTGRES_DB:-saqrsec}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    logging: *default-logging
+    restart: unless-stopped
+
+  saqrsec:
+    # Built from this checkout. The previous reference was a third-party
+    # namespace whose repository is gone: whoever controls that name could
+    # publish the tag this file would pull.
+    build:
+      context: .
+      args:
+        SAQRSEC_VERSION: ${SAQRSEC_VERSION:-dev}
+        SAQRSEC_REVISION: ${SAQRSEC_REVISION:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    image: saqrsec:local
+    # Agent processes run as an unprivileged executor (-exec-uid): no setuid program
+    # or file capability may raise them back to root.
+    security_opt:
+      - "no-new-privileges:true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      saqrsec-runner:
+        condition: service_healthy
+    networks:
+      - default
+      - runner-net
+      # Traffic capture in sandbox mode: the chained task egress proxies reach
+      # the recording proxy (:8788) here, on an internal network of its own.
+      # The panel stays off egress-net, where every task proxy and any
+      # container an operator attaches would reach :8787 and :8788.
+      - capture-net
+    environment:
+      # Parts, not a pasted URL. PostgresDSN percent-encodes the password, so a
+      # value with / ? % @ : or a space still connects. SAQRSEC_PG_DSN, when set,
+      # would override these and is responsible for its own escaping.
+      SAQRSEC_PG_HOST: postgres
+      SAQRSEC_PG_PORT: "5432"
+      SAQRSEC_PG_USER: ${POSTGRES_USER:-saqrsec}
+      SAQRSEC_PG_PASSWORD: ${POSTGRES_PASSWORD:?Please set POSTGRES_PASSWORD in .env}
+      SAQRSEC_PG_DBNAME: ${POSTGRES_DB:-saqrsec}
+      SAQRSEC_PG_SSLMODE: disable
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      SAQRSEC_LLM_PROVIDER: ${SAQRSEC_LLM_PROVIDER:-}
+      SAQRSEC_LLM_MODEL: ${SAQRSEC_LLM_MODEL:-}
+      SAQRSEC_LLM_BASE_URL: ${SAQRSEC_LLM_BASE_URL:-}
+      SAQRSEC_LLM_API_KEY: ${SAQRSEC_LLM_API_KEY:-}
+      SAQRSEC_LLM_CUSTOM_HEADERS: ${SAQRSEC_LLM_CUSTOM_HEADERS:-}
+      SAQRSEC_LLM_PROXY: ${SAQRSEC_LLM_PROXY:-}
+      # Exact host:port list the model-list fetch may reach on private addresses (e.g. host.docker.internal:11434 for Ollama).
+      SAQRSEC_LLM_PRIVATE_ENDPOINTS: ${SAQRSEC_LLM_PRIVATE_ENDPOINTS:-}
+      SAQRSEC_NOTIFY_PRIVATE_ENDPOINTS: ${SAQRSEC_NOTIFY_PRIVATE_ENDPOINTS:-}
+      SAQRSEC_ADB_ENDPOINTS: ${SAQRSEC_ADB_ENDPOINTS:-}
+      SAQRSEC_ADB_SERIAL: ${SAQRSEC_ADB_SERIAL:-}
+      SAQRSEC_JWT_KEY_DIR: /app/keys
+      # Optional: key for secrets at rest; empty = keys/secret.key (generated at first start).
+      SAQRSEC_SECRET_KEY: ${SAQRSEC_SECRET_KEY:-}
+      SAQRSEC_TRUSTED_PROXIES: ${SAQRSEC_TRUSTED_PROXIES:-}
+      SAQRSEC_FRAME_ANCESTORS: ${SAQRSEC_FRAME_ANCESTORS:-}
+      # Untrusted-output boundary: on by default (empty = on); SAQRSEC_UNTRUSTED_BOUNDARY=0 in .env
+      # disables it. Cost: about 154 bytes per tool result plus one system note.
+      SAQRSEC_UNTRUSTED_BOUNDARY: ${SAQRSEC_UNTRUSTED_BOUNDARY:-}
+      SAQRSEC_UPDATE_CHECK: ${SAQRSEC_UPDATE_CHECK:-}
+      SAQRSEC_DNSLOG_POLL_INTERVAL: ${SAQRSEC_DNSLOG_POLL_INTERVAL:-}
+      # Noise profile for target requests: off (default) | quiet | balanced | aggressive.
+      SAQRSEC_NOISE_PROFILE: ${SAQRSEC_NOISE_PROFILE:-}
+      SAQRSEC_TARGET_USER_AGENT: ${SAQRSEC_TARGET_USER_AGENT:-}
+      # Slow down on a host that answers with rate limits (default on; off to disable).
+      SAQRSEC_TARGET_BACKOFF: ${SAQRSEC_TARGET_BACKOFF:-}
+      # "Not found" answers in a row that mark a sterile path sweep (default 400; off to disable).
+      SAQRSEC_NOT_FOUND_STORM: ${SAQRSEC_NOT_FOUND_STORM:-}
+      # Opt-in shared browser with live view and operator take-over (Function -> Browser),
+      # for CAPTCHAs, 2FA and interactive logins. Default off; see README.
+      SAQRSEC_SHARED_BROWSER: ${SAQRSEC_SHARED_BROWSER:-}
+      SAQRSEC_SHARED_BROWSER_LOCK_TIMEOUT: ${SAQRSEC_SHARED_BROWSER_LOCK_TIMEOUT:-}
+      # Hierarchical run budgets: unset or 0 = unlimited (no change). See README.
+      SAQRSEC_TASK_BUDGET_TOKENS: ${SAQRSEC_TASK_BUDGET_TOKENS:-}
+      SAQRSEC_TASK_BUDGET_TURNS: ${SAQRSEC_TASK_BUDGET_TURNS:-}
+      SAQRSEC_TASK_BUDGET_COST: ${SAQRSEC_TASK_BUDGET_COST:-}
+      SAQRSEC_TASK_BUDGET_USD: ${SAQRSEC_TASK_BUDGET_USD:-}
+      SAQRSEC_INTENT_BUDGET_TOKENS: ${SAQRSEC_INTENT_BUDGET_TOKENS:-}
+      SAQRSEC_INTENT_BUDGET_TURNS: ${SAQRSEC_INTENT_BUDGET_TURNS:-}
+      SAQRSEC_INTENT_BUDGET_COST: ${SAQRSEC_INTENT_BUDGET_COST:-}
+      SAQRSEC_INTENT_BUDGET_USD: ${SAQRSEC_INTENT_BUDGET_USD:-}
+      # Opt-in OpenTelemetry traces over OTLP/HTTP; empty = off. See docs/saqr-OPS.md.
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
+      OTEL_EXPORTER_OTLP_TRACES_HEADERS: ${OTEL_EXPORTER_OTLP_TRACES_HEADERS:-}
+      OTEL_RESOURCE_ATTRIBUTES: ${OTEL_RESOURCE_ATTRIBUTES:-}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-}
+      OTEL_SDK_DISABLED: ${OTEL_SDK_DISABLED:-}
+      OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT: ${OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT:-}
+      SAQRSEC_OTEL_CAPTURE_REASONING: ${SAQRSEC_OTEL_CAPTURE_REASONING:-}
+      OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT: ${OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT:-}
+      # Agent execution runs in disposable per-task worker containers. The
+      # runner is part of this compose file; its token must be set in .env.
+      SAQRSEC_SANDBOX: ${SAQRSEC_SANDBOX:-required}
+      SAQRSEC_STATEFUL_GUARD: ${SAQRSEC_STATEFUL_GUARD:-on}
+      # Opt-in tmux-backed interactive PTY sessions inside worker containers (off by default).
+      # Note: container isolation, egress proxy, and target gate remain active, but Bash-only
+      # argv rules and the built-in "Pipe into a shell" rule do not inspect shell_send input.
+      SAQRSEC_SANDBOX_INTERACTIVE_SHELL: ${SAQRSEC_SANDBOX_INTERACTIVE_SHELL:-}
+      SAQRSEC_RUNNER_URL: ${SAQRSEC_RUNNER_URL:-http://saqrsec-runner:8789}
+      SAQRSEC_RUNNER_TOKEN: ${SAQRSEC_RUNNER_TOKEN:?Please set SAQRSEC_RUNNER_TOKEN in .env}
+    ports:
+      - "${SAQRSEC_BIND_ADDR:-127.0.0.1}:8787:8787"
+      - "127.0.0.1:8788:8788"
+    volumes:
+      # Bind the runtime data directory (traffic index, task files, transcripts, etc.) to data/ in the project root,
+      # so it is easy to inspect/back up on the host and survives container rebuilds.
+      - ./data:/app/data
+      # JWT signing key and secret key (jwt.key, secret.key), kept out of data/, which the file manager browses.
+      # Persisting it keeps users signed in across container rebuilds.
+      - ./keys:/app/keys
+      # Mount skills/ from the project root into the container (overriding the image's built-in /app/skills);
+      # skill changes require no image rebuild — the container reads the host copy.
+      - ./skills:/app/skills
+    logging: *default-logging
+    restart: unless-stopped
+
+  saqrsec-runner:
+    build:
+      context: .
+      dockerfile: saqr-Dockerfile.runner
+    image: saqrsec-runner:local
+    # The runner dials the engine socket (it is the one service that holds it)
+    # and chowns each task's workspace and audit directories to the worker
+    # (sandbox/saqr-docker.go), so it keeps CHOWN only, as the Helm runner does,
+    # and must never gain privileges.
+    security_opt:
+      - "no-new-privileges:true"
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+    networks:
+      - runner-net
+    volumes:
+      # Only the host side of the engine socket is configurable (rootless Podman
+      # exposes it under XDG_RUNTIME_DIR, issue #742). The in-container path stays
+      # fixed so every deployment dials the same socket from inside the runner.
+      - ${SAQRSEC_DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock
+      - ./data/tasks:/app/data/tasks
+      - ./data/egress-audit:/app/data/egress-audit
+      # The panel's skill dir, which the runner mounts read-only into every worker
+      # at the same path, so skills added or edited on the host or in the panel
+      # resolve for sandboxed commands too. Keep its source the same as saqrsec's.
+      - ./skills:/app/skills:ro
+      # The key dir is deliberately NOT mounted here. The runner only needs the key
+      # dir's HOST PATH (to refuse an extra bind that resolves into it); it derives
+      # that from the data mount above, or from SAQRSEC_HOST_KEYS_ROOT, so jwt.key and
+      # secret.key are never exposed to the runner.
+      # Each SAQRSEC_WORKER_EXTRA_BIND_ROOTS entry MUST also be identity-mounted here,
+      # read-only, at the SAME host path, so the runner can resolve the real
+      # (symlink-followed) source and prove it stays inside the root. Example:
+      # - /srv/kb:/srv/kb:ro
+    environment:
+      DOCKER_SOCK: /var/run/docker.sock
+      SAQRSEC_RUNNER_TOKEN: ${SAQRSEC_RUNNER_TOKEN:?Please set SAQRSEC_RUNNER_TOKEN in .env}
+      SAQRSEC_WORKER_IMAGE: ${SAQRSEC_WORKER_IMAGE:-saqrsec-worker:local}
+      SAQRSEC_EGRESS_PROXY_IMAGE: ${SAQRSEC_EGRESS_PROXY_IMAGE:-saqrsec-egress-proxy:local}
+      # Extra operator bind mounts added to every worker (HOST:/mnt/extra/<subpath>[:ro], read-only, strictly under /mnt/extra outside /workspace); see saqr.env.example.
+      SAQRSEC_WORKER_EXTRA_BINDS: ${SAQRSEC_WORKER_EXTRA_BINDS:-}
+      # Allowlist of host roots (comma-separated absolute paths) extra-bind sources
+      # must sit under; each MUST also be identity-mounted RO into this runner (see
+      # volumes). Empty => extra binds are refused. See saqr.env.example.
+      SAQRSEC_WORKER_EXTRA_BIND_ROOTS: ${SAQRSEC_WORKER_EXTRA_BIND_ROOTS:-}
+      SAQRSEC_WORKSPACE_ROOT: /app/data/tasks
+      SAQRSEC_HOST_WORKSPACE_ROOT: ${SAQRSEC_HOST_WORKSPACE_ROOT:-./data/tasks}
+      SAQRSEC_AUDIT_ROOT: /app/data/egress-audit
+      SAQRSEC_HOST_AUDIT_ROOT: ${SAQRSEC_HOST_AUDIT_ROOT:-./data/egress-audit}
+      # Optional: host path of the key dir, used only to refuse extra binds that
+      # resolve into it. Unset => derived from the host data dir (keys/ is a sibling
+      # of data/). Set this only if your keys live outside the compose install dir.
+      SAQRSEC_HOST_KEYS_ROOT: ${SAQRSEC_HOST_KEYS_ROOT:-}
+      SAQRSEC_TASK_NET_PREFIX: ${SAQRSEC_TASK_NET_PREFIX:-saqrsec-task-}
+      # Worker filesystem policy (Linux Landlock): "enforce" (default) confines
+      # every agent command and degrades with a stderr warning where the kernel
+      # or runtime cannot enforce it; "required" fails such an exec closed;
+      # "off" skips the policy. See docs/saqr-SANDBOX.md.
+      SAQRSEC_LANDLOCK: ${SAQRSEC_LANDLOCK:-enforce}
+      SAQRSEC_EGRESS_NET: ${SAQRSEC_EGRESS_NET:-egress-net}
+      SAQRSEC_TASK_DNS: ${SAQRSEC_TASK_DNS:-}
+      SAQRSEC_TASK_EXTRA_HOSTS: ${SAQRSEC_TASK_EXTRA_HOSTS:-}
+      SAQRSEC_WORKER_KVM: ${SAQRSEC_WORKER_KVM:-}
+      SAQRSEC_WORKER_KVM_GID: ${SAQRSEC_WORKER_KVM_GID:-}
+      SAQRSEC_WORKER_MEMORY_MIB: ${SAQRSEC_WORKER_MEMORY_MIB:-}
+      SAQRSEC_ADB_ENDPOINTS: ${SAQRSEC_ADB_ENDPOINTS:-}
+      SAQRSEC_ADB_SERIAL: ${SAQRSEC_ADB_SERIAL:-}
+      # Recording proxy on capture-net. While traffic capture is on, each task's
+      # egress proxy joins that network, checks a request against the task scope
+      # first, then sends it through here to be recorded. Set to an empty value
+      # to keep worker traffic out of the recording (the proxy then dials
+      # targets directly).
+      SAQRSEC_CAPTURE_UPSTREAM: ${SAQRSEC_CAPTURE_UPSTREAM-saqrsec:8788}
+      SAQRSEC_CAPTURE_NET: ${SAQRSEC_CAPTURE_NET:-capture-net}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -H \"Authorization: Bearer $$SAQRSEC_RUNNER_TOKEN\" http://127.0.0.1:8789/v1/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    logging: *default-logging
+    restart: unless-stopped
+
+  saqrsec-worker:
+    build:
+      context: .
+      dockerfile: saqr-Dockerfile.worker
+    image: saqrsec-worker:local
+    profiles: ["build-only"]
+
+  saqrsec-egress-proxy:
+    build:
+      context: .
+      dockerfile: saqr-Dockerfile.egress-proxy
+    image: saqrsec-egress-proxy:local
+    profiles: ["build-only"]
+
+networks:
+  runner-net:
+    internal: true
+  egress-net:
+    name: ${SAQRSEC_EGRESS_NET:-egress-net}
+    driver: bridge
+  capture-net:
+    name: ${SAQRSEC_CAPTURE_NET:-capture-net}
+    driver: bridge
+    internal: true
+
+volumes:
+  pgdata:
