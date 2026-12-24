@@ -230,8 +230,8 @@ the backup back into that Secret instead. Only then run the last block, which st
     --overrides='{"spec":{"imagePullSecrets":'"${pull:-null}"',"nodeSelector":'"${nodes:-null}"',
       "affinity":'"${affinity:-null}"',"tolerations":'"${tolerations:-null}"',
       "containers":[{"name":"saqrsec-keys-restore","image":"'"$image"'","stdin":true,"stdinOnce":true,
-      "command":["tar","-C","/app/saqr-keys","-xf","-","./secret.key"],"securityContext":{"runAsUser":0},
-      "volumeMounts":[{"name":"keys","mountPath":"/app/saqr-keys"}]}],
+      "command":["tar","-C","/app/keys","-xf","-","./secret.key"],"securityContext":{"runAsUser":0},
+      "volumeMounts":[{"name":"keys","mountPath":"/app/keys"}]}],
       "volumes":[{"name":"keys","persistentVolumeClaim":{"claimName":"'"$claim"'"}}]}}' \
     <"$backup/saqrsec-keys.tar"
 )

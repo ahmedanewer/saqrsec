@@ -54,8 +54,8 @@ export const sideAPI = {
     } satisfies SideHistory;
   },
   ask: (parent: string, question: string, client_request_id: string) =>
-    request<SideExchange>(`${parent}/saqr-side-questions`, "POST", { question, client_request_id }),
-  clear: (parent: string) => request(`${parent}/saqr-side-questions`, "DELETE"),
+    request<SideExchange>(`${parent}/side-questions`, "POST", { question, client_request_id }),
+  clear: (parent: string) => request(`${parent}/side-questions`, "DELETE"),
   cancel: (id: string) => request(`/api/side-questions/${id}/cancel`, "POST"),
 };
 

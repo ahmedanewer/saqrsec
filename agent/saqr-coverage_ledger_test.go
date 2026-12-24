@@ -424,7 +424,7 @@ func TestRecordCoverageValidatesAutoSummaryGeneratedEvidencePG(t *testing.T) {
 			"risk_area": "route_discovery",
 			"outcome": "no_issue_found",
 			"discovery_artifact": {
-				"wordlist_run": {"wordlist": "skills/api-recon/wordlists/saqr-api.txt", "entries_tested": 60, "discovered": ["/saqr-api"]},
+				"wordlist_run": {"wordlist": "skills/api-recon/wordlists/saqr-api.txt", "entries_tested": 60, "discovered": ["/api"]},
 				"nested_paths": ["/api/v1/health"],
 				"parameters_tested": ["id", "filter"],
 				"method_matrix": ["GET /api: 404 (%s)"],

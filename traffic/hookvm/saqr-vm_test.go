@@ -488,7 +488,7 @@ func OnRequest(req *Request) error {
 	for run := range 20 {
 		req := &Request{
 			Scheme: "https", Host: "example.test", Port: "443",
-			Method: "POST", Path: "/saqr-api",
+			Method: "POST", Path: "/api",
 			Body: append([]byte(nil), inputBody...),
 		}
 		if err := prog.RunRequest(context.Background(), req, RunOptions{}); err != nil {

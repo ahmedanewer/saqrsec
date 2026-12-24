@@ -35,7 +35,7 @@ func TestPreviewLLMPolicy(t *testing.T) {
 		{"no automatic hints", `{"provider":"openai","base_url":"` + upstream.URL + `/v1"}`, "unknown", "", false, false, 200},
 		{"default openai", `{"provider":"openai"}`, "openai", "", false, false, 200},
 		{"responses", `{"provider":"openai-responses","base_url":"https://ark.cn-beijing.volces.com/api/v3/responses","prompt_cache_key_mode":"auto"}`, "ark", "", true, false, 200},
-		{"bedrock wire format", `{"provider":"bedrock-gateway","base_url":"https://openrouter.ai/saqr-api","session_header_mode":"auto"}`, "openrouter", "x-session-id", false, false, 200},
+		{"bedrock wire format", `{"provider":"bedrock-gateway","base_url":"https://openrouter.ai/api","session_header_mode":"auto"}`, "openrouter", "x-session-id", false, false, 200},
 		{"unsupported protocol", `{"provider":"anthropic","base_url":"https://tokenhub.tencentmaas.com/v1"}`, "unknown", "", false, false, 200},
 		{"invalid header", `{"provider":"openai","session_header_mode":"custom","session_header_key":"Authorization"}`, "", "", false, false, 400},
 		{"unsupported key", `{"provider":"anthropic","prompt_cache_key_mode":"session"}`, "", "", false, false, 400},

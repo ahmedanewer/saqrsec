@@ -1161,7 +1161,7 @@ func TestRedactSignalTextFieldBoundaries(t *testing.T) {
 		// does not leave the later pairs visible.
 		{in: `Cookie: "theme=dark"; sid=qwerty123`, want: "Cookie=[REDACTED]"},
 		// The rest of an object literal is not a cookie value.
-		{in: `const cfg = {cookie: true, upstream: "http://upstream.internal:8080/saqr-api"};`, leakFree: "http://upstream.internal:8080/saqr-api"},
+		{in: `const cfg = {cookie: true, upstream: "http://upstream.internal:8080/api"};`, leakFree: "http://upstream.internal:8080/api"},
 		// A host and port is not an assignment.
 		{in: "Host: token:8080", want: "Host: token:8080"},
 		// A quoted value may sit on the line below its label.
@@ -1173,23 +1173,23 @@ func TestRedactSignalTextFieldBoundaries(t *testing.T) {
 		{in: "GET / Cookie: theme=dark; sid=qwerty123", want: "GET / Cookie=[REDACTED]"},
 		{in: "cookie:\n\"https://cookie-secret.internal\"", want: "cookie=[REDACTED]"},
 		// The same object literal with a space after the brace keeps its URL.
-		{in: `{ cookie: true, upstream: "http://upstream.internal:8080/saqr-api"}`, leakFree: "http://upstream.internal:8080/saqr-api"},
+		{in: `{ cookie: true, upstream: "http://upstream.internal:8080/api"}`, leakFree: "http://upstream.internal:8080/api"},
 		// A cookie field whose value is on the next line still redacts it.
 		{in: "cookie: \n\"https://cookie-secret.internal\"", want: "cookie=[REDACTED]"},
 		// A Set-Cookie value keeps its Expires date and loses the session.
 		{in: "Set-Cookie: sid=secret123; Expires=Wed, 21 Oct 2026 07:28:00 GMT; Path=/", want: "Set-Cookie=[REDACTED]"},
 		// A URL authority and a diagnostic are not assignments.
-		{in: "http://token:8080/saqr-api", want: "http://token:8080/saqr-api"},
+		{in: "http://token:8080/api", want: "http://token:8080/api"},
 		{in: `unrecognized token: "'foo"`, want: `unrecognized token: "'foo"`},
 		{in: `sqlite3.OperationalError: unrecognized token: "'foo"`, want: `sqlite3.OperationalError: unrecognized token: "'foo"`},
 		{in: "upstream http://token:8080/api failed", want: "upstream http://token:8080/api failed"},
-		{in: "https://token:8443/saqr-api", want: "https://token:8443/saqr-api"},
+		{in: "https://token:8443/api", want: "https://token:8443/api"},
 		// The same labels in a header block are assignments and still go.
 		{in: `token: "abcdef123456"`, want: "token=[REDACTED]"},
 		// A secret that merely contains a slash is still an assignment; only a
 		// port with an optional path is left alone.
 		{in: "token=abc/def", want: "token=[REDACTED]"},
-		{in: "token:8080/saqr-api", want: "token:8080/saqr-api"},
+		{in: "token:8080/api", want: "token:8080/api"},
 		// A purely numeric secret is still redacted.
 		{in: "session_id=482910", want: "session_id=[REDACTED]"},
 		// A hyphenated JSON key is the same key.

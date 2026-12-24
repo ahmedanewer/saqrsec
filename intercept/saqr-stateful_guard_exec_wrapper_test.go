@@ -80,7 +80,7 @@ func TestClassifyHTTPActionExecWrapperMutations(t *testing.T) {
 		{
 			// A shell child runs its -c payload, which is classified on its own.
 			name:      "find_exec_sh_post",
-			command:   `find . -exec sh -c 'curl -d x https://target.lab.local/saqr-api' \;`,
+			command:   `find . -exec sh -c 'curl -d x https://target.lab.local/api' \;`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -94,20 +94,20 @@ func TestClassifyHTTPActionExecWrapperMutations(t *testing.T) {
 			// An interpreter child is read through its payload, so python's own
 			// -d (debug) is not curl's body flag: this GET stays a read.
 			name:      "find_exec_python_debug_get",
-			command:   `find . -exec python3 -d -c 'import requests; requests.get("https://target.lab.local/saqr-api")' \;`,
+			command:   `find . -exec python3 -d -c 'import requests; requests.get("https://target.lab.local/api")' \;`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "find_exec_python_post",
-			command:   `find . -exec python3 -c 'import requests; requests.post("https://target.lab.local/saqr-api")' \;`,
+			command:   `find . -exec python3 -c 'import requests; requests.post("https://target.lab.local/api")' \;`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// A bundled shell flag: -lc ends in -c, which takes the payload.
 			name:      "find_exec_bash_bundled_lc_post",
-			command:   `find . -exec bash -lc 'curl -d x https://target.lab.local/saqr-api' \;`,
+			command:   `find . -exec bash -lc 'curl -d x https://target.lab.local/api' \;`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -120,34 +120,34 @@ func TestClassifyHTTPActionExecWrapperMutations(t *testing.T) {
 		{
 			// node accepts --eval=CODE as one word.
 			name:      "find_exec_node_eval_attached_post",
-			command:   `find . -exec node --eval='fetch("https://target.lab.local/saqr-api",{method:"POST"})' \;`,
+			command:   `find . -exec node --eval='fetch("https://target.lab.local/api",{method:"POST"})' \;`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "find_exec_node_eval_attached_get",
-			command:   `find . -exec node --eval='fetch("https://target.lab.local/saqr-api")' \;`,
+			command:   `find . -exec node --eval='fetch("https://target.lab.local/api")' \;`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// $0 is the first word after the program, and a flag can come from it.
 			name:      "find_exec_bash_dollar_zero_post",
-			command:   `find . -exec bash -c 'curl "$0" x https://target.lab.local/saqr-api' -d \;`,
+			command:   `find . -exec bash -c 'curl "$0" x https://target.lab.local/api' -d \;`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// Braced positional references read the same arguments.
 			name:      "find_exec_bash_braced_positional_post",
-			command:   `find . -exec bash -c 'curl ${1} x https://target.lab.local/saqr-api' sh -d \;`,
+			command:   `find . -exec bash -c 'curl ${1} x https://target.lab.local/api' sh -d \;`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// PowerShell takes -c as the short form of -Command.
 			name:      "find_exec_pwsh_short_command_post",
-			command:   `find . -exec pwsh -c 'curl -d x https://target.lab.local/saqr-api' \;`,
+			command:   `find . -exec pwsh -c 'curl -d x https://target.lab.local/api' \;`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -169,14 +169,14 @@ func TestClassifyHTTPActionExecWrapperMutations(t *testing.T) {
 			// The invoking shell consumes the backslash inside double quotes,
 			// so the reference is live and -d is program text.
 			name:      "find_exec_bash_c_double_quoted_escaped_positional",
-			command:   `find . -exec bash -c "curl \$1 x https://target.lab.local/saqr-api" sh -d \;`,
+			command:   `find . -exec bash -c "curl \$1 x https://target.lab.local/api" sh -d \;`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// PowerShell parameter names are case-insensitive.
 			name:      "find_exec_pwsh_command_lowercase",
-			command:   `find . -exec pwsh -command 'curl -d x https://target.lab.local/saqr-api' \;`,
+			command:   `find . -exec pwsh -command 'curl -d x https://target.lab.local/api' \;`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -184,14 +184,14 @@ func TestClassifyHTTPActionExecWrapperMutations(t *testing.T) {
 			// The short alias is a PowerShell parameter too, so its case does
 			// not change what it means: -C carries the program just as -c does.
 			name:      "find_exec_pwsh_uppercase_short_command_post",
-			command:   `find . -exec pwsh -C 'curl -d x https://target.lab.local/saqr-api' \;`,
+			command:   `find . -exec pwsh -C 'curl -d x https://target.lab.local/api' \;`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// Mixed case on the long form, as a control for the same rule.
 			name:      "find_exec_pwsh_mixed_case_command_post",
-			command:   `find . -exec pwsh -CoMmAnD 'curl -d x https://target.lab.local/saqr-api' \;`,
+			command:   `find . -exec pwsh -CoMmAnD 'curl -d x https://target.lab.local/api' \;`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},

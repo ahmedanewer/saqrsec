@@ -45,7 +45,7 @@ func TestInsertAssetsTriggersEnrichment(t *testing.T) {
 		{name: "non-http service is skipped", typ: "service", item: assetInputItem{ServiceName: "ssh", Port: 22}},
 		{name: "ip is skipped", typ: "ip", item: assetInputItem{IP: "203.0.113.7"}},
 		{name: "app is skipped", typ: "app", item: assetInputItem{AppName: "portal"}},
-		{name: "endpoint is skipped", typ: "endpoint", item: assetInputItem{URL: "https://example.com/saqr-api", Method: "GET"}},
+		{name: "endpoint is skipped", typ: "endpoint", item: assetInputItem{URL: "https://example.com/api", Method: "GET"}},
 		{name: "blank domain is skipped", typ: "subdomain", item: assetInputItem{Domain: "   "}},
 	}
 	for _, tc := range cases {

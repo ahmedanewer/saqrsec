@@ -209,7 +209,7 @@ func TestStagnationEventCurrentBecomesStaleAfterOracleChange(t *testing.T) {
 	tr := NewStagnationTracker(3)
 	sample := func(status int, body string, id string) StagnationEvent {
 		return tr.Observe(StagnationSample{
-			TaskID: "7", Host: "app.example.test", Method: "GET", Template: "/saqr-api",
+			TaskID: "7", Host: "app.example.test", Method: "GET", Template: "/api",
 			ExchangeID: id, StatusCode: status, ContentType: "application/json",
 			Body: []byte(body),
 		})

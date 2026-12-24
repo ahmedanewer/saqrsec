@@ -150,7 +150,7 @@ func TestSharedBrowserOptInDefaultOff(t *testing.T) {
 		t.Fatalf("shared browser must default to off")
 	}
 	w := httptest.NewRecorder()
-	s.browserStatus(w, httptest.NewRequest(http.MethodGet, "/api/browser/saqr-status", nil))
+	s.browserStatus(w, httptest.NewRequest(http.MethodGet, "/api/browser/status", nil))
 	if w.Code != 200 {
 		t.Fatalf("status HTTP %d", w.Code)
 	}

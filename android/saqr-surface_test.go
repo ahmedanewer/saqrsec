@@ -62,7 +62,7 @@ func TestParseAPKPlainXMLManifest(t *testing.T) {
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="myapp" android:host="open" android:pathPrefix="/saqr-item"/>
+        <data android:scheme="myapp" android:host="open" android:pathPrefix="/item"/>
       </intent-filter>
     </activity>
     <service android:name="com.example.app.SyncService"/>
@@ -132,7 +132,7 @@ func TestParseAPKPlainXMLManifest(t *testing.T) {
 	}
 	if len(act.IntentFilters) != 1 || len(act.IntentFilters[0].Actions) != 1 ||
 		len(act.IntentFilters[0].Data) != 1 || act.IntentFilters[0].Data[0].Scheme != "myapp" ||
-		act.IntentFilters[0].Data[0].Host != "open" || act.IntentFilters[0].Data[0].PathPrefix != "/saqr-item" {
+		act.IntentFilters[0].Data[0].Host != "open" || act.IntentFilters[0].Data[0].PathPrefix != "/item" {
 		t.Fatalf("activity filters = %+v", act.IntentFilters)
 	}
 	svc := findComponent(t, s, "service", "com.example.app.SyncService")
@@ -248,7 +248,7 @@ func TestParseAPKBinaryManifest(t *testing.T) {
 	doc := encodeAXML(root)
 	apk := buildZip(t, map[string][]byte{
 		"AndroidManifest.xml": doc,
-		"classes.dex":         []byte("https://binary.example.com/saqr-api"),
+		"classes.dex":         []byte("https://binary.example.com/api"),
 	})
 	s, err := ParseAPK(apk)
 	if err != nil {

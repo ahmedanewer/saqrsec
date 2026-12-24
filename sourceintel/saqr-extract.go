@@ -767,7 +767,7 @@ func nextJSRoutePath(relPath string) (routePath string, isAppRouter bool, ok boo
 		trimmed := strings.TrimPrefix(p, "pages")
 		ext := filepath.Ext(trimmed)
 		trimmed = strings.TrimSuffix(trimmed, ext)
-		trimmed = strings.TrimSuffix(trimmed, "/saqr-index")
+		trimmed = strings.TrimSuffix(trimmed, "/index")
 		return normalizeRoutePath(trimmed), false, true
 	}
 	return "", false, false

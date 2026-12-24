@@ -253,7 +253,7 @@ Alternatively, extend `findings` with nullable `source`, `file`, `line`, `finger
 - `PATCH /api/codereview/findings/{id}` — triage state, severity, reason; recompute check.
 - `POST /api/codereview/findings/{id}/fix` — start remediation (idempotent).
 - `POST /api/codereview/findings/{id}/retest` — after a fix.
-- `GET /api/codereview/repos/{id}/saqr-index` — index stats and unsupported languages.
+- `GET /api/codereview/repos/{id}/index` — index stats and unsupported languages.
 
 Server routes in SAQRSEC use Go 1.22+ `mux.HandleFunc("METHOD /path/{id}", ...)`; follow that style.
 

@@ -1332,7 +1332,7 @@ func TestHostMatchesBoundaryRejectsPartialIPv6Matches(t *testing.T) {
 		{
 			name:  "matches bracketed loopback with port",
 			hosts: []string{"::1"},
-			text:  "Check [::1]:8080/saqr-status",
+			text:  "Check [::1]:8080/status",
 			want:  true,
 		},
 	}

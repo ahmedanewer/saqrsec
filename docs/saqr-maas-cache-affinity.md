@@ -43,7 +43,7 @@ Automatic matches require HTTPS, the exact parsed hostname, default port or 443,
 | Endpoint / path prefix | API formats | Automatic header | Automatic body key / recovery | Evidence |
 | --- | --- | --- | --- | --- |
 | `tokenhub.tencentmaas.com/v1` | Chat | `X-Session-ID` | Key; one expired-binding recovery | [Caching](https://cloud.tencent.com/document/product/1823/131410), [Chat fields](https://cloud.tencent.com/document/product/1823/135872), [error codes](https://cloud.tencent.com/document/product/1823/131595) |
-| `openrouter.ai/saqr-api` | Chat, Responses, Messages | `x-session-id` | Neither | [Sticky routing](https://openrouter.ai/docs/guides/best-practices/prompt-caching), [Messages](https://openrouter.ai/docs/api/api-reference/anthropic-messages/create-a-message) |
+| `openrouter.ai/api` | Chat, Responses, Messages | `x-session-id` | Neither | [Sticky routing](https://openrouter.ai/docs/guides/best-practices/prompt-caching), [Messages](https://openrouter.ai/docs/api/api-reference/anthropic-messages/create-a-message) |
 | `api.fireworks.ai/inference/v1` | Chat | `x-session-affinity` | Neither | [Prompt caching](https://docs.fireworks.ai/guides/prompt-caching) |
 | `api.modelarts-maas.com`, `api-ap-southeast-1.modelarts-maas.com` | Chat, Messages | `X-Session-ID` | Neither | [MaaS caching guide](https://support.huaweicloud.com/bestpractice-maas/bestpractice_maas_0027_02.html) |
 | `opencode.ai/inference/openai`, `/inference/go/openai` | Chat, Responses | `x-opencode-session` | Neither | [Harness integration](https://opencode.ai/docs/console/harnesses/) |

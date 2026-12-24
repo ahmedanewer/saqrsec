@@ -132,7 +132,7 @@ func TestWorkerPolicyWritableDirs(t *testing.T) {
 	if contains(p.Paths(Write), "/app/skills") {
 		t.Error("/app/skills must not be writable")
 	}
-	for _, path := range []string{"/app", "/saqr-data", "/root", "/dev/shm", "/home", "/srv", "/media"} {
+	for _, path := range []string{"/app", "/data", "/root", "/dev/shm", "/home", "/srv", "/media"} {
 		for _, access := range []Access{Read, Write, Execute, Read | Write | Execute} {
 			if contains(p.Paths(access), path) {
 				t.Errorf("%s must not be granted %s in the worker policy", path, access)

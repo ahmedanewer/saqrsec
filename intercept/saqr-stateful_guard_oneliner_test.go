@@ -18,25 +18,25 @@ func TestClassifyHTTPActionLanguageOneLinerMutations(t *testing.T) {
 	}{
 		{
 			name:      "php_custom_request_delete",
-			command:   `php -r '$c=curl_init("https://target.lab.local/saqr-api");curl_setopt($c,CURLOPT_CUSTOMREQUEST,"DELETE");curl_exec($c);'`,
+			command:   `php -r '$c=curl_init("https://target.lab.local/api");curl_setopt($c,CURLOPT_CUSTOMREQUEST,"DELETE");curl_exec($c);'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "php_custom_request_put_attached",
-			command:   `php -r '$c=curl_init("https://target.lab.local/saqr-api");curl_setopt($c,CURLOPT_CUSTOMREQUEST,"PUT");'`,
+			command:   `php -r '$c=curl_init("https://target.lab.local/api");curl_setopt($c,CURLOPT_CUSTOMREQUEST,"PUT");'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "php_post_flag",
-			command:   `php -r '$c=curl_init("https://target.lab.local/saqr-api");curl_setopt($c,CURLOPT_POST,1);'`,
+			command:   `php -r '$c=curl_init("https://target.lab.local/api");curl_setopt($c,CURLOPT_POST,1);'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "php_postfields",
-			command:   `php -r '$c=curl_init("https://target.lab.local/saqr-api");curl_setopt($c,CURLOPT_POSTFIELDS,"a=1");'`,
+			command:   `php -r '$c=curl_init("https://target.lab.local/api");curl_setopt($c,CURLOPT_POSTFIELDS,"a=1");'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -48,19 +48,19 @@ func TestClassifyHTTPActionLanguageOneLinerMutations(t *testing.T) {
 		},
 		{
 			name:      "ruby_net_http_post",
-			command:   `ruby -e 'require "net/http";Net::HTTP::Post.new(URI("https://target.lab.local/saqr-api"))'`,
+			command:   `ruby -e 'require "net/http";Net::HTTP::Post.new(URI("https://target.lab.local/api"))'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "ruby_net_http_delete",
-			command:   `ruby -e 'Net::HTTP::Delete.new(URI("https://target.lab.local/saqr-api"))'`,
+			command:   `ruby -e 'Net::HTTP::Delete.new(URI("https://target.lab.local/api"))'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "perl_http_request_post",
-			command:   `perl -MLWP::UserAgent -e '$ua->request(HTTP::Request->new(POST=>"https://target.lab.local/saqr-api"))'`,
+			command:   `perl -MLWP::UserAgent -e '$ua->request(HTTP::Request->new(POST=>"https://target.lab.local/api"))'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -68,50 +68,50 @@ func TestClassifyHTTPActionLanguageOneLinerMutations(t *testing.T) {
 			// A custom request that carries a read method stays a read: the
 			// lease must not be taken for it.
 			name:      "php_custom_request_get",
-			command:   `php -r '$c=curl_init("https://target.lab.local/saqr-api");curl_setopt($c,CURLOPT_CUSTOMREQUEST,"GET");'`,
+			command:   `php -r '$c=curl_init("https://target.lab.local/api");curl_setopt($c,CURLOPT_CUSTOMREQUEST,"GET");'`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "ruby_net_http_get",
-			command:   `ruby -e 'Net::HTTP::Get.new(URI("https://target.lab.local/saqr-api"))'`,
+			command:   `ruby -e 'Net::HTTP::Get.new(URI("https://target.lab.local/api"))'`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "perl_http_request_get",
-			command:   `perl -MLWP::UserAgent -e '$ua->request(HTTP::Request->new(GET=>"https://target.lab.local/saqr-api"))'`,
+			command:   `perl -MLWP::UserAgent -e '$ua->request(HTTP::Request->new(GET=>"https://target.lab.local/api"))'`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// curl_setopt($c, CURLOPT_POST, false) leaves the request a GET.
 			name:      "php_post_flag_false",
-			command:   `php -r '$c=curl_init("https://target.lab.local/saqr-api");curl_setopt($c,CURLOPT_POST,false);'`,
+			command:   `php -r '$c=curl_init("https://target.lab.local/api");curl_setopt($c,CURLOPT_POST,false);'`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "php_post_flag_true",
-			command:   `php -r '$c=curl_init("https://target.lab.local/saqr-api");curl_setopt($c,CURLOPT_POST,true);'`,
+			command:   `php -r '$c=curl_init("https://target.lab.local/api");curl_setopt($c,CURLOPT_POST,true);'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "perl_http_request_quoted_post",
-			command:   `perl -MLWP::UserAgent -e '$ua->request(HTTP::Request->new("POST", "https://target.lab.local/saqr-api"))'`,
+			command:   `perl -MLWP::UserAgent -e '$ua->request(HTTP::Request->new("POST", "https://target.lab.local/api"))'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "perl_http_request_single_quoted_put",
-			command:   `perl -e 'HTTP::Request->new('"'"'PUT'"'"', "https://target.lab.local/saqr-api")'`,
+			command:   `perl -e 'HTTP::Request->new('"'"'PUT'"'"', "https://target.lab.local/api")'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "perl_http_request_quoted_get",
-			command:   `perl -e 'HTTP::Request->new("GET", "https://target.lab.local/saqr-api")'`,
+			command:   `perl -e 'HTTP::Request->new("GET", "https://target.lab.local/api")'`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -145,14 +145,14 @@ func TestClassifyHTTPActionLanguageOneLinerMutations(t *testing.T) {
 			// Ruby interpolation is code inside a double quoted string: the
 			// POST class there is a real request, not printed text.
 			name:      "ruby_interpolated_post",
-			command:   `ruby -e 'require "net/http";u=URI("https://target.lab.local/saqr-api");Net::HTTP.start(u.host,u.port,use_ssl:true){|h|puts "#{h.request(Net::HTTP::Post.new(u.request_uri)).code}"}'`,
+			command:   `ruby -e 'require "net/http";u=URI("https://target.lab.local/api");Net::HTTP.start(u.host,u.port,use_ssl:true){|h|puts "#{h.request(Net::HTTP::Post.new(u.request_uri)).code}"}'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// An apostrophe inside one literal must not hide a later call.
 			name:      "php_apostrophe_then_post",
-			command:   `php -r '$note="it's";$c=curl_init("https://target.lab.local/saqr-api");curl_setopt($c,CURLOPT_POST,true);curl_exec($c);'`,
+			command:   `php -r '$note="it's";$c=curl_init("https://target.lab.local/api");curl_setopt($c,CURLOPT_POST,true);curl_exec($c);'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -174,14 +174,14 @@ func TestClassifyHTTPActionLanguageOneLinerMutations(t *testing.T) {
 		{
 			// Net::HTTP::Post::new and a newline before the call are both valid.
 			name:      "ruby_double_colon_new_post",
-			command:   `ruby -e 'Net::HTTP::Post::new(URI("https://target.lab.local/saqr-api"))'`,
+			command:   `ruby -e 'Net::HTTP::Post::new(URI("https://target.lab.local/api"))'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// curl_setopt_array takes the options as an array with =>.
 			name:      "php_setopt_array_post",
-			command:   `php -r '$c=curl_init("https://target.lab.local/saqr-api");curl_setopt_array($c, [CURLOPT_POST => true]);'`,
+			command:   `php -r '$c=curl_init("https://target.lab.local/api");curl_setopt_array($c, [CURLOPT_POST => true]);'`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},

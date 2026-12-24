@@ -44,7 +44,7 @@ func TestParseInitialGoalTarget(t *testing.T) {
 			wantOK:   true,
 			wantKind: "subdomain",
 			wantVal:  "example.com",
-			wantURL:  "https://example.com/saqr-api",
+			wantURL:  "https://example.com/api",
 		},
 		{
 			name:     "multi-URL goal extracts only primary target",

@@ -380,8 +380,8 @@ func TestClassifyHTTPActionCommandFlags(t *testing.T) {
 		{`curl --json '{"role":"admin"}' https://target.lab.local/api/users`, true},
 		{`curl -T shell.php https://target.lab.local/upload/`, true},
 		{`curl --upload-file shell.php https://target.lab.local/upload/`, true},
-		{`curl --data-ascii a=1 https://target.lab.local/saqr-api`, true},
-		{`wget --post-data 'a=1' https://target.lab.local/saqr-api`, true},
+		{`curl --data-ascii a=1 https://target.lab.local/api`, true},
+		{`wget --post-data 'a=1' https://target.lab.local/api`, true},
 		{`wget --method=DELETE https://target.lab.local/api/1`, true},
 		// -X at the end of a short-option cluster: curl parses -sSX POST as
 		// -s -S -X POST, so these are mutating requests.
@@ -430,10 +430,10 @@ func TestClassifyHTTPActionAttachedShortOptionValues(t *testing.T) {
 		command  string
 		mutating bool
 	}{
-		{`curl -dfoo=1 https://target.lab.local/saqr-api`, true},
+		{`curl -dfoo=1 https://target.lab.local/api`, true},
 		{`curl -Tshell.php https://target.lab.local/upload/`, true},
 		{`curl -Ffile=@payload.txt https://target.lab.local/upload`, true},
-		{`curl -d@payload.json https://target.lab.local/saqr-api`, true},
+		{`curl -d@payload.json https://target.lab.local/api`, true},
 		// Read-only short flags whose values are attached or separate stay
 		// read-only, including the read-only -D (headers) and -f (fail) that
 		// share a case-insensitive spelling with -d and -F.
@@ -505,7 +505,7 @@ func TestCheckStatefulToolMultiHostLeaseAcquisitionIsAtomic(t *testing.T) {
 	}
 
 	ctx := WithStatefulActor(WithStatefulGuard(context.Background(), g), "task-1", 20)
-	input := json.RawMessage(`{"command":"curl -X POST https://a.lab.local/api && curl -X POST https://c.lab.local/api && curl -X POST https://b.lab.local/saqr-api"}`)
+	input := json.RawMessage(`{"command":"curl -X POST https://a.lab.local/api && curl -X POST https://c.lab.local/api && curl -X POST https://b.lab.local/api"}`)
 	err := CheckStatefulTool(ctx, "Bash", input, "", "")
 	if err == nil || !strings.Contains(err.Error(), "b.lab.local") || !strings.Contains(err.Error(), "intent #10") {
 		t.Fatalf("expected conflict on b.lab.local held by #10, got %v", err)
@@ -682,7 +682,7 @@ func TestClassifyHTTPActionADBCommandsAndCompoundMutations(t *testing.T) {
 		{
 			name:      "compound_adb_and_curl_body",
 			tool:      "Bash",
-			command:   `adb shell am start -d https://example.com/open && curl -d x https://example.com/saqr-api`,
+			command:   `adb shell am start -d https://example.com/open && curl -d x https://example.com/api`,
 			wantMut:   true,
 			wantHosts: []string{"example.com"},
 		},
@@ -775,7 +775,7 @@ func TestStatefulGuardAllowsADBDeeplinkWithoutPoisoningBaseline(t *testing.T) {
 
 	// A subsequent HTTP mutation to target.lab.local still requires a real GET baseline.
 	curlInput, _ := json.Marshal(map[string]string{
-		"command": `curl -d "x=1" https://target.lab.local/saqr-api`,
+		"command": `curl -d "x=1" https://target.lab.local/api`,
 	})
 	if err := CheckStatefulTool(ctx, "Bash", curlInput, "", ""); err == nil {
 		t.Fatal("curl mutation after adb deeplink must still require a read-only HTTP baseline")
@@ -855,7 +855,7 @@ func TestClassifyHTTPActionReadOnlyPipelinesAndPositiveControls(t *testing.T) {
 		},
 		{
 			name:      "python_debug_flag_get",
-			command:   `python3 -d -c 'import requests; requests.get("https://target.lab.local/saqr-api")'`,
+			command:   `python3 -d -c 'import requests; requests.get("https://target.lab.local/api")'`,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
@@ -899,29 +899,29 @@ func TestClassifyHTTPActionReadOnlyPipelinesAndPositiveControls(t *testing.T) {
 		name    string
 		command string
 	}{
-		{"curl_dash_d", `curl -d 'a=1' http://target.lab.local/saqr-api`},
+		{"curl_dash_d", `curl -d 'a=1' http://target.lab.local/api`},
 		{"curl_dash_F", `curl -F 'file=@payload.txt' http://target.lab.local/upload`},
-		{"curl_json", `curl --json '{"role":"admin"}' http://target.lab.local/saqr-api`},
-		{"curl_X_POST", `curl -X POST http://target.lab.local/saqr-api`},
-		{"wget_post_data", `wget --post-data 'a=1' http://target.lab.local/saqr-api`},
-		{"python_requests_post", `python3 -c 'import requests; requests.post("http://target.lab.local/saqr-api", json={"a":1})'`},
+		{"curl_json", `curl --json '{"role":"admin"}' http://target.lab.local/api`},
+		{"curl_X_POST", `curl -X POST http://target.lab.local/api`},
+		{"wget_post_data", `wget --post-data 'a=1' http://target.lab.local/api`},
+		{"python_requests_post", `python3 -c 'import requests; requests.post("http://target.lab.local/api", json={"a":1})'`},
 		{"sqlmap_data", `sqlmap -u http://target.lab.local/api --data="id=1"`},
 		{"curl_d_piped_to_tr", `curl -d 'a=1' http://target.lab.local/api | tr -d '\r'`},
-		{"readonly_then_curl_post", `curl -s http://target.lab.local/ | grep -F admin && curl -X POST http://target.lab.local/saqr-api`},
+		{"readonly_then_curl_post", `curl -s http://target.lab.local/ | grep -F admin && curl -X POST http://target.lab.local/api`},
 		{"timeout_httpie_post", `timeout 10 http POST http://target.lab.local/api a=1`},
 		{"xargs_curl_post", `echo id | xargs -I{} curl -X POST -d 'x=1' http://target.lab.local/{}`},
 		{"xargs_replace_no_eq_curl_post", `printf '%s\n' id | xargs --replace curl -X POST https://target.lab.local/api/{}`},
 		{"xargs_replace_eq_curl_post", `printf '%s\n' id | xargs --replace={} curl -X POST https://target.lab.local/api/{}`},
-		{"xargs_eof_no_eq_curl_post", `printf '%s\n' id | xargs --eof curl -X POST https://target.lab.local/saqr-api`},
-		{"bash_c_curl_d", `bash -c 'curl -d x http://target.lab.local/saqr-api'`},
-		{"python_os_system_curl_post", `python3 -c 'import os; os.system("curl -X POST https://target.lab.local/saqr-api")'`},
-		{"python_subprocess_list_curl_post", `python3 -c 'import subprocess; subprocess.run(["curl", "-X", "POST", "https://target.lab.local/saqr-api"])'`},
+		{"xargs_eof_no_eq_curl_post", `printf '%s\n' id | xargs --eof curl -X POST https://target.lab.local/api`},
+		{"bash_c_curl_d", `bash -c 'curl -d x http://target.lab.local/api'`},
+		{"python_os_system_curl_post", `python3 -c 'import os; os.system("curl -X POST https://target.lab.local/api")'`},
+		{"python_subprocess_list_curl_post", `python3 -c 'import subprocess; subprocess.run(["curl", "-X", "POST", "https://target.lab.local/api"])'`},
 		{"python_heredoc_curl_post", "python3 -d <<'EOF'\nimport os\nos.system(\"curl -X POST https://target.lab.local/api\")\nEOF"},
-		{"node_execsync_wget_post", `node -e 'require("child_process").execSync("wget --post-data a=1 https://target.lab.local/saqr-api")'`},
-		{"exec_curl_post", `exec curl -X POST https://target.lab.local/saqr-api`},
-		{"exec_flags_curl_post", `exec -a fake -c -l curl -X POST https://target.lab.local/saqr-api`},
-		{"busybox_wget_post_data", `busybox wget --post-data 'a=1' https://target.lab.local/saqr-api`},
-		{"eval_curl_post", `eval "curl -X POST https://target.lab.local/saqr-api"`},
+		{"node_execsync_wget_post", `node -e 'require("child_process").execSync("wget --post-data a=1 https://target.lab.local/api")'`},
+		{"exec_curl_post", `exec curl -X POST https://target.lab.local/api`},
+		{"exec_flags_curl_post", `exec -a fake -c -l curl -X POST https://target.lab.local/api`},
+		{"busybox_wget_post_data", `busybox wget --post-data 'a=1' https://target.lab.local/api`},
+		{"eval_curl_post", `eval "curl -X POST https://target.lab.local/api"`},
 	}
 	for _, tc := range mutatingCases {
 		t.Run("mutating/"+tc.name, func(t *testing.T) {

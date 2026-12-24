@@ -120,7 +120,7 @@ func sentToTarget(s *Server) rewrite.Request {
 
 func TestRewriteRulesRequireAuth(t *testing.T) {
 	_, request := rewriteServer(t)
-	for _, c := range [][2]string{{"GET", rewriteAPI}, {"POST", rewriteAPI}, {"PUT", rewriteAPI + "/1"}, {"DELETE", rewriteAPI + "/1"}, {"POST", rewriteAPI + "/1/saqr-toggle"}} {
+	for _, c := range [][2]string{{"GET", rewriteAPI}, {"POST", rewriteAPI}, {"PUT", rewriteAPI + "/1"}, {"DELETE", rewriteAPI + "/1"}, {"POST", rewriteAPI + "/1/toggle"}} {
 		if resp := request(false, c[0], c[1], `{}`); resp.Code != 401 {
 			t.Errorf("%s %s without a token: HTTP %d, want 401", c[0], c[1], resp.Code)
 		}
@@ -176,7 +176,7 @@ func TestRewriteRulesCRUD(t *testing.T) {
 	if set == nil || set.Len(rewrite.PhaseRequest) != 0 {
 		t.Fatalf("after create: the snapshot must exist and hold no rule")
 	}
-	if resp := request(true, "POST", path+"/saqr-toggle", `{"enabled":true}`); resp.Code != 200 {
+	if resp := request(true, "POST", path+"/toggle", `{"enabled":true}`); resp.Code != 200 {
 		t.Fatalf("toggle: HTTP %d %s", resp.Code, resp.Body.String())
 	}
 	if s.m.traffic.RewriteRules() == set || s.m.traffic.RewriteRules().Len(rewrite.PhaseRequest) != 1 {
@@ -228,7 +228,7 @@ func TestRewriteRulesCRUD(t *testing.T) {
 
 	// Unknown rule: 404. Bad id: 400.
 	for _, c := range [][3]string{{"PUT", rewriteAPI + "/999999999", body("t-rwapi-x", `"value":"v",`)},
-		{"POST", rewriteAPI + "/999999999/saqr-toggle", `{"enabled":true}`}, {"POST", rewriteAPI + "/999999999/saqr-toggle", `{"enabled":false}`},
+		{"POST", rewriteAPI + "/999999999/toggle", `{"enabled":true}`}, {"POST", rewriteAPI + "/999999999/toggle", `{"enabled":false}`},
 		{"DELETE", rewriteAPI + "/999999999", ""}} {
 		if resp := request(true, c[0], c[1], c[2]); resp.Code != 404 {
 			t.Errorf("%s %s: HTTP %d, want 404", c[0], c[1], resp.Code)
@@ -257,7 +257,7 @@ func TestRewriteRulesKeptValueHostChange400(t *testing.T) {
 	}
 	r := decodeRewriteRuleJSON(t, request(true, "POST", rewriteAPI, body("api.example", `"value":"`+secret+`",`)))
 	path := fmt.Sprintf("%s/%d", rewriteAPI, r.ID)
-	if resp := request(true, "POST", path+"/saqr-toggle", `{"enabled":true}`); resp.Code != 200 {
+	if resp := request(true, "POST", path+"/toggle", `{"enabled":true}`); resp.Code != 200 {
 		t.Fatalf("toggle: HTTP %d %s", resp.Code, resp.Body.String())
 	}
 
@@ -384,7 +384,7 @@ func TestRewriteRulesValidation400(t *testing.T) {
 	if len(rules) != 1 || rules[0].Name != "t-rwapi-valid" || rules[0].Actions[0].Name != "X-A" {
 		t.Fatalf("a refused request changed the table: %+v", rules)
 	}
-	if resp := request(true, "POST", path+"/saqr-toggle", `{"enabled":`); resp.Code != 400 {
+	if resp := request(true, "POST", path+"/toggle", `{"enabled":`); resp.Code != 400 {
 		t.Errorf("toggle with malformed JSON: HTTP %d, want 400", resp.Code)
 	}
 
@@ -405,7 +405,7 @@ func TestRewriteRulesValidation400(t *testing.T) {
 			t.Errorf("rule %s: load_error=%q", r.Name, r.LoadError)
 		}
 	}
-	oldPath := fmt.Sprintf("%s/%d/saqr-toggle", rewriteAPI, old.ID)
+	oldPath := fmt.Sprintf("%s/%d/toggle", rewriteAPI, old.ID)
 	if resp := request(true, "POST", oldPath, `{"enabled":true}`); resp.Code != 400 {
 		t.Errorf("enabling an invalid stored rule: HTTP %d, want 400", resp.Code)
 	}
@@ -428,7 +428,7 @@ func TestRewriteRulesLimits(t *testing.T) {
 		t.Fatalf("101st rule: HTTP %d %s, want 400", resp.Code, resp.Body.String())
 	}
 	toggle := func(id int64) *httptest.ResponseRecorder {
-		return request(true, "POST", fmt.Sprintf("%s/%d/saqr-toggle", rewriteAPI, id), `{"enabled":true}`)
+		return request(true, "POST", fmt.Sprintf("%s/%d/toggle", rewriteAPI, id), `{"enabled":true}`)
 	}
 	for _, id := range ids[:db.MaxEnabledTrafficRewriteRules] {
 		if resp := toggle(id); resp.Code != 200 {
@@ -458,7 +458,7 @@ func TestRewriteRulesLoadedAtStartup(t *testing.T) {
 	_, request := rewriteServer(t)
 	r := decodeRewriteRuleJSON(t, request(true, "POST", rewriteAPI,
 		`{"name":"t-rwapi-startup","phase":"request","actions":[{"type":"set_header","name":"X-Startup","value":"1"}]}`))
-	if resp := request(true, "POST", fmt.Sprintf("%s/%d/saqr-toggle", rewriteAPI, r.ID), `{"enabled":true}`); resp.Code != 200 {
+	if resp := request(true, "POST", fmt.Sprintf("%s/%d/toggle", rewriteAPI, r.ID), `{"enabled":true}`); resp.Code != 200 {
 		t.Fatalf("toggle: HTTP %d", resp.Code)
 	}
 

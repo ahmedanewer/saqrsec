@@ -260,7 +260,7 @@ func TestFindingFingerprintBracketedIPv6URLs(t *testing.T) {
 	if got, _ := canonicalFindingAssetKey(nil, "[see https://[2001:db8::1]/x]"); got != "host:[2001:db8::1]" {
 		t.Fatalf("prose brackets around IPv6 URL must preserve IPv6 host: got %q", got)
 	}
-	if got, _ := canonicalFindingAssetKey(nil, "http://[::1]:8080/saqr-api"); got != "host:[::1]:8080" {
+	if got, _ := canonicalFindingAssetKey(nil, "http://[::1]:8080/api"); got != "host:[::1]:8080" {
 		t.Fatalf("IPv6 URL with port must preserve host and port: got %q", got)
 	}
 	if got, _ := canonicalFindingAssetKey(nil, "https://[::ffff:192.0.2.1]/login"); got != "host:[::ffff:192.0.2.1]" {
@@ -269,10 +269,10 @@ func TestFindingFingerprintBracketedIPv6URLs(t *testing.T) {
 	if got := canonicalFindingEndpointKey("GET https://[2001:db8::1]/admin?user=a", ""); got == "" {
 		t.Fatal("endpoint key must be extracted from bracketed IPv6 URL")
 	}
-	if got, _ := canonicalFindingAssetKey(nil, "https://[fe80::1%25eth0]:8080/saqr-status"); got != "host:[fe80::1%eth0]:8080" {
+	if got, _ := canonicalFindingAssetKey(nil, "https://[fe80::1%25eth0]:8080/status"); got != "host:[fe80::1%eth0]:8080" {
 		t.Fatalf("IPv6 zone-ID URL must preserve host and port: got %q", got)
 	}
-	if got, _ := canonicalFindingAssetKey(nil, "https://[fe80::1%25%65th0]:8080/saqr-status"); got != "host:[fe80::1%eth0]:8080" {
+	if got, _ := canonicalFindingAssetKey(nil, "https://[fe80::1%25%65th0]:8080/status"); got != "host:[fe80::1%eth0]:8080" {
 		t.Fatalf("percent-encoded IPv6 zone-ID URL must preserve host and port: got %q", got)
 	}
 }

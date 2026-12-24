@@ -703,7 +703,7 @@ func TestNotifyDeliveriesHistoryAndRetry(t *testing.T) {
 	}
 
 	// Manual resend: it should go back to pending with the counter reset.
-	if r := f.request("POST", fmt.Sprintf("/api/notify/deliveries/%d/saqr-retry", hist.Deliveries[0].ID), ""); r.Code != 200 {
+	if r := f.request("POST", fmt.Sprintf("/api/notify/deliveries/%d/retry", hist.Deliveries[0].ID), ""); r.Code != 200 {
 		t.Fatalf("resend failed %d: %s", r.Code, r.Body)
 	}
 	var attempts int

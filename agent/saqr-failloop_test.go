@@ -59,9 +59,9 @@ func TestFailLoopDetector(t *testing.T) {
 		{
 			name: "different_error_text_does_not_accumulate",
 			steps: []step{
-				{id: "1", tool: "WebFetch", input: `{"url":"https://x.ctf/saqr-api"}`, output: "timeout after 5s", isError: true},
-				{id: "2", tool: "WebFetch", input: `{"url":"https://x.ctf/saqr-api"}`, output: "connection refused", isError: true},
-				{id: "3", tool: "WebFetch", input: `{"url":"https://x.ctf/saqr-api"}`, output: "timeout after 5s", isError: true},
+				{id: "1", tool: "WebFetch", input: `{"url":"https://x.ctf/api"}`, output: "timeout after 5s", isError: true},
+				{id: "2", tool: "WebFetch", input: `{"url":"https://x.ctf/api"}`, output: "connection refused", isError: true},
+				{id: "3", tool: "WebFetch", input: `{"url":"https://x.ctf/api"}`, output: "timeout after 5s", isError: true},
 			},
 		},
 		{

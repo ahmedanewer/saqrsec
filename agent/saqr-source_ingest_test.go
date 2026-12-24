@@ -147,7 +147,7 @@ func TestNormalizeSourceTarget(t *testing.T) {
 		{"APP.Example.Test:8443", "https://app.example.test:8443", "app.example.test", false},
 		{"app.example.test:80", "http://app.example.test", "app.example.test", false},
 		{"https://user:pass@app.example.test:443/v1/?token=abc#frag", "https://app.example.test/v1", "app.example.test", false},
-		{"http://10.0.0.5:8080/api/", "http://10.0.0.5:8080/saqr-api", "10.0.0.5", false},
+		{"http://10.0.0.5:8080/api/", "http://10.0.0.5:8080/api", "10.0.0.5", false},
 		{"https://[2001:db8::1]:8443", "https://[2001:db8::1]:8443", "2001:db8::1", false},
 		{"", "", "", true},
 		{"ftp://app.example.test", "", "", true},

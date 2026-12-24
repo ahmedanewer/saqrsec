@@ -1129,7 +1129,7 @@ func TestTargetGateScopeGrants(t *testing.T) {
 	}
 	g.res.set("app.lab.test", "203.0.113.7")
 	g.res.set("other.test", "203.0.113.8")
-	g.passes("IP inside a granted CIDR", g.check("Bash", `{"command":"curl http://192.0.2.5:8095/saqr-api"}`))
+	g.passes("IP inside a granted CIDR", g.check("Bash", `{"command":"curl http://192.0.2.5:8095/api"}`))
 	g.passes("same IP, another port", g.check("Bash", `{"command":"curl http://192.0.2.5:8096/"}`))
 	g.passes("bare host of a granted IP", g.check("Bash", `{"command":"nc -zv 192.0.2.5"}`))
 	g.passes("exact granted host", g.check("Bash", `{"command":"curl http://198.51.100.7/"}`))
@@ -1202,5 +1202,5 @@ func TestTargetGateGrantChangeReaudits(t *testing.T) {
 // default, and every conversation scope) changes nothing: targets need pins.
 func TestTargetGateNoGrantsKeepsPinBehaviour(t *testing.T) {
 	g := newGate(t)
-	g.requests("no grants, no pins", g.check("Bash", `{"command":"curl http://192.0.2.5:8095/saqr-api"}`))
+	g.requests("no grants, no pins", g.check("Bash", `{"command":"curl http://192.0.2.5:8095/api"}`))
 }

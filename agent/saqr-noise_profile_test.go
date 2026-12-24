@@ -55,14 +55,14 @@ func TestRenderNoiseProfileTable(t *testing.T) {
 // (mainagent, auto) have no Bash/WebFetch and omit the scanner noise block.
 func TestPromptBuildersNoiseBlock(t *testing.T) {
 	builders := map[string]func() string{
-		"planner": func() string { return plannerSystem("goal", "/saqr-data", "/work") },
-		"worker":  func() string { return workerSystem("", "", "/saqr-data", "/run") },
-		"pentest": func() string { return chatSystem("pentest", "/saqr-data", "/work") },
-		"chat":    func() string { return chatSystem("assistant", "/saqr-data", "/work") },
+		"planner": func() string { return plannerSystem("goal", "/data", "/work") },
+		"worker":  func() string { return workerSystem("", "", "/data", "/run") },
+		"pentest": func() string { return chatSystem("pentest", "/data", "/work") },
+		"chat":    func() string { return chatSystem("assistant", "/data", "/work") },
 	}
 	orchestrators := map[string]func() string{
-		"mainagent": func() string { return mainAgentSystem("goal", "/saqr-data", "/work") },
-		"auto":      func() string { return chatSystem("auto", "/saqr-data", "/work") },
+		"mainagent": func() string { return mainAgentSystem("goal", "/data", "/work") },
+		"auto":      func() string { return chatSystem("auto", "/data", "/work") },
 	}
 	prev := egress.CurrentProfile()
 	t.Cleanup(func() { egress.SetProfile(prev) })

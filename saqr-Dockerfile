@@ -345,7 +345,7 @@ LABEL org.opencontainers.image.title="SAQRSEC" \
       org.opencontainers.image.version="${SAQRSEC_VERSION}" \
       org.opencontainers.image.revision="${SAQRSEC_REVISION}"
 # persistence points: data/ (traffic index, task files, transcripts) and keys/ (jwt.key, secret.key, via SAQRSEC_JWT_KEY_DIR)
-VOLUME ["/app/saqr-data", "/app/saqr-keys"]
+VOLUME ["/app/data", "/app/keys"]
 EXPOSE 8787 8788
 ENTRYPOINT ["/app/saqr-start.sh"]
 CMD ["-addr", ":8787", "-proxy", ":8788"]

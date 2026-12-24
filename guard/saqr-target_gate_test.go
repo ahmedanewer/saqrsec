@@ -894,7 +894,7 @@ func TestTargetGateThroughHook(t *testing.T) {
 		return n
 	}
 	for _, c := range []struct{ tool, input string }{
-		{"WebFetch", fetchApp}, {"Bash", `{"command":"curl -s https://app.example.com/saqr-api"}`},
+		{"WebFetch", fetchApp}, {"Bash", `{"command":"curl -s https://app.example.com/api"}`},
 		{"Monitor", `{"command":"curl -N https://app.example.com/stream"}`},
 		{"ExecuteExtraTool", `{"tool_name":"mcp__browser__navigate","params":{"url":"https://app.example.com/"}}`},
 	} {

@@ -51,7 +51,7 @@ func TestChromiumBackgroundNoiseFilter(t *testing.T) {
 		{"redirector.gvt1.com", "", true},
 		{"www.google.com", "", true},
 		{"www.google.com", "/gen_204?x=1", true},
-		{"accounts.google.com", "/o/oauth2/v2/saqr-auth", false},
+		{"accounts.google.com", "/o/oauth2/v2/auth", false},
 		{"app.example.test", "/api/items", false},
 		{"www.google.com", "/search?q=target", false},
 	}

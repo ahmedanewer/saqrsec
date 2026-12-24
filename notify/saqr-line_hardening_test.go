@@ -41,7 +41,7 @@ func TestLineValidateRejectsUnsafeBaseURL(t *testing.T) {
 		"empty userinfo":             "https://@proxy.example.com",
 		"credentials on loopback":    "http://" + hardeningUser + ":" + hardeningSecret + "@localhost:8080",
 		"credentials on IPv6":        "https://" + hardeningUser + ":" + hardeningSecret + "@[2001:db8::1]:8443",
-		"credentials with prefix":    "https://" + hardeningUser + ":" + hardeningSecret + "@proxy.example.com/saqr-api",
+		"credentials with prefix":    "https://" + hardeningUser + ":" + hardeningSecret + "@proxy.example.com/api",
 		"percent-encoded credential": "https://" + hardeningUser + ":%73" + hardeningSecret[1:] + "@proxy.example.com",
 		// empty host names: ":443" is a non-empty authority with no host.
 		"port without host":        "https://:443",
@@ -61,7 +61,7 @@ func TestLineValidateRejectsUnsafeBaseURL(t *testing.T) {
 		"non-numeric port":  "https://proxy.example.com:abc",
 		"long-digit port":   "https://proxy.example.com:000000443000",
 		"port with sign":    "https://proxy.example.com:+443",
-		"empty port + path": "https://proxy.example.com:/saqr-api",
+		"empty port + path": "https://proxy.example.com:/api",
 	}
 	for name, base := range cases {
 		t.Run(name, func(t *testing.T) {

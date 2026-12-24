@@ -75,10 +75,10 @@ func TestParseExecArgs(t *testing.T) {
 		},
 		{
 			name:     "operator grants ride along",
-			args:     []string{"--landlock=enforce", "--allow-read=/srv/saqr-data", "--allow-write=/opt/cache", "1000", "--", "id"},
+			args:     []string{"--landlock=enforce", "--allow-read=/srv/data", "--allow-write=/opt/cache", "1000", "--", "id"},
 			wantMode: landlockEnforce,
 			wantGrants: []landlock.Rule{
-				{Path: "/srv/saqr-data", Access: landlock.Read},
+				{Path: "/srv/data", Access: landlock.Read},
 				{Path: "/opt/cache", Access: landlock.Write},
 			},
 			wantMS:   1000,
@@ -91,7 +91,7 @@ func TestParseExecArgs(t *testing.T) {
 		},
 		{
 			name:      "a relative grant is an error",
-			args:      []string{"--allow-read=srv/saqr-data", "1000", "--", "id"},
+			args:      []string{"--allow-read=srv/data", "1000", "--", "id"},
 			wantError: "must be absolute",
 		},
 	}

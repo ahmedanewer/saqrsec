@@ -128,7 +128,7 @@ func TestPathOverlapsRefusedRoots(t *testing.T) {
 	}
 	// Resemble the refused roots but do not overlap them (no prefix/substring bug).
 	allowed := []string{
-		"/srv/kb", "/home/host/kb", "/opt/saqr-data",
+		"/srv/kb", "/home/host/kb", "/opt/data",
 		"/devices", "/system", "/variant",
 		"/var/log", "/var/lib/docker-helper",
 	}

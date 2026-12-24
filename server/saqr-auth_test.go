@@ -260,7 +260,7 @@ func TestAuthStatusFailsClosedWhenDataSourceUnavailable(t *testing.T) {
 
 	s := &Server{m: m}
 	w := httptest.NewRecorder()
-	s.authStatus(w, httptest.NewRequest("GET", "/api/auth/saqr-status", nil))
+	s.authStatus(w, httptest.NewRequest("GET", "/api/auth/status", nil))
 
 	if w.Code != 503 {
 		t.Fatalf("status=%d want 503 (treating a failed read as uninitialized sends the user to /setup to overwrite the password); body=%s", w.Code, w.Body.String())

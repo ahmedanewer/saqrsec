@@ -98,7 +98,7 @@ BFLA, function level:
 ### Phase 8: rate-limit trust confusion
 
 - [ ] header spoofing: `X-Forwarded-For`, `X-Real-IP`, reported as a trust-boundary finding, never scaled into volume.
-- [ ] path variants: `/api/`, `/saqr-api`, `/Api/`, `/API/` bypassing a path-keyed limiter.
+- [ ] path variants: `/api/`, `/api`, `/Api/`, `/API/` bypassing a path-keyed limiter.
 - [ ] the finding is the bypass mechanism itself; do not demonstrate it under load.
 
 ### Phase 9: data exposure

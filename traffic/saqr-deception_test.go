@@ -226,7 +226,7 @@ func TestSuspectedDecoyTrapRequiresBaselineFive(t *testing.T) {
 
 func TestDeceptionProvenanceEdgeCasesAndDeepChain(t *testing.T) {
 	// Relative links resolve against the response URL.
-	rel := hintProvenanceMap(ExtractDeceptionRouteHintsAt([]byte(`<a href="build">build</a>`), http.Header{"Content-Type": {"text/html"}}, "http://app.example.test/internal/saqr-index"))
+	rel := hintProvenanceMap(ExtractDeceptionRouteHintsAt([]byte(`<a href="build">build</a>`), http.Header{"Content-Type": {"text/html"}}, "http://app.example.test/internal/index"))
 	if rel["/internal/build"] != RouteProvenanceActive {
 		t.Fatalf("relative href not resolved against response URL: %v", rel)
 	}
@@ -237,7 +237,7 @@ func TestDeceptionProvenanceEdgeCasesAndDeepChain(t *testing.T) {
 	const task = "21"
 	page := `<html><head><link rel="alternate" href="/internal/build"></head><body>` +
 		`<a href="https://docs.example.test/internal/build">docs</a>` +
-		`<!-- /internal/build --><a href="/api/saqr-auth">auth</a><!-- /api/session -->` +
+		`<!-- /internal/build --><a href="/api/auth">auth</a><!-- /api/session -->` +
 		`<!-- /internal/123 -->` +
 		`</body></html>`
 	recordDecoyBaseline(t, tr, task, page)
@@ -286,7 +286,7 @@ func TestCausalCandidateVhostsRejectsHTTPProtocolTokens(t *testing.T) {
 		`Upgrade: websocket`,
 		`TE: trailers`,
 		`Transfer-Encoding: chunked`,
-		`<a href="http://haproxy:8001/saqr-status">hop</a>`,
+		`<a href="http://haproxy:8001/status">hop</a>`,
 		`</body></html>`,
 	}, "\n")
 	a.Observe(causalSample("406", "v06-noise", "GET", "10.250.3.60:46000", "/", 200, body, http.Header{"Content-Type": {"text/html"}}, "sid=x", 10))

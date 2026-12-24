@@ -61,7 +61,7 @@ test("clearing advanced filters keeps host/query and resets the page only if som
   assert.equal(cleared.pagination.page, 0);
 
   // Only a pending (not yet applied) advanced input: cleared, page kept.
-  const pending = reduce([input("path", "/saqr-api"), { type: "pagination/pageChanged", page: 3 }]);
+  const pending = reduce([input("path", "/api"), { type: "pagination/pageChanged", page: 3 }]);
   const s = trafficPageReducer(pending, { type: "advancedFiltersCleared" });
   assert.equal(s.filters.input.path, "");
   assert.equal(s.pagination.page, 3);

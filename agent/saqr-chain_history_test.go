@@ -234,11 +234,11 @@ func TestPlannerIsToldWhatUnlockedChainsIs(t *testing.T) {
 	t.Cleanup(func() { SetPromptOverride(prev) })
 	SetPromptOverride(func(string) (string, bool) { return "BARE BODY", true })
 	for _, compact := range []bool{false, true} {
-		if n := strings.Count(plannerSystemWithMode("goal", "/saqr-data", "/work", compact), plannerUnlockedChainsRule); n != 1 {
+		if n := strings.Count(plannerSystemWithMode("goal", "/data", "/work", compact), plannerUnlockedChainsRule); n != 1 {
 			t.Errorf("compact=%v: rule rendered %d times, want 1", compact, n)
 		}
 	}
-	if sys := workerSystem("", "", "/saqr-data", "/run"); strings.Contains(sys, plannerUnlockedChainsRule) {
+	if sys := workerSystem("", "", "/data", "/run"); strings.Contains(sys, plannerUnlockedChainsRule) {
 		t.Error("the worker prompt carries the planner's chain rule")
 	}
 	fields := map[string]bool{}

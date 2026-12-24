@@ -210,7 +210,7 @@ export async function http<T>(path: string, init?: RequestInit): Promise<T> {
 // to the backend — no need to expose :8787 publicly. Hardcoding :8787 here used to
 // break exactly that (https://<domain>:8787/... is unreachable when only 443 is open).
 //
-// Dev (next dev): SSE must NOT go through the Next.js `/saqr-api` rewrite — that proxy
+// Dev (next dev): SSE must NOT go through the Next.js `/api` rewrite — that proxy
 // buffers the streamed response, so event frames never reach the browser (the
 // EventSource opens but receives 0 messages). So in dev only we connect straight
 // to the Go backend on :8787, whose CORS is open.
@@ -432,7 +432,7 @@ export const api = {
     }>("/target-gate/posture", { signal }),
 
   // ---- auth ----
-  authStatus: () => get<{ initialized: boolean }>("/auth/saqr-status"),
+  authStatus: () => get<{ initialized: boolean }>("/auth/status"),
   login: (username: string, password: string) => post<{ token: string }>("/auth/login", { username, password }),
   initPassword: (password: string, setupToken: string) =>
     post<{ token: string }>("/auth/init", { password, setup_token: setupToken }),
@@ -542,11 +542,11 @@ export const api = {
       remaining_seconds: number;
     }>(`/tasks/${id}/extend`, { seconds }),
   // ---- shared browser (Function → Browser) ----
-  browserStatus: () => get<SharedBrowserStatus>("/browser/saqr-status").then((s) => ({ ...s, tabs: arr(s.tabs) })),
+  browserStatus: () => get<SharedBrowserStatus>("/browser/status").then((s) => ({ ...s, tabs: arr(s.tabs) })),
   browserStart: () => post<SharedBrowserStatus>("/browser/start"),
   browserControl: (action: SharedBrowserAction, target?: string) =>
     post<SharedBrowserStatus>("/browser/control", { action, target: target ?? "" }),
-  browserInput: (events: SharedBrowserInput[]) => post<void>("/browser/saqr-input", { events }),
+  browserInput: (events: SharedBrowserInput[]) => post<void>("/browser/input", { events }),
   controlTasksBatch: (taskIds: string[], action: "pause" | "resume") =>
     post<{ items: BatchControlItem[] }>("/tasks/control/batch", { task_ids: taskIds, action }),
   taskArchives: (input?: { page?: number; size?: number; q?: string; state?: string }) => {
@@ -675,7 +675,7 @@ export const api = {
   deleteTaskInterceptRule: (id: string, ruleId: number) =>
     del<{ deleted: boolean }>(`/tasks/${id}/intercept-rules/${ruleId}`),
   toggleTaskInterceptRule: (id: string, ruleId: number, enabled: boolean) =>
-    post<{ ok: boolean; enabled: boolean }>(`/tasks/${id}/intercept-rules/${ruleId}/saqr-toggle`, { enabled }),
+    post<{ ok: boolean; enabled: boolean }>(`/tasks/${id}/intercept-rules/${ruleId}/toggle`, { enabled }),
 
   // Test scope list of this task (including scopes inherited from source tasks).
   taskScope: (id: string) => get<{ scope: TaskScopeRow[]; egress: TaskEgressGrant[] }>(`/tasks/${id}/scope`),
@@ -960,7 +960,7 @@ export const api = {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   },
   // Vulnerability lineage: the subgraph (nodes + edges) from the vulnerability node back to the task's initial node.
-  findingLineage: (id: string) => get<{ nodes: TaskNode[]; edges: Edge[] }>(`/exploration/findings/${id}/saqr-lineage`),
+  findingLineage: (id: string) => get<{ nodes: TaskNode[]; edges: Edge[] }>(`/exploration/findings/${id}/lineage`),
   setFindingStatus: (id: string, status: FindingStatus) => patch<Finding>(`/exploration/findings/${id}`, { status }),
   setFindingReportState: (id: string, report_state: FindingReportState) =>
     patch<Finding>(`/exploration/findings/${id}`, { report_state }),
@@ -1149,7 +1149,7 @@ export const api = {
   // 413 body too large, 502 proxy/upstream, 503 capture off, 504 timeout.
   trafficReplay: async (req: TrafficReplayRequest) => {
     if (MOCK) throw new Error(t("Replay is not available in mock mode"));
-    return post<TrafficReplayResult>(`/traffic/saqr-replay`, {
+    return post<TrafficReplayResult>(`/traffic/replay`, {
       ...req,
       apply_rules: Boolean(req.apply_rules),
     });
@@ -1237,7 +1237,7 @@ export const api = {
   updateTrafficHook: (id: number, body: TamperHookInput) => put<TamperHook>(`/traffic/hooks/${id}`, body),
   deleteTrafficHook: (id: number) => del<{ deleted: boolean }>(`/traffic/hooks/${id}`),
   toggleTrafficHook: (id: number, enabled: boolean) =>
-    post<TamperHook>(`/traffic/hooks/${id}/saqr-toggle`, { enabled }),
+    post<TamperHook>(`/traffic/hooks/${id}/toggle`, { enabled }),
   trafficHookVersions: (id: number) => get<{ versions: TamperHookVersion[] }>(`/traffic/hooks/${id}/versions`),
   rollbackTrafficHook: (id: number, version: number) => post<TamperHook>(`/traffic/hooks/${id}/rollback`, { version }),
   dryRunTrafficHook: (body: TamperDryRunRequest) => post<TamperDryRunResult>(`/traffic/hooks/dry-run`, body),
@@ -1307,7 +1307,7 @@ export const api = {
       `/notify/deliveries?${p.toString()}`,
     ).then((r) => ({ ...r, deliveries: arr(r.deliveries) }));
   },
-  notifyRetryDelivery: (id: number) => post<{ ok: boolean }>(`/notify/deliveries/${id}/saqr-retry`),
+  notifyRetryDelivery: (id: number) => post<{ ok: boolean }>(`/notify/deliveries/${id}/retry`),
 
   // ---- Inbound chat bridge ----
   // One bridge per chat app kind. PUT semantics: omitted fields keep their stored value, and a masked
@@ -1341,7 +1341,7 @@ export const api = {
     ),
   chat: (message: string, task?: string, attachments?: ChatAttachment[], seg?: number) =>
     post<{ reply: string; mode: string }>(`/chat${tq(task)}`, { message, attachments, seg }),
-  chatStatus: (taskId: string) => get<{ running: boolean }>(`/tasks/${taskId}/chat/saqr-status`),
+  chatStatus: (taskId: string) => get<{ running: boolean }>(`/tasks/${taskId}/chat/status`),
   // Option 1, file upload: lands in the session/task working directory uploads/, returning a relative path the agent can Read.
   chatUpload: async (scope: "task" | "session" | "staging", id: string, files: File[], options?: UploadOptions) => {
     const totalSize = files.reduce((total, file) => total + file.size, 0);
@@ -1625,7 +1625,7 @@ export const api = {
   // ---- asset sync (ScopeSentry data source) ----
   ssStatus: () =>
     get<{ exists: boolean; configured: boolean; enabled: boolean; reachable: boolean; url?: string; tools: string[] }>(
-      "/sync/scopesentry/saqr-status",
+      "/sync/scopesentry/status",
     ),
   ssDatasource: (body: { url?: string; api_key?: string }) =>
     post<{ id: number; enabled: boolean }>("/sync/scopesentry/datasource", body),
@@ -1696,12 +1696,12 @@ export const api = {
   resourceVisibility: (kind: string, id: number) =>
     get<{ agents: string[] }>(`/visibility/${kind}/${id}`).then((r) => arr(r.agents)),
   toggleVisibility: (agentId: string, kind: string, resourceId: number, visible: boolean) =>
-    post<{ ok: boolean }>("/visibility/saqr-toggle", { agent_id: agentId, kind, resource_id: resourceId, visible }),
+    post<{ ok: boolean }>("/visibility/toggle", { agent_id: agentId, kind, resource_id: resourceId, visible }),
 
   // ---- visibility (Skill, by name) ----
   skillVisibility: (name: string) => get<{ agents: string[] }>(`/visibility/skill/${name}`).then((r) => arr(r.agents)),
   toggleSkillVisibility: (agentId: string, skillName: string, visible: boolean) =>
-    post<{ ok: boolean }>("/visibility/skill/saqr-toggle", { agent_id: agentId, skill_name: skillName, visible }),
+    post<{ ok: boolean }>("/visibility/skill/toggle", { agent_id: agentId, skill_name: skillName, visible }),
 
   // ---- intercept rules ----
   interceptRules: () => get<{ rules: InterceptRule[] }>("/intercept/rules").then((r) => arr(r.rules)),
@@ -1711,7 +1711,7 @@ export const api = {
     put<InterceptRule>(`/intercept/rules/${id}`, rule),
   deleteInterceptRule: (id: number) => del<{ deleted: number }>(`/intercept/rules/${id}`),
   toggleInterceptRule: (id: number, enabled: boolean) =>
-    post<{ ok: boolean; enabled: boolean }>(`/intercept/rules/${id}/saqr-toggle`, { enabled }),
+    post<{ ok: boolean; enabled: boolean }>(`/intercept/rules/${id}/toggle`, { enabled }),
 
   // ---- asset intercept rules (asset interception: global blocklist) ----
   assetInterceptRules: () => get<{ rules: AssetInterceptRule[] }>("/asset-intercept/rules").then((r) => arr(r.rules)),
@@ -1721,7 +1721,7 @@ export const api = {
     put<AssetInterceptRule>(`/asset-intercept/rules/${id}`, rule),
   deleteAssetInterceptRule: (id: number) => del<{ deleted: number }>(`/asset-intercept/rules/${id}`),
   toggleAssetInterceptRule: (id: number, enabled: boolean) =>
-    post<{ ok: boolean; enabled: boolean }>(`/asset-intercept/rules/${id}/saqr-toggle`, { enabled }),
+    post<{ ok: boolean; enabled: boolean }>(`/asset-intercept/rules/${id}/toggle`, { enabled }),
 
   // ---- intercept pending (ask) ----
   interceptPending: () => get<{ pending: InterceptPending[] }>("/intercept/pending").then((r) => arr(r.pending)),

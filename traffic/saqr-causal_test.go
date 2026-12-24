@@ -187,7 +187,7 @@ func TestCausalTaskIsolation(t *testing.T) {
 
 func TestCausalTimingAnomaly(t *testing.T) {
 	a := NewCausalAnalyzer()
-	host, tmpl := "app.example.test", "/saqr-status"
+	host, tmpl := "app.example.test", "/status"
 	for i := 0; i < 7; i++ {
 		a.Observe(causalSample("3", fmt.Sprintf("warm-%d", i), "GET", host, tmpl, 200, `{"ok":true}`, nil, "sid=x", 50))
 	}
@@ -592,7 +592,7 @@ func TestCausalFingerprintHandlesLargeJSONAndHTMLStructure(t *testing.T) {
 		a := NewCausalAnalyzer()
 		key := "tok_9xQz2LmP7aWd4RtY"
 		body := `{"` + key + `":{"ok":true}}`
-		a.Observe(causalSample("1", "r1", "GET", "app.example.test", "/saqr-keys", 200, body, jsonHeader, cookie, 10))
+		a.Observe(causalSample("1", "r1", "GET", "app.example.test", "/keys", 200, body, jsonHeader, cookie, 10))
 		if causalTaskContainsString(a.tasks["1"], key) {
 			t.Fatal("credential-bearing JSON key retained verbatim")
 		}

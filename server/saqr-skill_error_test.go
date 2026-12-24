@@ -47,7 +47,7 @@ func TestSkillEndpointsHideDriverErrors(t *testing.T) {
 		},
 		{
 			name: "toggle",
-			req:  skillErrReq(http.MethodPost, "/api/visibility/skill/saqr-toggle", "", "", `{"agent_id":"1","skill_name":"recon","visible":true}`),
+			req:  skillErrReq(http.MethodPost, "/api/visibility/skill/toggle", "", "", `{"agent_id":"1","skill_name":"recon","visible":true}`),
 			h:    s.pgToggleSkillVisibility,
 			want: "failed to update skill visibility",
 		},

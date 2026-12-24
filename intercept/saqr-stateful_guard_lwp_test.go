@@ -30,38 +30,38 @@ func TestClassifyHTTPActionPerlLWPMutations(t *testing.T) {
 		},
 		{
 			name:      "delete_program",
-			command:   `DELETE https://target.lab.local/saqr-api`,
+			command:   `DELETE https://target.lab.local/api`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "lwp_request_method_post",
-			command:   `lwp-request -m POST https://target.lab.local/saqr-api`,
+			command:   `lwp-request -m POST https://target.lab.local/api`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "lwp_request_method_delete",
-			command:   `lwp-request -m DELETE https://target.lab.local/saqr-api`,
+			command:   `lwp-request -m DELETE https://target.lab.local/api`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "lwp_request_long_method_put",
-			command:   `lwp-request --method=PUT https://target.lab.local/saqr-api`,
+			command:   `lwp-request --method=PUT https://target.lab.local/api`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// Read methods stay reads: the lease must not be taken for them.
 			name:      "lwp_request_method_get",
-			command:   `lwp-request -m GET https://target.lab.local/saqr-api`,
+			command:   `lwp-request -m GET https://target.lab.local/api`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "lwp_request_plain",
-			command:   `lwp-request https://target.lab.local/saqr-api`,
+			command:   `lwp-request https://target.lab.local/api`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -69,13 +69,13 @@ func TestClassifyHTTPActionPerlLWPMutations(t *testing.T) {
 			// lwp-request registers its method option as m, so --m is the same
 			// option as --method and takes the next word.
 			name:      "lwp_request_double_dash_m_post",
-			command:   `lwp-request --m POST https://target.lab.local/saqr-api`,
+			command:   `lwp-request --m POST https://target.lab.local/api`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "lwp_request_double_dash_m_attached_post",
-			command:   `lwp-request --m=POST https://target.lab.local/saqr-api`,
+			command:   `lwp-request --m=POST https://target.lab.local/api`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -83,7 +83,7 @@ func TestClassifyHTTPActionPerlLWPMutations(t *testing.T) {
 			// A value-taking option's value is unrelated to the method, so an
 			// explicit GET survives it.
 			name:      "lwp_request_value_option_keeps_get",
-			command:   `lwp-request -m GET --H 'X-Note: test' https://target.lab.local/saqr-api`,
+			command:   `lwp-request -m GET --H 'X-Note: test' https://target.lab.local/api`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -91,14 +91,14 @@ func TestClassifyHTTPActionPerlLWPMutations(t *testing.T) {
 			// --C is the double-dash spelling of -C, which takes a value, so
 			// -mGET here is that value and the POST program keeps its method.
 			name:      "post_program_double_dash_value_option",
-			command:   `POST --C -mGET https://target.lab.local/saqr-api`,
+			command:   `POST --C -mGET https://target.lab.local/api`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// With a real value for --C the -mGET after it is the method.
 			name:      "lwp_request_double_dash_value_option_then_method",
-			command:   `lwp-request --C utf-8 -mGET https://target.lab.local/saqr-api`,
+			command:   `lwp-request --C utf-8 -mGET https://target.lab.local/api`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -106,33 +106,33 @@ func TestClassifyHTTPActionPerlLWPMutations(t *testing.T) {
 			// The method value needs runtime expansion, so the method is
 			// unknown: fail closed as a mutation.
 			name:      "lwp_request_method_variable",
-			command:   `M=POST; lwp-request -m "$M" https://target.lab.local/saqr-api`,
+			command:   `M=POST; lwp-request -m "$M" https://target.lab.local/api`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "lwp_request_bundled_method_variable",
-			command:   `M=POST; lwp-request -um "$M" https://target.lab.local/saqr-api`,
+			command:   `M=POST; lwp-request -um "$M" https://target.lab.local/api`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// Getopt::Long bundling: -um POST sets the method.
 			name:      "lwp_request_bundled_method",
-			command:   `lwp-request -um POST https://target.lab.local/saqr-api`,
+			command:   `lwp-request -um POST https://target.lab.local/api`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "lwp_request_bundled_method_attached",
-			command:   `lwp-request -umPOST https://target.lab.local/saqr-api`,
+			command:   `lwp-request -umPOST https://target.lab.local/api`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// The client keeps one scalar option, so the last -m wins.
 			name:      "lwp_request_last_method_wins",
-			command:   `DELETE -m GET -m DELETE https://target.lab.local/saqr-api`,
+			command:   `DELETE -m GET -m DELETE https://target.lab.local/api`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -145,7 +145,7 @@ func TestClassifyHTTPActionPerlLWPMutations(t *testing.T) {
 		},
 		{
 			name:      "lwp_request_bundled_read_method",
-			command:   `lwp-request -um GET https://target.lab.local/saqr-api`,
+			command:   `lwp-request -um GET https://target.lab.local/api`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -153,20 +153,20 @@ func TestClassifyHTTPActionPerlLWPMutations(t *testing.T) {
 			// The method option is read from the arguments: a header value that
 			// merely contains "-m POST" does not make this GET a mutation.
 			name:      "lwp_request_header_mentioning_method",
-			command:   `lwp-request -H 'X-Note: -m POST' https://target.lab.local/saqr-api`,
+			command:   `lwp-request -H 'X-Note: -m POST' https://target.lab.local/api`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			// An explicit read method on a named program wins.
 			name:      "post_program_method_get",
-			command:   `POST -m GET https://target.lab.local/saqr-api`,
+			command:   `POST -m GET https://target.lab.local/api`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},
 		{
 			name:      "lwp_request_method_attached",
-			command:   `lwp-request -mPOST https://target.lab.local/saqr-api`,
+			command:   `lwp-request -mPOST https://target.lab.local/api`,
 			wantMut:   true,
 			wantHosts: []string{"target.lab.local"},
 		},
@@ -174,7 +174,7 @@ func TestClassifyHTTPActionPerlLWPMutations(t *testing.T) {
 			// A word that merely looks like the program is not the program: the
 			// segment's own program is grep.
 			name:      "grep_mentioning_post",
-			command:   `grep -rn "POST https://target.lab.local/saqr-api" docs/`,
+			command:   `grep -rn "POST https://target.lab.local/api" docs/`,
 			wantMut:   false,
 			wantHosts: []string{"target.lab.local"},
 		},

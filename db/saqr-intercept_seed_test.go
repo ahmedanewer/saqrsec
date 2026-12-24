@@ -37,7 +37,7 @@ func TestDeleteEndpointPathPattern(t *testing.T) {
 		`{"command":"curl 'http://t.com/api/delta/sync'"}`,
 		`{"command":"curl 'http://t.com/user/delegate'"}`,
 		`{"command":"curl 'http://delete.example.com/'"}`, // the delete verb appears in the domain, not the path
-		`{"command":"curl 'http://t.com/remote/saqr-status'"}`,
+		`{"command":"curl 'http://t.com/remote/status'"}`,
 		`{"command":"nmap -p80 10.0.0.1"}`,
 	}
 	for _, s := range miss {

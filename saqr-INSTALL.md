@@ -101,7 +101,7 @@ docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.desktop.yml up 
 
 Use the same `-f` pair for later commands (`logs`, `up -d saqrsec`, `down`). On Windows, `./saqr-install.sh`
 (Git Bash) layers the overlay itself by setting `COMPOSE_FILE` in `.env`, which later `docker compose`
-commands and `./saqr-update.sh` pick up. If `./saqr-keys` already holds a bind-mount deployment's keys, it
+commands and `./saqr-update.sh` pick up. If `./keys` already holds a bind-mount deployment's keys, it
 leaves `COMPOSE_FILE` unset: seed the volumes as the README section below describes, then set it. Docker Engine inside WSL2
 with the repository under `/mnt/c` has the same problem: use the overlay or move the checkout to the
 WSL2 native filesystem. See the README section
@@ -171,20 +171,20 @@ own, and Compose reads the shell before `.env`. Remove it with `unset SAQRSEC_RU
 
 Look for `self-test failed` or `crash` in the logs. On Docker Desktop, or with Docker Engine inside
 WSL2 on `/mnt/c`, use the [Desktop overlay](#docker-desktop-on-windows-and-macos). On native Linux,
-check that `./saqr-data`, `./saqr-keys` and `./skills` are on a filesystem that enforces POSIX ownership, not a
+check that `./data`, `./keys` and `./skills` are on a filesystem that enforces POSIX ownership, not a
 Windows or 9p mount.
 
-### SELinux denies access to `./saqr-data`, `./saqr-keys` or `./skills`
+### SELinux denies access to `./data`, `./keys` or `./skills`
 
 On Fedora, RHEL, Rocky or Alma with SELinux enforcing, a bind mount needs a label. Layer the opt-in
-overlay, which applies private `:Z` labels to `./saqr-data` and `./saqr-keys` so only the SAQRSEC container can
+overlay, which applies private `:Z` labels to `./data` and `./keys` so only the SAQRSEC container can
 read the keys, and a shared `:z` label to `./skills`, which the sandbox workers read too:
 
 ```bash
 docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.selinux.yml up -d
 ```
 
-Do not add `:z` to `./saqr-data` or `./saqr-keys`: a shared label lets other containers on the host read the
+Do not add `:z` to `./data` or `./keys`: a shared label lets other containers on the host read the
 encryption keys. Keep secrets out of `./skills` for the same reason. The shared label also lets
 processes in other containers write `./skills` where its file permissions allow.
 
@@ -220,7 +220,7 @@ cannot be checked:
 - `the probe did not run through the Bash shim: exit status 126 ... Permission denied`: the key
   directory is the directory of the `saqrsec` binary, which the server makes 0700, so the executor
   cannot run the binary. Builds from this checkout default to `keys/` next to the binary. With an
-  older build, start it with `SAQRSEC_JWT_KEY_DIR="$PWD/saqr-keys"`, after moving any existing `jwt.key` and
+  older build, start it with `SAQRSEC_JWT_KEY_DIR="$PWD/keys"`, after moving any existing `jwt.key` and
   `secret.key` into `keys/` (without `secret.key` the stored secrets cannot be decrypted), and
   `chmod 755` the binary's directory once.
 
@@ -274,7 +274,7 @@ misspelled or predates the first publish: set `SAQRSEC_IMAGE_TAG` to a published
 Update a checkout build with `./saqr-update.sh`, or after a `git pull` rebuild the images with the two
 `docker compose … build` commands from [Option 2](#option-2-docker-compose-manual) (the
 `--profile build-only` one rebuilds the per-task sandbox images too) and run `docker compose up -d`.
-Back up PostgreSQL, `./saqr-data` and `./saqr-keys`: see [Backups](saqr-README.md#backups). A database
+Back up PostgreSQL, `./data` and `./keys`: see [Backups](saqr-README.md#backups). A database
 dump without `keys/secret.key` cannot restore the encrypted secrets.
 
 ## Getting help

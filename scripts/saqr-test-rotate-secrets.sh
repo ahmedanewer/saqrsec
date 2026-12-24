@@ -101,7 +101,7 @@ fi
 # 5. A relative --key-dir names a directory under the caller's directory, also when
 # the binary runs through `go run` from the repository root.
 D5="$TMP_ROOT/d5"
-make_key_dir "$D5/saqr-keys"
+make_key_dir "$D5/keys"
 REPO_ROOT="$PWD"
 STUB_BIN="$TMP_ROOT/stub-bin"
 mkdir -p "$STUB_BIN"
@@ -133,7 +133,7 @@ fi
 
 # 6. The same holds for a relative SAQRSEC_CONFIG.
 D6="$TMP_ROOT/d6"
-make_key_dir "$D6/saqr-keys"
+make_key_dir "$D6/keys"
 printf '%s\n' '{"database":{"host":"pg.internal","user":"saqrsec","dbname":"saqrsec"}}' > "$D6/config.json"
 status=0
 (cd "$D6" && env -u SAQRSEC_BIN -u SAQRSEC_PG_DSN -u SAQRSEC_PG_HOST -u SAQRSEC_PG_USER -u SAQRSEC_PG_DBNAME \

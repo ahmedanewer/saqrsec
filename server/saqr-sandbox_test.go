@@ -113,7 +113,7 @@ func TestSandboxRequiredRefusesTaskStartWhenRunnerDown(t *testing.T) {
 
 	// Also verify Engine.Pause calls runner.Kill.
 	e := NewEngine(nil)
-	e.SetSandbox(stub, sandbox.ModeRequired, "/app/saqr-data")
+	e.SetSandbox(stub, sandbox.ModeRequired, "/app/data")
 	e.Pause("88", agent.AbortPausedByUser)
 	if len(stub.kills) != 1 || stub.kills[0] != "88" {
 		t.Fatalf("Engine.Pause did not call runner.Kill: %+v", stub.kills)

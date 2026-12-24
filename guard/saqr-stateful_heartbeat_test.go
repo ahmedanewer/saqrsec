@@ -61,7 +61,7 @@ func TestGuardPreToolUseEnforcesStatefulCheckWithoutInterceptor(t *testing.T) {
 	}
 	evReadOnly := hook.Event{
 		ToolName: "WebFetch",
-		Input:    json.RawMessage(`{"url":"https://api.lab.local/saqr-status","method":"GET"}`),
+		Input:    json.RawMessage(`{"url":"https://api.lab.local/status","method":"GET"}`),
 	}
 	ctx := intercept.WithStatefulActor(intercept.WithStatefulGuard(context.Background(), sg), "task-g", 20)
 

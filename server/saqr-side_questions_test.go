@@ -201,7 +201,7 @@ func (f *sideHTTPFixture) conversation(t *testing.T) (sidequestion.Parent, strin
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = f.m.pg.DeleteConversation(c.ID) })
-	return sidequestion.Parent{ConversationID: c.ID}, fmt.Sprintf("/api/conversations/%d/saqr-side-questions", c.ID)
+	return sidequestion.Parent{ConversationID: c.ID}, fmt.Sprintf("/api/conversations/%d/side-questions", c.ID)
 }
 func (f *sideHTTPFixture) checkpoint(t *testing.T, p sidequestion.Parent) sidequestion.Snapshot {
 	t.Helper()
@@ -348,14 +348,14 @@ func TestSideHTTPGlobalLimitTaskWorkerAndDeletion(t *testing.T) {
 	for _, intent := range []int64{0, iid} {
 		p := sidequestion.Parent{TaskID: id, ExplorationID: task.ExpID, IntentID: intent}
 		f.checkpoint(t, p)
-		path := "/api/tasks/" + task.ID + "/chat/saqr-side-questions"
+		path := "/api/tasks/" + task.ID + "/chat/side-questions"
 		if intent > 0 {
-			path = fmt.Sprintf("/api/tasks/%s/intents/%d/saqr-side-questions", task.ID, intent)
+			path = fmt.Sprintf("/api/tasks/%s/intents/%d/side-questions", task.ID, intent)
 		}
 		e := decodeSide(t, f.call(t, "POST", path, map[string]string{"question": "which context", "client_request_id": "own"}, 202))
 		waitSide(t, f.m.pg, e.ID, "completed")
 	}
-	f.call(t, "GET", fmt.Sprintf("/api/tasks/%s/intents/%d/saqr-side-questions", task.ID, iid+1000000), nil, 404)
+	f.call(t, "GET", fmt.Sprintf("/api/tasks/%s/intents/%d/side-questions", task.ID, iid+1000000), nil, 404)
 	if _, err := f.s.applyIntentControl(t.Context(), task, iid, "cancel", "cleanup", ""); err != nil {
 		t.Fatal(err)
 	}
@@ -466,7 +466,7 @@ func TestSideTaskDrainPersistsBeforeArchive(t *testing.T) {
 	t.Cleanup(func() { _ = f.m.pg.DeleteTask(id) })
 	p := sidequestion.Parent{TaskID: id, ExplorationID: task.ExpID}
 	f.checkpoint(t, p)
-	path := "/api/tasks/" + task.ID + "/chat/saqr-side-questions"
+	path := "/api/tasks/" + task.ID + "/chat/side-questions"
 	e := decodeSide(t, f.call(t, "POST", path, map[string]string{"question": "answer before archive", "client_request_id": "drain"}, 202))
 	select {
 	case <-f.provider.started:

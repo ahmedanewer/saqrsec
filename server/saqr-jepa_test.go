@@ -583,7 +583,7 @@ func TestJepaSignalBecomesAnAdvisoryHintPG(t *testing.T) {
 		t.Fatalf("an unknown task: %d", code)
 	}
 	rec := httptest.NewRecorder()
-	s.jepaStatus(rec, httptest.NewRequest(http.MethodGet, "/api/jepa/saqr-status", nil))
+	s.jepaStatus(rec, httptest.NewRequest(http.MethodGet, "/api/jepa/status", nil))
 	var status jepa.Status
 	if err := json.Unmarshal(rec.Body.Bytes(), &status); err != nil || rec.Code != http.StatusOK ||
 		status.Mode != jepa.ModeActive || status.Service != "closed" || !status.Trained || status.Model != "ck-test" {

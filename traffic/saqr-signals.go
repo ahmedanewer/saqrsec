@@ -1009,7 +1009,7 @@ func isCookieKeyByte(c byte) bool {
 }
 
 // portThenPath reports whether value is a port with an optional path, the shape
-// a URL authority leaves behind ("8080/saqr-api"). A secret that merely contains a
+// a URL authority leaves behind ("8080/api"). A secret that merely contains a
 // slash, such as "abc/def", is not that shape and is still redacted.
 func portThenPath(value string) bool {
 	i := 0
@@ -1022,7 +1022,7 @@ func portThenPath(value string) bool {
 
 // redactKeyValueAssignments redacts "key=value" and "key: value" pairs, and
 // leaves alone the shapes where the key is only a word that happens to appear:
-// a URL authority ("http://token:8080/saqr-api"), a value that carries a path, and a
+// a URL authority ("http://token:8080/api"), a value that carries a path, and a
 // diagnostic that quotes a fragment ("unrecognized token: \"'foo"). Those are
 // context a reader needs, and none of them is an assignment.
 func redactKeyValueAssignments(s string) string {

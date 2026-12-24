@@ -3,7 +3,7 @@
 // - Parse/format header maps, header matchers, and CSV lists
 // - Decode trace line After payloads and detect HMAC-masked fields
 
-import { parseRawRequest } from "./saqr-replay";
+import { parseRawRequest } from "./replay";
 import type { TamperDryRunIO, TamperHookHeaderMatcher, TamperHookMatchers, TamperTraceLine } from "./saqr-types";
 
 export const DEFAULT_REQUEST_HOOK_SOURCE = `package hook

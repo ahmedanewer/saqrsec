@@ -714,7 +714,7 @@ func TestCodeAnchorsRejectsWhatIsNotDex(t *testing.T) {
 		reason string
 	}{
 		{"empty", nil, "not a DEX file"},
-		{"text", []byte("https://binary.example.com/saqr-api"), "not a DEX file"},
+		{"text", []byte("https://binary.example.com/api"), "not a DEX file"},
 		{"short", valid[:dexHeaderSize-1], "not a DEX file"},
 		{"byte order", patch(0x28, 0x78563412), "unsupported byte order"},
 		{"cut", valid[:len(valid)-8], "larger than the read limit"},
@@ -1163,7 +1163,7 @@ func TestCodeAnchorsInTheDocument(t *testing.T) {
 
 	text := buildZip(t, map[string][]byte{
 		"AndroidManifest.xml": []byte(dexTManifest),
-		"classes.dex":         []byte("https://binary.example.com/saqr-api"),
+		"classes.dex":         []byte("https://binary.example.com/api"),
 	})
 	s, err = ParseAPK(text)
 	if err != nil {

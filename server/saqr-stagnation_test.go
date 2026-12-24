@@ -54,7 +54,7 @@ func TestStagnationObserverWarnsAtTierAndHonorsOracleChange(t *testing.T) {
 	t.Cleanup(l.stop)
 	obs := traffic.Observed{
 		ID: "1700000000-0001", TaskID: "7", Method: "GET",
-		URL: "http://app.example.test/saqr-api", Host: "app.example.test", Template: "/saqr-api", Status: 404,
+		URL: "http://app.example.test/api", Host: "app.example.test", Template: "/api", Status: 404,
 		RespHeader: http.Header{"Content-Type": []string{"application/json"}},
 		RespBody:   []byte(`{"error":"not found"}`),
 	}
@@ -128,7 +128,7 @@ func TestStagnationObserverWarnsInGoalModeWithoutFrontier(t *testing.T) {
 	t.Cleanup(l.stop)
 	obs := traffic.Observed{
 		ID: "1700000000-0101", TaskID: taskID, Method: "GET",
-		URL: "http://app.example.test/saqr-api", Host: "app.example.test", Template: "/saqr-api", Status: 404,
+		URL: "http://app.example.test/api", Host: "app.example.test", Template: "/api", Status: 404,
 		RespHeader: http.Header{"Content-Type": []string{"application/json"}},
 		RespBody:   []byte(`{"error":"not found"}`),
 	}

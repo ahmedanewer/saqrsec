@@ -86,11 +86,11 @@ func TestManifest(t *testing.T) {
 		{Path: "/database/x", Access: Read},
 		{Path: "/usr", Access: Read | Execute},
 		{Path: "/workspace", Access: Write | Execute},
-		{Path: "/saqr-data", Access: Read | Write},
+		{Path: "/data", Access: Read | Write},
 	}}
 	got := p.Manifest()
 	want := []ManifestEntry{
-		{Path: "/saqr-data", Explicit: Read | Write, Effective: Read | Write},
+		{Path: "/data", Explicit: Read | Write, Effective: Read | Write},
 		{Path: "/database/x", Explicit: Read, Effective: Read},
 		{Path: "/usr", Explicit: Read | Execute, Effective: Read | Execute},
 		{Path: "/usr/local/lib/saqrsec-pycache", Explicit: Read | Write, Effective: Read | Write | Execute},

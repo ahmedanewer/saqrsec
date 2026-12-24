@@ -372,12 +372,12 @@ func TestCompileWAFDifferentialJSONUnicodeAndMultipartVariants(t *testing.T) {
 	benignJSON := `{"q":"hello","safe":"ok","nested":{"cmd":"ls"}}`
 	req := WAFDifferentialRequest{
 		BenignBaseline: RawHTTPRequest{
-			Method: "POST", URL: "http://app.example.test/api/saqr-item",
+			Method: "POST", URL: "http://app.example.test/api/item",
 			Headers: []Header{{Name: "Content-Type", Value: "application/json"}},
 			Body:    []byte(benignJSON),
 		},
 		BlockedProbe: RawHTTPRequest{
-			Method: "POST", URL: "http://app.example.test/api/saqr-item",
+			Method: "POST", URL: "http://app.example.test/api/item",
 			Headers: []Header{{Name: "Content-Type", Value: "application/json"}},
 			Body:    []byte(blockedJSON),
 		},
@@ -539,12 +539,12 @@ func TestWAFDifferentialBypassesNaiveWAFWithPinnedDialAndSendCheck(t *testing.T)
 func TestWAFDifferentialJSONBypass(t *testing.T) {
 	srv := startNaiveWAFServer(t, "UNION SELECT")
 	baseline := RawHTTPRequest{
-		Method: "POST", URL: "http://" + srv.addr + "/api/saqr-item",
+		Method: "POST", URL: "http://" + srv.addr + "/api/item",
 		Headers: []Header{{Name: "Content-Type", Value: "application/json"}},
 		Body:    []byte(`{"q":"hello"}`),
 	}
 	blocked := RawHTTPRequest{
-		Method: "POST", URL: "http://" + srv.addr + "/api/saqr-item",
+		Method: "POST", URL: "http://" + srv.addr + "/api/item",
 		Headers: []Header{{Name: "Content-Type", Value: "application/json"}},
 		Body:    []byte(`{"q":"UNION SELECT"}`),
 	}

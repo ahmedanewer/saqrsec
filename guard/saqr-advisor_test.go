@@ -151,12 +151,12 @@ func TestAdvisorIsNotAskedAboutAnAllowedCall(t *testing.T) {
 	ic.SetRulesForTest([]db.InterceptRule{{
 		ID: 1, Name: "allow status", Enabled: true, Priority: 10,
 		MatchTarget: "tool_input", MatchType: "string", Action: "allow",
-		Pattern: "/saqr-status",
+		Pattern: "/status",
 	}})
 	g := NewWithInterceptor(ic)
 	adv := &testAdvisor{hold: true}
 	ctx := WithAdvisor(context.Background(), adv.advise)
-	if block, msg := pre(g, ctx, "WebFetch", `{"url":"https://app.example.com/saqr-status"}`); block {
+	if block, msg := pre(g, ctx, "WebFetch", `{"url":"https://app.example.com/status"}`); block {
 		t.Fatalf("a call a rule allowed was held back: %s", msg)
 	}
 	if adv.asked() != 0 {

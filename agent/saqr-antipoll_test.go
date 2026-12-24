@@ -48,11 +48,11 @@ func TestPollLoopDetector(t *testing.T) {
 				id, tool, input, output string
 				isError, want           bool
 			}{
-				{id: "1", tool: "Bash", input: `{"command":"curl -s https://a.ctf/saqr-status"}`, output: "churned"},
+				{id: "1", tool: "Bash", input: `{"command":"curl -s https://a.ctf/status"}`, output: "churned"},
 				{id: "s1", tool: "Bash", input: `{"command":"sleep 30"}`, output: ""},
-				{id: "2", tool: "Bash", input: `{"command":"curl -s https://a.ctf/saqr-status"}`, output: "churned"},
+				{id: "2", tool: "Bash", input: `{"command":"curl -s https://a.ctf/status"}`, output: "churned"},
 				{id: "s2", tool: "Bash", input: `{"command":"sleep 30"}`, output: ""},
-				{id: "3", tool: "Bash", input: `{"command":"curl -s https://a.ctf/saqr-status"}`, output: "churned", want: true},
+				{id: "3", tool: "Bash", input: `{"command":"curl -s https://a.ctf/status"}`, output: "churned", want: true},
 			},
 		},
 		{
@@ -61,11 +61,11 @@ func TestPollLoopDetector(t *testing.T) {
 				id, tool, input, output string
 				isError, want           bool
 			}{
-				{id: "1", tool: "WebFetch", input: `{"url":"https://a.ctf/saqr-status"}`, output: "v1"},
+				{id: "1", tool: "WebFetch", input: `{"url":"https://a.ctf/status"}`, output: "v1"},
 				{id: "s1", tool: "Sleep", input: `{"seconds":10}`, output: "ok"},
-				{id: "2", tool: "WebFetch", input: `{"url":"https://a.ctf/saqr-status"}`, output: "v2"},
+				{id: "2", tool: "WebFetch", input: `{"url":"https://a.ctf/status"}`, output: "v2"},
 				{id: "s2", tool: "Sleep", input: `{"seconds":10}`, output: "ok"},
-				{id: "3", tool: "WebFetch", input: `{"url":"https://a.ctf/saqr-status"}`, output: "v2", want: false},
+				{id: "3", tool: "WebFetch", input: `{"url":"https://a.ctf/status"}`, output: "v2", want: false},
 			},
 		},
 	}
@@ -159,9 +159,9 @@ func TestPollSignatureCanonicalizesExtraTools(t *testing.T) {
 	}
 
 	// Built-ins keep their historical signatures when wrapped.
-	bash := classifyPollCall("Bash", `{"command":"curl  -s   https://a.ctf/saqr-status"}`)
-	wrappedBash := classifyPollCall("ExecuteExtraTool", `{"tool_name":"Bash","params":{"command":"curl  -s   https://a.ctf/saqr-status"}}`)
-	if bash.sig != "Bash:curl -s https://a.ctf/saqr-status" || bash.sig != wrappedBash.sig || !bash.requireHash {
+	bash := classifyPollCall("Bash", `{"command":"curl  -s   https://a.ctf/status"}`)
+	wrappedBash := classifyPollCall("ExecuteExtraTool", `{"tool_name":"Bash","params":{"command":"curl  -s   https://a.ctf/status"}}`)
+	if bash.sig != "Bash:curl -s https://a.ctf/status" || bash.sig != wrappedBash.sig || !bash.requireHash {
 		t.Fatalf("bash sig = %q wrapped = %q", bash.sig, wrappedBash.sig)
 	}
 	bashPost := classifyPollCall("ExecuteExtraTool", `{"tool_name":"Bash","params":{"command":"curl -X POST https://a.ctf"}}`)
@@ -172,8 +172,8 @@ func TestPollSignatureCanonicalizesExtraTools(t *testing.T) {
 	if !onlySleep.sleep || onlySleep.sig != "" || onlySleep.reset {
 		t.Fatalf("wrapped sleep = %#v", onlySleep)
 	}
-	fetch := classifyPollCall("ExecuteExtraTool", `{"tool_name":"WebFetch","params":{"url":"https://a.ctf/saqr-status"}}`)
-	if fetch.sig != "WebFetch:https://a.ctf/saqr-status" || !fetch.requireHash {
+	fetch := classifyPollCall("ExecuteExtraTool", `{"tool_name":"WebFetch","params":{"url":"https://a.ctf/status"}}`)
+	if fetch.sig != "WebFetch:https://a.ctf/status" || !fetch.requireHash {
 		t.Fatalf("wrapped WebFetch = %#v", fetch)
 	}
 
@@ -307,7 +307,7 @@ func TestPollLoopExtraToolReads(t *testing.T) {
 	})
 
 	t.Run("wrapped_webfetch_still_requires_identical_body", func(t *testing.T) {
-		in := extraCall("WebFetch", map[string]string{"url": "https://a.ctf/saqr-status"})
+		in := extraCall("WebFetch", map[string]string{"url": "https://a.ctf/status"})
 		runPoll(t, []pollStep{
 			{id: "1", tool: "ExecuteExtraTool", input: in, output: "v1"},
 			{id: "s1", tool: "Sleep", input: `{"seconds":10}`, output: "ok"},

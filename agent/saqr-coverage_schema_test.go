@@ -21,8 +21,8 @@ func TestRecordCoveragePublishedContract(t *testing.T) {
 	for _, tool := range []actool.CoreTool{base, DecorateTool(base, "Operator tool guidance", stored)} {
 		schema := tool.InputSchema()
 		for _, input := range []string{
-			`{"surface":"/saqr-api","risk_area":"idor","outcome":"needs_follow_up"}`,
-			`{"surface":"/saqr-api","risk_area":"route_discovery","outcome":"no_issue_found","discovery_artifact":{"wordlist_run":{"wordlist":"routes.txt","entries_tested":50,"discovered":[]},"nested_paths":["/api/v1"],"parameters_tested":["id"],"method_matrix":["GET /api: 404"],"static_docs_js_reviewed":["app.js"]}}`,
+			`{"surface":"/api","risk_area":"idor","outcome":"needs_follow_up"}`,
+			`{"surface":"/api","risk_area":"route_discovery","outcome":"no_issue_found","discovery_artifact":{"wordlist_run":{"wordlist":"routes.txt","entries_tested":50,"discovered":[]},"nested_paths":["/api/v1"],"parameters_tested":["id"],"method_matrix":["GET /api: 404"],"static_docs_js_reviewed":["app.js"]}}`,
 		} {
 			if err := actool.ValidateInput(schema, json.RawMessage(input)); err != nil {
 				t.Errorf("valid coverage rejected: %v", err)
@@ -93,7 +93,7 @@ func TestRecordCoverageContractWritesDiscovery(t *testing.T) {
 	ts := NewToolSet(d.Exploration(task.ExplorationID), "worker-1")
 	ts.SetTaskID(task.ID)
 	ts.SetAssetStore(d.Assets(), d.Companies())
-	input := `{"surface":"/saqr-api","risk_area":"route_discovery","actor":"reviewer","outcome":"no_issue_found","evidence":"fixture fact 12","discovery_artifact":{"wordlist_run":{"wordlist":"routes.txt","entries_tested":50,"discovered":[]},"nested_paths":["/api/v1"],"parameters_tested":["id"],"method_matrix":["GET /api: 404"],"static_docs_js_reviewed":["app.js"]}}`
+	input := `{"surface":"/api","risk_area":"route_discovery","actor":"reviewer","outcome":"no_issue_found","evidence":"fixture fact 12","discovery_artifact":{"wordlist_run":{"wordlist":"routes.txt","entries_tested":50,"discovered":[]},"nested_paths":["/api/v1"],"parameters_tested":["id"],"method_matrix":["GET /api: 404"],"static_docs_js_reviewed":["app.js"]}}`
 	if r := callGuardTool(t, ts.recordCoverage(), input); r.IsError {
 		t.Fatalf("complete discovery rejected: %s", r.Flatten())
 	}
@@ -103,7 +103,7 @@ func TestRecordCoverageContractWritesDiscovery(t *testing.T) {
 		strings.Replace(input, `"nested_paths":["/api/v1"]`, `"nested_paths":[]`, 1),
 		strings.Replace(input, `"parameters_tested":["id"],`, ``, 1),
 		`{"surface":"` + strings.Repeat("界", 201) + `","risk_area":"idor","outcome":"needs_follow_up"}`,
-		`{"surface":"/saqr-api","risk_area":"idor","outcome":"ruled_out","reason":"` + strings.Repeat("a", 501) + `"}`,
+		`{"surface":"/api","risk_area":"idor","outcome":"ruled_out","reason":"` + strings.Repeat("a", 501) + `"}`,
 	} {
 		if r := callGuardTool(t, ts.recordCoverage(), bad); !r.IsError {
 			t.Fatal("handler accepted invalid discovery")
@@ -113,7 +113,7 @@ func TestRecordCoverageContractWritesDiscovery(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(ledger.Entries) != 1 || ledger.Entries[0].Surface != "/saqr-api" || ledger.Entries[0].Actor != "reviewer" || ledger.Entries[0].Evidence != "fixture fact 12" || ledger.Entries[0].Outcome != "no_issue_found" {
+	if len(ledger.Entries) != 1 || ledger.Entries[0].Surface != "/api" || ledger.Entries[0].Actor != "reviewer" || ledger.Entries[0].Evidence != "fixture fact 12" || ledger.Entries[0].Outcome != "no_issue_found" {
 		t.Fatalf("persisted coverage changed: %+v", ledger.Entries)
 	}
 }
@@ -129,7 +129,7 @@ func TestRecordCoverageSchemaRejectsKnownBadArguments(t *testing.T) {
 	if err := json.Unmarshal(raw, &schema); err != nil {
 		t.Fatal(err)
 	}
-	valid := `{"surface":"/saqr-api","risk_area":"route_discovery","outcome":"no_issue_found","discovery_artifact":{"wordlist_run":{"wordlist":"routes.txt","entries_tested":50,"discovered":[]},"nested_paths":["/api/v1"],"parameters_tested":["id"],"method_matrix":["GET /api: 404"],"static_docs_js_reviewed":["app.js"]}}`
+	valid := `{"surface":"/api","risk_area":"route_discovery","outcome":"no_issue_found","discovery_artifact":{"wordlist_run":{"wordlist":"routes.txt","entries_tested":50,"discovered":[]},"nested_paths":["/api/v1"],"parameters_tested":["id"],"method_matrix":["GET /api: 404"],"static_docs_js_reviewed":["app.js"]}}`
 	for _, input := range []string{
 		strings.Replace(valid, `"discovered":[]`, `"discovered":0`, 1),
 		strings.Replace(valid, `"method_matrix":["GET /api: 404"]`, `"method_matrix":[{"GET":404}]`, 1),

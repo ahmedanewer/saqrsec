@@ -119,7 +119,7 @@ func TestDiscoveryQualityGateTableDriven(t *testing.T) {
 		"evidence": "full 5-part discovery complete",
 		"discovery_artifact": {
 			"wordlist_run": {"wordlist": "skills/api-recon/wordlists/saqr-api.txt", "entries_tested": 120, "discovered": ["/api/v1/users"]},
-			"nested_paths": ["/api/v1/users/profile", "/api/v1/users/saqr-keys"],
+			"nested_paths": ["/api/v1/users/profile", "/api/v1/users/keys"],
 			"parameters_tested": ["id", "role", "page"],
 			"method_matrix": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 			"static_docs_js_reviewed": ["/docs", "/static/app.js"]

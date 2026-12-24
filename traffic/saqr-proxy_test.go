@@ -109,7 +109,7 @@ func TestUsesUpstreamProxyRequiresEffectiveNormalizedSetting(t *testing.T) {
 	if !tr.UsesUpstreamProxy("https://user:pass@proxy.example:443") {
 		t.Fatal("normalized effective proxy did not match setting")
 	}
-	if tr.UsesUpstreamProxy("https://other.example") || tr.UsesUpstreamProxy("invalid://saqr-proxy") {
+	if tr.UsesUpstreamProxy("https://other.example") || tr.UsesUpstreamProxy("invalid://proxy") {
 		t.Fatal("recorder matched an ineffective proxy setting")
 	}
 }

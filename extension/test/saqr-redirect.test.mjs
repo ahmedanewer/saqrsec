@@ -132,7 +132,7 @@ test("a request without a redirect keeps its response body", async () => {
 
   ev("Network.requestWillBeSent", {
     requestId: "4",
-    request: { method: "GET", url: "https://app.example/saqr-api", headers: {} },
+    request: { method: "GET", url: "https://app.example/api", headers: {} },
   });
   ev("Network.responseReceived", {
     requestId: "4",
@@ -143,7 +143,7 @@ test("a request without a redirect keeps its response body", async () => {
   await send({ type: "stop" });
 
   assert.equal(posted.length, 1);
-  assert.equal(posted[0].url, "https://app.example/saqr-api");
+  assert.equal(posted[0].url, "https://app.example/api");
   assert.equal(posted[0].status, 200);
   assert.equal(posted[0].responseBody, '{"ok":true}');
 });

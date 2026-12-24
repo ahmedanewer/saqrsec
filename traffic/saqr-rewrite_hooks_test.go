@@ -75,7 +75,7 @@ func OnResponse(req *Request, resp *Response) error {
 
 	pURL, _ := url.Parse(tr.ProxyAddr())
 	client := &http.Client{Transport: &http.Transport{Proxy: http.ProxyURL(pURL)}}
-	req, _ := http.NewRequest(http.MethodPost, target.URL+"/api/saqr-item", strings.NewReader(`{"tampered":false}`))
+	req, _ := http.NewRequest(http.MethodPost, target.URL+"/api/item", strings.NewReader(`{"tampered":false}`))
 	req.Header.Set("Content-Type", "application/json")
 	resp, err := client.Do(req)
 	if err != nil {

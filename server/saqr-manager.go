@@ -499,7 +499,7 @@ func NewManager(dir, proxyAddr string) (*Manager, error) {
 	// Resolve the data dir to an ABSOLUTE path up front. Every data path derives
 	// from it — notably the MITM CA cert, whose path is injected into worker shells
 	// (SSL_CERT_FILE/CURL_CA_BUNDLE) and read by WebFetch. A relative path (the
-	// default is "./saqr-data" under `go run`) only resolves when the current working
+	// default is "./data" under `go run`) only resolves when the current working
 	// directory happens to match, so curl/WebFetch in a different CWD fail to load
 	// the CA → TLS to the proxy breaks (curl 000 / EOF). Absolute makes it CWD-proof.
 	if abs, err := filepath.Abs(dir); err == nil {

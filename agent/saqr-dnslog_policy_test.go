@@ -16,14 +16,14 @@ func TestDNSLogPolicyAllRolesAndCacheSplit(t *testing.T) {
 		t.Run(role, func(t *testing.T) {
 			_, def, cleanup := AugmentTools(context.Background(), role, nil)
 			defer cleanup()
-			body := chatSystem(role, "/saqr-data", "/work")
+			body := chatSystem(role, "/data", "/work")
 			switch role {
 			case "worker":
-				body = workerSystem("", "", "/saqr-data", "/work")
+				body = workerSystem("", "", "/data", "/work")
 			case "planner":
-				body = plannerSystem("goal", "/saqr-data", "/work")
+				body = plannerSystem("goal", "/data", "/work")
 			case "mainagent":
-				body = mainAgentSystem("goal", "/saqr-data", "/work")
+				body = mainAgentSystem("goal", "/data", "/work")
 			}
 			sys, boundary := deferredSystem(body, def)
 			if boundary != len(sys) {
@@ -39,7 +39,7 @@ func TestDNSLogPolicyAllRolesAndCacheSplit(t *testing.T) {
 				t.Fatal("missing/duplicated DNSLog policy")
 			}
 			if role == "worker" {
-				static, tail := workerSystemParts("", "", "/saqr-data", "/work")
+				static, tail := workerSystemParts("", "", "/data", "/work")
 				split, b := assembleWorkerSystem(static, tail, def, true)
 				if b != 1 || strings.Join(split, "\n\n") != joined {
 					t.Fatal("cache split dropped/reordered policy")

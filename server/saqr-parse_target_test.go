@@ -157,7 +157,7 @@ func TestParseTargetSkipsAndroidPackagesAndKeepsWebDomains(t *testing.T) {
 		{"Test ctf.local challenges", "https", "ctf.local", 443},
 		{"Test app.local:8080 directly", "http", "app.local", 8080},
 		{"Assess Android app oversecured.ovaa against backend api.target.io", "https", "api.target.io", 443},
-		{"Assess com.insecureshop with API https://shop.example.com/saqr-api", "https", "shop.example.com", 443},
+		{"Assess com.insecureshop with API https://shop.example.com/api", "https", "shop.example.com", 443},
 	}
 	for _, c := range webCases {
 		scheme, host, port, ok := parseTarget(c.text)

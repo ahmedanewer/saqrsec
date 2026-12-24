@@ -1259,7 +1259,7 @@ func TestUpgradeMovesPasswordFromSetting(t *testing.T) {
 	// neither the status nor the setup may treat the install as new.
 	s.pwdState.Store(pwdUnreadable)
 	w := httptest.NewRecorder()
-	s.authStatus(w, httptest.NewRequest("GET", "/api/auth/saqr-status", nil))
+	s.authStatus(w, httptest.NewRequest("GET", "/api/auth/status", nil))
 	if w.Code != 503 {
 		t.Errorf("status while unreadable: %d %s, want 503", w.Code, w.Body.String())
 	}
@@ -1286,7 +1286,7 @@ func TestUpgradeMovesPasswordFromSetting(t *testing.T) {
 		}
 	}
 	w = httptest.NewRecorder()
-	s.authStatus(w, httptest.NewRequest("GET", "/api/auth/saqr-status", nil))
+	s.authStatus(w, httptest.NewRequest("GET", "/api/auth/status", nil))
 	if w.Code != 200 || !strings.Contains(w.Body.String(), `"initialized":true`) {
 		t.Errorf("status after the upgrade: %d %s, want initialized", w.Code, w.Body.String())
 	}
@@ -1449,7 +1449,7 @@ func TestEmptyHashCountsAsNoPassword(t *testing.T) {
 	s.initSetupToken()
 	s.loadPasswordVersion()
 	sw := httptest.NewRecorder()
-	s.authStatus(sw, httptest.NewRequest("GET", "/api/auth/saqr-status", nil))
+	s.authStatus(sw, httptest.NewRequest("GET", "/api/auth/status", nil))
 	s.setupMu.Lock()
 	tok := s.setupToken
 	s.setupMu.Unlock()

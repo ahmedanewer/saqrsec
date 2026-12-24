@@ -642,8 +642,8 @@ def nextjs_route_path(rel_path: str) -> tuple[str, bool, bool]:
     if p.startswith("pages/api/"):
         trimmed = p[len("pages") :]
         trimmed, _ = posixpath.splitext(trimmed)
-        if trimmed.endswith("/saqr-index"):
-            trimmed = trimmed[: -len("/saqr-index")]
+        if trimmed.endswith("/index"):
+            trimmed = trimmed[: -len("/index")]
         return normalize_route_path(trimmed), False, True
     return "", False, False
 

@@ -606,7 +606,7 @@ func TestEvidenceBindingRewrittenExchange(t *testing.T) {
 
 	plainSnap := rec.Traffic.Bindings[1].Snapshot
 	if plainSnap.Rewritten || len(plainSnap.RewriteRuleIDs) != 0 {
-		t.Fatalf("plain snapshot = rewritten:%v ids:%v, want false/saqr-empty", plainSnap.Rewritten, plainSnap.RewriteRuleIDs)
+		t.Fatalf("plain snapshot = rewritten:%v ids:%v, want false/empty", plainSnap.Rewritten, plainSnap.RewriteRuleIDs)
 	}
 
 	// Verify RewriteInfo errors fail preparation instead of recording a silent false.

@@ -42,7 +42,7 @@ boundary and trusted proxies. No password or token value is ever logged there.
 | Config file | `SAQRSEC_CONFIG` → `./config.json` → `config.json` next to the binary | `config.Path` |
 | PostgreSQL DSN | `SAQRSEC_PG_DSN` → `SAQRSEC_PG_HOST` / `SAQRSEC_PG_PORT` / `SAQRSEC_PG_USER` / `SAQRSEC_PG_PASSWORD` / `SAQRSEC_PG_DBNAME` / `SAQRSEC_PG_SSLMODE` → `database.dsn` → assembled `host/port/user/password/dbname` | `config.PostgresDSN` |
 | Skill directory | `SAQRSEC_SKILL_DIR` → `skill_dir` → `<binary dir>/skills` | `config.SkillDir` |
-| JWT / secret key directory | `SAQRSEC_JWT_KEY_DIR` → `<binary dir>` when `jwt.key` or `secret.key` is already there (installs from before `keys/` was the default) → `<binary dir>/saqr-keys` (never the browsable data dir) | `config.KeyDir` |
+| JWT / secret key directory | `SAQRSEC_JWT_KEY_DIR` → `<binary dir>` when `jwt.key` or `secret.key` is already there (installs from before `keys/` was the default) → `<binary dir>/keys` (never the browsable data dir) | `config.KeyDir` |
 | Secret encryption key | `SAQRSEC_SECRET_KEY` → `<key dir>/secret.key` → newly generated key file | `db.InitSecrets` |
 | Noise profile | `SAQRSEC_NOISE_PROFILE` (`off` default; `quiet`, `balanced`, `aggressive`), also settable in UI | `egress.ProfileFromEnv` |
 | Untrusted-output boundary | on by default; `SAQRSEC_UNTRUSTED_BOUNDARY=0\|false\|off\|no` disables it | `agent/saqr-untrusted_boundary.go` |

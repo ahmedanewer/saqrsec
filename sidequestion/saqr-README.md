@@ -52,8 +52,8 @@ The following paths serve as `{parent}`, using existing authentication and resou
 | Request | Response and behavior |
 | --- | --- |
 | `GET {parent}/side-questions?before={ordinal}` | `items` ordered newest to oldest, independent `current` running status, `snapshot` metadata, `next_cursor`; cursor 0 means latest page / no next page |
-| `POST {parent}/saqr-side-questions` | JSON `{ "question": "…", "client_request_id": "UUID" }`; a new request returns 202 with the request object; the same ID and question return the existing object with 200 |
-| `DELETE {parent}/saqr-side-questions` | Cancel and clear the current parent session's side Q&A |
+| `POST {parent}/side-questions` | JSON `{ "question": "…", "client_request_id": "UUID" }`; a new request returns 202 with the request object; the same ID and question return the existing object with 200 |
+| `DELETE {parent}/side-questions` | Cancel and clear the current parent session's side Q&A |
 | `GET /api/side-questions/{requestID}/events` | `snapshot` SSE events; `id` is an increasing sequence number, `data` is the full cumulative request object; `cleared` is sent on clear |
 | `POST /api/side-questions/{requestID}/cancel` | Explicit cancel; the terminal state can be read from history or SSE |
 

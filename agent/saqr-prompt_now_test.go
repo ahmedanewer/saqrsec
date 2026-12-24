@@ -20,7 +20,7 @@ func TestChatNowVarRenders(t *testing.T) {
 		return "", false
 	})
 
-	out := chatSystem("tec_benchmark", "/app/saqr-data", "/tmp/x")
+	out := chatSystem("tec_benchmark", "/app/data", "/tmp/x")
 	if !strings.Contains(out, "Current time: ") {
 		t.Fatalf("custom prompt body missing, likely fell back to default: %q", out)
 	}
@@ -41,8 +41,8 @@ func TestChatDataDirVarRenders(t *testing.T) {
 		return "Data root: {{.DataDir}}", true
 	})
 
-	out := chatSystem("tec_benchmark", "/app/saqr-data", "/tmp/x")
-	if !strings.Contains(out, "Data root: /app/saqr-data") {
+	out := chatSystem("tec_benchmark", "/app/data", "/tmp/x")
+	if !strings.Contains(out, "Data root: /app/data") {
 		t.Fatalf("{{.DataDir}} did not render the data root: %q", out)
 	}
 }
@@ -57,7 +57,7 @@ func TestChatUnknownVarFallsBack(t *testing.T) {
 		return "References a nonexistent variable: {{.Bogus}}", true
 	})
 
-	out := chatSystem("whatever", "/app/saqr-data", "/tmp/x")
+	out := chatSystem("whatever", "/app/data", "/tmp/x")
 	if strings.Contains(out, "References a nonexistent variable") {
 		t.Fatalf("broken template should have fallen back, got custom body: %q", out)
 	}

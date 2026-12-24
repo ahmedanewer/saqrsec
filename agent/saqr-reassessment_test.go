@@ -37,7 +37,7 @@ func TestSingleRouteFixationDetection(t *testing.T) {
 		// Same route + same vector: must NOT be suggested as orthogonal.
 		{Surface: "https://router.test/wifi_settings", RiskArea: "ssrf", State: db.FrontierStateUntested},
 		// Already verified_clean: must NOT be suggested.
-		{Surface: "https://router.test/saqr-status", RiskArea: "xss", State: db.FrontierStateVerifiedClean},
+		{Surface: "https://router.test/status", RiskArea: "xss", State: db.FrontierStateVerifiedClean},
 		// Running: must NOT be suggested.
 		{Surface: "https://router.test/logs", RiskArea: "file_read", State: db.FrontierStateRunning},
 		// Orthogonal untested cells.
@@ -71,7 +71,7 @@ func TestSingleRouteFixationDetection(t *testing.T) {
 		t.Fatalf("orthogonal_frontier = %+v, want 3 orthogonal cells", got.OrthogonalFrontier)
 	}
 	for _, cell := range got.OrthogonalFrontier {
-		if strings.Contains(cell, "/wifi_settings") || strings.Contains(cell, "/saqr-status") || strings.Contains(cell, "/logs") {
+		if strings.Contains(cell, "/wifi_settings") || strings.Contains(cell, "/status") || strings.Contains(cell, "/logs") {
 			t.Fatalf("non-orthogonal or non-untested cell suggested: %q", cell)
 		}
 	}
@@ -158,7 +158,7 @@ func TestShallowSwitchingDetection(t *testing.T) {
 			"summary": "Test reflected XSS on https://app.test/profile",
 		}),
 		makeTestNode(t, 23, db.KindIntent, "done", map[string]any{
-			"summary": "Test unrestricted file upload on https://app.test/saqr-avatar",
+			"summary": "Test unrestricted file upload on https://app.test/avatar",
 		}),
 	}
 	debriefsWithDelta := map[int64]*Debrief{

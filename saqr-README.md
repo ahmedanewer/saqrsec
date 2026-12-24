@@ -458,8 +458,8 @@ docker run -d --name saqrsec \
   -e SAQRSEC_PG_DBNAME=saqrsec \
   -e SAQRSEC_PG_SSLMODE=disable \
   -e SAQRSEC_JWT_KEY_DIR=/app/keys \
-  -v "$PWD/data:/app/saqr-data" \
-  -v "$PWD/keys:/app/saqr-keys" \
+  -v "$PWD/data:/app/data" \
+  -v "$PWD/keys:/app/keys" \
   ghcr.io/baarai/saqrsec:latest
 # → http://localhost:8787  (docker logs saqrsec | grep "Setup token")
 ```
@@ -475,7 +475,7 @@ The image includes a scanner toolchain (`nmap`, `nuclei`, `httpx`, `katana`, `ff
 (`$WORDLISTS_DIR=/opt/wordlists`: `saqr-common.txt`, `saqr-api.txt`, `saqr-subdomains.txt`,
 `saqr-params.txt` — see `wordlists/saqr-README.md`; bigger upstream sets via
 `wordlists/saqr-fetch-seclists.sh`) and built-in `/app/skills`. The GHCR Compose file below
-persists `./saqr-keys` and `./saqr-data`; it does not mount a host `skills/` directory, so the image's
+persists `./keys` and `./data`; it does not mount a host `skills/` directory, so the image's
 built-in skills are used.
 
 #### Compose stack from the prebuilt image
@@ -524,10 +524,10 @@ volumes, which overrides the built-in `/app/skills`, and `- ./skills:/app/skills
 
 #### Docker Desktop on Windows and macOS
 
-Docker Desktop runs containers inside a Linux VM and serves the project's `./saqr-data`, `./saqr-keys` and
+Docker Desktop runs containers inside a Linux VM and serves the project's `./data`, `./keys` and
 `./skills` host directories into the container as bind mounts the server cannot lock down. The
 agent-isolation self-test (the fail-closed privilege drop) then refuses to start, so the `saqrsec`
-container crash-loops at startup with `self-test failed ... Bash can create files in /app/saqr-data`. At
+container crash-loops at startup with `self-test failed ... Bash can create files in /app/data`. At
 startup the server runs as root and `chown`/`chmod`s those paths so the uid-10001 agent executor
 cannot write to them; on Docker Desktop it cannot: Windows/WSL forces the bind mount world-writable
 (`0777`) and ignores `chown`/`chmod`, while macOS serves it as a `fakeowner` filesystem that reports
@@ -565,8 +565,8 @@ Keep the same `-f` pair for every later `docker compose` command (`logs`, `up -d
 `-f saqr-docker-compose.ghcr.yml -f saqr-docker-compose.desktop.yml` when running the prebuilt GHCR image. The
 named volumes persist across rebuilds, but `data` and `keys` are no longer directly browsable at the
 project path — inspect or back them up with
-`docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.desktop.yml cp saqrsec:/app/data ./saqr-data` (and
-the same for `/app/saqr-keys`, substituting `-f saqr-docker-compose.ghcr.yml` for GHCR). `/app/skills` is seeded
+`docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.desktop.yml cp saqrsec:/app/data ./data` (and
+the same for `/app/keys`, substituting `-f saqr-docker-compose.ghcr.yml` for GHCR). `/app/skills` is seeded
 from the image's baked skills the first time the volume is created; with a local checkout you can
 refresh it with
 `docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.desktop.yml cp ./skills/. saqrsec:/app/skills`,
@@ -574,7 +574,7 @@ while GHCR-only installs without a checkout can either stop the stack (`down`) a
 `skills` volume so the next start re-seeds built-in skills from the new image, or bind-mount a host
 directory of custom skills. **Native-Linux installs on a Linux filesystem do not need this overlay**
 — there host bind mounts enforce POSIX ownership and modes, so the default `saqr-docker-compose.yml`
-already passes the self-test and keeps `./saqr-data`, `./saqr-keys` and `./skills` on the host. (Note: Docker
+already passes the self-test and keeps `./data`, `./keys` and `./skills` on the host. (Note: Docker
 Engine inside WSL2 with the repository under `/mnt/c` hits the same `0777` bind-mount limitation as
 Docker Desktop — either use this overlay or move the repository onto WSL2's native Linux ext4
 filesystem.)
@@ -1031,9 +1031,9 @@ scripts/saqr-backup.sh --with-data          # db dump + host data/ archive, keep
 scripts/saqr-backup.sh --keep 7             # db only, keep 7
 ```
 
-> **With `saqr-docker-compose.desktop.yml` (named volumes):** `--with-data` archives the host `./saqr-data`
+> **With `saqr-docker-compose.desktop.yml` (named volumes):** `--with-data` archives the host `./data`
 > directory, not the Docker-managed `data` volume. Back up the named volume directly via
-> `docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.desktop.yml cp saqrsec:/app/data ./saqr-data`
+> `docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.desktop.yml cp saqrsec:/app/data ./data`
 > (use `-f saqr-docker-compose.ghcr.yml -f saqr-docker-compose.desktop.yml` for GHCR), or archive it with
 > `docker run --rm -v <project>_data:/from:ro -v "$PWD/backups":/to alpine tar -czf /to/saqrsec-data.tar.gz -C /from .`
 > (where `<project>_data` is the Compose project's `data` volume — inspect volume names with
@@ -1065,11 +1065,11 @@ Daily cron example (03:20, operator crontab):
 
 ### Updating and upgrading
 
-> Upgrading swaps the program and never touches data: the Postgres volume `pgdata`, `./saqr-data`
-> (traffic index, task files, transcripts), `./saqr-keys` (`jwt.key`, `secret.key`) and `./skills` are
+> Upgrading swaps the program and never touches data: the Postgres volume `pgdata`, `./data`
+> (traffic index, task files, transcripts), `./keys` (`jwt.key`, `secret.key`) and `./skills` are
 > preserved. **No manual database step is needed**: on every start SAQRSEC applies its embedded
 > `saqr-schema.sql` baseline, then any pending numbered migration from `db/migrations/`, in order, each
-> in its own transaction. Restarting the new binary is the upgrade. Back up `./saqr-data`, `keys/` and
+> in its own transaction. Restarting the new binary is the upgrade. Back up `./data`, `keys/` and
 > the database before upgrading.
 
 > **On the [Docker Desktop overlay](#docker-desktop-on-windows-and-macos) (Windows/macOS)**, `data`,
@@ -1102,7 +1102,7 @@ git reset --hard origin/main
 git stash pop             # only if you stashed
 ```
 
-Your data is unaffected: `./saqr-data`, the `pgdata` volume and `./skills` are not part of git history.
+Your data is unaffected: `./data`, the `pgdata` volume and `./skills` are not part of git history.
 
 #### Option 1: one-click update script
 
@@ -1132,7 +1132,7 @@ same as `./saqr-update.sh` does; without it a pull that changed `saqr-Dockerfile
 
 If running the prebuilt `ghcr.io/baarai/saqrsec` container directly, pull the new tag (`docker pull
 ghcr.io/baarai/saqrsec:latest` or a pinned `:v<version>`) and recreate the container with the same
-`/app/saqr-data` and `/app/saqr-keys` mounts. If you run the prebuilt Compose stack, the update is:
+`/app/data` and `/app/keys` mounts. If you run the prebuilt Compose stack, the update is:
 
 ```bash
 docker compose -f saqr-docker-compose.ghcr.yml --profile build-only pull
@@ -1168,7 +1168,7 @@ CGO_ENABLED=0 go build -tags embedui -o saqrsec ./cmd/saqrsec
 ```
 
 - Backend: `go run ./cmd/saqrsec` (without `-tags embedui`, the frontend is not embedded)
-- Frontend: `cd web && npm run dev` (`/saqr-api` is reverse-proxied to the backend, with hot reload)
+- Frontend: `cd web && npm run dev` (`/api` is reverse-proxied to the backend, with hot reload)
 - Tests: `go test ./...`
 - Reproduce the fast CI checks locally: `./scripts/saqr-verify.sh` (add `--full` for `-race` and the static web build; add `--security` for `govulncheck`)
 - Security scan: install `govulncheck` and run `./scripts/saqr-verify.sh --security` (CI runs this on every push and pull request)

@@ -288,7 +288,7 @@ Set `"runtimeMode": "depth" | "coverage" | "both"` in `config.json` (template in
 |---|---|---|
 | L1 precise | auth/permissions/bootstrap stubs | Pass first-screen auth |
 | L2 negative fix-up | All JSON responses | Not-logged-in code → success |
-| L3 fallback | `/saqr-api` etc. not matched by L1 | Empty success body to pry open the UI |
+| L3 fallback | `/api` etc. not matched by L1 | Empty success body to pry open the UI |
 
 - **depth**: fake auth + `forward` to patch business codes + `stubs`; iterate `routes` (hash/history); produce `runtime_api.json`
 - **coverage**: inject `saqr-preload.js` at **document-start** (CDP `addScriptToEvaluateOnNewDocument` or a Userscript)

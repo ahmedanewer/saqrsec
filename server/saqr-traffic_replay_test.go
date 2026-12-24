@@ -59,7 +59,7 @@ func replayServer(t *testing.T, trafficOn, live bool) (*Server, func(body string
 		t.Fatal(err)
 	}
 	return s, func(body string) *httptest.ResponseRecorder {
-		r := httptest.NewRequest("POST", "/api/traffic/saqr-replay", strings.NewReader(body))
+		r := httptest.NewRequest("POST", "/api/traffic/replay", strings.NewReader(body))
 		r.Header.Set("Authorization", "Bearer "+token)
 		r.Header.Set("Content-Type", "application/json")
 		w := httptest.NewRecorder()

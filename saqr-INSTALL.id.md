@@ -170,10 +170,10 @@ kosong sendiri, dan Compose membaca shell sebelum `.env`. Hapus dengan
 
 Cari `self-test failed` atau `crash` di log. Di Docker Desktop, atau dengan Docker Engine di WSL2
 pada `/mnt/c`, gunakan [overlay Desktop](#docker-desktop-di-windows-dan-macos). Di Linux native,
-periksa bahwa `./saqr-data`, `./saqr-keys` dan `./skills` berada di filesystem yang menegakkan ownership
+periksa bahwa `./data`, `./keys` dan `./skills` berada di filesystem yang menegakkan ownership
 POSIX, bukan mount Windows atau 9p.
 
-### SELinux menolak akses ke `./saqr-data`, `./saqr-keys` atau `./skills`
+### SELinux menolak akses ke `./data`, `./keys` atau `./skills`
 
 Di Fedora, RHEL, Rocky atau Alma dengan SELinux enforcing, bind mount membutuhkan label. Lapisi
 overlay opt-in, yang menerapkan label privat `:Z` sehingga hanya container SAQRSEC yang bisa membaca
@@ -205,7 +205,7 @@ itu tidak dapat diperiksa:
 - `the probe did not run through the Bash shim: exit status 126 ... Permission denied`: direktori
   key adalah direktori binary `saqrsec`, yang dibuat server menjadi 0700, sehingga executor tidak
   dapat menjalankan binary. Build dari checkout ini default ke `keys/` di samping binary. Dengan
-  build lama, jalankan dengan `SAQRSEC_JWT_KEY_DIR="$PWD/saqr-keys"`, setelah memindahkan `jwt.key` dan
+  build lama, jalankan dengan `SAQRSEC_JWT_KEY_DIR="$PWD/keys"`, setelah memindahkan `jwt.key` dan
   `secret.key` yang ada ke `keys/` (tanpa `secret.key` secret tersimpan tidak dapat didekripsi), dan
   `chmod 755` direktori binary sekali.
 
@@ -261,7 +261,7 @@ atau `latest`), atau gunakan build dari checkout di [Opsi 2](#opsi-2-docker-comp
 Perbarui build dari checkout dengan `./saqr-update.sh`, atau setelah `git pull` bangun ulang image dengan
 dua perintah `docker compose … build` dari [Opsi 2](#opsi-2-docker-compose-manual) (yang
 `--profile build-only` juga membangun ulang image sandbox per tugas) lalu jalankan
-`docker compose up -d`. Backup PostgreSQL, `./saqr-data` dan `./saqr-keys`: lihat
+`docker compose up -d`. Backup PostgreSQL, `./data` dan `./keys`: lihat
 [Backups](saqr-README.md#backups). Dump database tanpa `keys/secret.key` tidak dapat memulihkan secret
 yang terenkripsi.
 

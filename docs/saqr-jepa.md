@@ -187,7 +187,7 @@ The chart does not run the trainer. Run it as a one-off pod on the panel's node,
 
 Two read-only endpoints, both needing an authenticated session:
 
-- `GET /api/jepa/saqr-status`: the global state of the integration.
+- `GET /api/jepa/status`: the global state of the integration.
 - `GET /api/tasks/{id}/jepa`: one task's counters, calibration and last surprises.
 
 Migration `0039_jepa_world_model.sql` adds two small per-task tables: counters and calibration, and the surprise ledger. They are deleted with their task.

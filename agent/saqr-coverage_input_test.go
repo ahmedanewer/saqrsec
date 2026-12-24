@@ -21,7 +21,7 @@ func TestRecordCoverageAcceptsRawInput(t *testing.T) {
 func TestDecodeCoverageInputCoercesStringSlices(t *testing.T) {
 	// Every discovery_artifact list field as a bare string: all coerce to
 	// one-element lists and the artifact passes the completeness checks.
-	in := `{"surface":"/saqr-api","risk_area":"route_discovery","outcome":"no_issue_found","evidence":"fixture fact 12","discovery_artifact":{` +
+	in := `{"surface":"/api","risk_area":"route_discovery","outcome":"no_issue_found","evidence":"fixture fact 12","discovery_artifact":{` +
 		`"wordlist_run":{"wordlist":"routes.txt","entries_tested":50,"discovered":"/api/v1/admin"},` +
 		`"nested_paths":"/api/v1/users","parameters_tested":"id","method_matrix":"GET /api/users: 404","static_docs_js_reviewed":"app.js"}}`
 	out, err := decodeCoverageInput(json.RawMessage(in))
@@ -100,7 +100,7 @@ func TestRecordCoverageCoercedStringSliceWrites(t *testing.T) {
 	ts := NewToolSet(d.Exploration(task.ExplorationID), "worker-1")
 	ts.SetTaskID(task.ID)
 	ts.SetAssetStore(d.Assets(), d.Companies())
-	input := `{"surface":"/saqr-api","risk_area":"route_discovery","outcome":"no_issue_found","evidence":"fixture fact 12","discovery_artifact":{` +
+	input := `{"surface":"/api","risk_area":"route_discovery","outcome":"no_issue_found","evidence":"fixture fact 12","discovery_artifact":{` +
 		`"wordlist_run":{"wordlist":"routes.txt","entries_tested":50,"discovered":"/api/v1/admin"},` +
 		`"nested_paths":"/api/v1/users","parameters_tested":"id","method_matrix":"GET /api/users: 404","static_docs_js_reviewed":"app.js"}}`
 	r := callGuardTool(t, ts.recordCoverage(), input)
@@ -114,7 +114,7 @@ func TestRecordCoverageCoercedStringSliceWrites(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(ledger.Entries) != 1 || ledger.Entries[0].Surface != "/saqr-api" || ledger.Entries[0].Outcome != "no_issue_found" {
+	if len(ledger.Entries) != 1 || ledger.Entries[0].Surface != "/api" || ledger.Entries[0].Outcome != "no_issue_found" {
 		t.Fatalf("persisted coverage changed: %+v", ledger.Entries)
 	}
 }

@@ -35,7 +35,7 @@ func workerBindsIn(t *testing.T, install string, inspect map[string]any) []strin
 		HostWorkspaceRoot: install + "/data/tasks",
 		AuditRoot:         t.TempDir(),
 		HostAuditRoot:     install + "/data/egress-audit",
-		HostKeysRoot:      install + "/saqr-keys",
+		HostKeysRoot:      install + "/keys",
 	}
 
 	var mu sync.Mutex

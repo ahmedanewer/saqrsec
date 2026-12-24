@@ -46,7 +46,7 @@ const (
 	DefaultProxyImage    = "saqrsec-egress-proxy:local"
 	DefaultWorkspaceRoot = "/app/data/tasks"
 	DefaultAuditRoot     = "/app/data/egress-audit"
-	DefaultKeysRoot      = "/app/saqr-keys"
+	DefaultKeysRoot      = "/app/keys"
 	DefaultTaskNetPrefix = "saqrsec-task-"
 	DefaultEgressNet     = "egress-net"
 

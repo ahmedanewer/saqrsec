@@ -589,7 +589,7 @@ func TestHostExtractionFallbacksAndHostlessIsolation(t *testing.T) {
 		{"Observed GET api.example.test/v1/orders returning order_id", "api.example.test"},
 		{"Probe grind.test:8080/admin endpoint", "grind.test"},
 		{"LFI on 10.0.0.5:8000/download", "10.0.0.5"},
-		{"Internal API at [::1]:9000/saqr-status", "::1"},
+		{"Internal API at [::1]:9000/status", "::1"},
 		{"Check localhost:3000/api/users", "localhost"},
 		{"Read config.json and app.py and .env", ""},
 		{"Email admin@corp.example.test leaked", ""},
@@ -997,7 +997,7 @@ func TestClassifyFindingVulnClassRejectsNegatedAndUnconfirmedRCE(t *testing.T) {
 	}{
 		{"", "Confirmed remote code execution via eval"},
 		{"rce", "Command execution on https://rce.test/exec"},
-		{"other", "Pre-auth RCE via deserialization on https://rce.test/saqr-api"},
+		{"other", "Pre-auth RCE via deserialization on https://rce.test/api"},
 		{"", "No authentication required for remote code execution on https://rce.test/exec"},
 		{"", "Authenticated RCE via file upload; no WAF blocked the shell"},
 		{"", "OS command injection in /ping parameter host"},

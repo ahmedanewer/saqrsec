@@ -31,7 +31,7 @@ func TestJepaAdviceHoldsWebFetchOnlyNeverWireTools(t *testing.T) {
 		"RaceHTTP requests":     {7, "RaceHTTP", `{"requests":[{"method":"GET","url":"https://app.example.test/admin"},{"method":"POST","url":"https://app.example.test/login","body":"u=x"}]}`},
 		"RaceHTTP single":       {7, "RaceHTTP", `{"single":{"method":"POST","url":"https://app.example.test/login"},"count":8}`},
 		"Bash":                  {7, "Bash", `{"command":"curl https://app.example.test/api/raw"}`},
-		"unknown host WebFetch": {7, "WebFetch", `{"url":"https://unknown.example.test/saqr-api"}`},
+		"unknown host WebFetch": {7, "WebFetch", `{"url":"https://unknown.example.test/api"}`},
 	} {
 		if msg, hold := l.advise(ctx, c.task, c.tool, []byte(c.input)); hold || msg != "" {
 			t.Errorf("%s was held: %q", name, msg)

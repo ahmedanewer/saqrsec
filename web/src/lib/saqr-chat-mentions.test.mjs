@@ -15,7 +15,7 @@ test("categories, kind aliases, IP and keyword search", () => {
   assert.equal(mentionSearch("finding").kind, "finding");
   assert.equal(mentionSearch("finding SQL injection").query, "SQL injection");
   assert.equal(mentionSearch("ip 192.0.2.1").kind, "ip");
-  assert.equal(mentionSearch("endpoint GET /saqr-api").query, "GET /saqr-api");
+  assert.equal(mentionSearch("endpoint GET /api").query, "GET /api");
   assert.equal(mentionSearch("acme.com").kind, "");
 });
 

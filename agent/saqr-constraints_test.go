@@ -53,7 +53,7 @@ func TestConstraintBlockReachesPlannerAndWorker(t *testing.T) {
 			for _, inject := range []bool{true, false} {
 				name := scopeCase.name + "/" + role + "/disabled"
 				if inject {
-					name = scopeCase.name + "/" + role + "/saqr-enabled"
+					name = scopeCase.name + "/" + role + "/enabled"
 				}
 				t.Run(name, func(t *testing.T) {
 					d := testDB(t)

@@ -114,7 +114,7 @@ func TestWorkspaceDeniesPlatformPaths(t *testing.T) {
 }
 
 func TestWorkspacePathDenied(t *testing.T) {
-	root := filepath.Clean("/saqr-data")
+	root := filepath.Clean("/data")
 	for _, tc := range []struct {
 		path string
 		want bool

@@ -23,12 +23,12 @@ func TestInjectionTailSurvivesPromptOverride(t *testing.T) {
 	SetPromptOverride(func(string) (string, bool) { return "BARE BODY", true })
 
 	content := map[string]string{
-		"worker":    workerSystem("", "", "/saqr-data", "/run"),
-		"mainagent": mainAgentSystem("goal", "/saqr-data", "/work"),
-		"auto":      chatSystem("auto", "/saqr-data", "/work"),
-		"pentest":   chatSystem("pentest", "/saqr-data", "/work"),
-		"reporter":  chatSystem("reporter", "/saqr-data", "/work"),
-		"custom":    chatSystem("custom-assistant", "/saqr-data", "/work"),
+		"worker":    workerSystem("", "", "/data", "/run"),
+		"mainagent": mainAgentSystem("goal", "/data", "/work"),
+		"auto":      chatSystem("auto", "/data", "/work"),
+		"pentest":   chatSystem("pentest", "/data", "/work"),
+		"reporter":  chatSystem("reporter", "/data", "/work"),
+		"custom":    chatSystem("custom-assistant", "/data", "/work"),
 	}
 	for role, sys := range content {
 		if !strings.HasPrefix(sys, "BARE BODY") {
@@ -44,7 +44,7 @@ func TestInjectionTailSurvivesPromptOverride(t *testing.T) {
 		}
 	}
 
-	planner := plannerSystem("goal", "/saqr-data", "/work")
+	planner := plannerSystem("goal", "/data", "/work")
 	if !strings.HasPrefix(planner, "BARE BODY") {
 		t.Errorf("planner: override body not honored: %q", planner)
 	}
@@ -69,12 +69,12 @@ func TestInjectionTailNotDuplicated(t *testing.T) {
 
 	render := func() map[string]string {
 		return map[string]string{
-			"worker":    workerSystem("", "", "/saqr-data", "/run"),
-			"mainagent": mainAgentSystem("goal", "/saqr-data", "/work"),
-			"auto":      chatSystem("auto", "/saqr-data", "/work"),
-			"pentest":   chatSystem("pentest", "/saqr-data", "/work"),
-			"reporter":  chatSystem("reporter", "/saqr-data", "/work"),
-			"custom":    chatSystem("custom-assistant", "/saqr-data", "/work"),
+			"worker":    workerSystem("", "", "/data", "/run"),
+			"mainagent": mainAgentSystem("goal", "/data", "/work"),
+			"auto":      chatSystem("auto", "/data", "/work"),
+			"pentest":   chatSystem("pentest", "/data", "/work"),
+			"reporter":  chatSystem("reporter", "/data", "/work"),
+			"custom":    chatSystem("custom-assistant", "/data", "/work"),
 		}
 	}
 

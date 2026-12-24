@@ -99,7 +99,7 @@ func OnRequest(req *Request) error {
 	}
 
 	// 3. Toggle enabled while kill switch is OFF: zero hooks loaded onto proxy.
-	code, toggled := do("POST", fmt.Sprintf("/api/traffic/hooks/%d/saqr-toggle", id), map[string]any{"enabled": true})
+	code, toggled := do("POST", fmt.Sprintf("/api/traffic/hooks/%d/toggle", id), map[string]any{"enabled": true})
 	if code != 200 || toggled["enabled"] != true {
 		t.Fatalf("toggle HTTP %d: %v", code, toggled)
 	}

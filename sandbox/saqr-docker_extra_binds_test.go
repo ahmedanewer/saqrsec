@@ -61,12 +61,12 @@ func TestResolveHostKeysRootDerivesFromWorkspace(t *testing.T) {
 	b := newExtraBindsBackend(t, DockerConfig{
 		WorkspaceRoot: "/app/data/tasks",
 		AuditRoot:     "/app/data/egress-audit",
-		KeysRoot:      "/app/saqr-keys",
+		KeysRoot:      "/app/keys",
 	}, selfMountsHandlerFunc([]mountPair{
 		{Type: "bind", Source: "/opt/saqrsec/data/tasks", Destination: "/app/data/tasks"},
 	}))
-	if got := b.resolveHostKeysRoot(context.Background()); got != "/opt/saqrsec/saqr-keys" {
-		t.Fatalf("derived host keys root = %q, want /opt/saqrsec/saqr-keys", got)
+	if got := b.resolveHostKeysRoot(context.Background()); got != "/opt/saqrsec/keys" {
+		t.Fatalf("derived host keys root = %q, want /opt/saqrsec/keys", got)
 	}
 }
 
@@ -76,11 +76,11 @@ func TestResolveHostKeysRootExplicitOverride(t *testing.T) {
 	b := newExtraBindsBackend(t, DockerConfig{
 		WorkspaceRoot: "/app/data/tasks",
 		AuditRoot:     "/app/data/egress-audit",
-		KeysRoot:      "/app/saqr-keys",
-		HostKeysRoot:  "/custom/saqr-keys",
+		KeysRoot:      "/app/keys",
+		HostKeysRoot:  "/custom/keys",
 	}, selfMountsHandlerFunc(nil))
-	if got := b.resolveHostKeysRoot(context.Background()); got != "/custom/saqr-keys" {
-		t.Fatalf("override host keys root = %q, want /custom/saqr-keys", got)
+	if got := b.resolveHostKeysRoot(context.Background()); got != "/custom/keys" {
+		t.Fatalf("override host keys root = %q, want /custom/keys", got)
 	}
 }
 
@@ -90,7 +90,7 @@ func TestResolveHostKeysRootUnknown(t *testing.T) {
 	b := newExtraBindsBackend(t, DockerConfig{
 		WorkspaceRoot: "/app/data/tasks",
 		AuditRoot:     "/app/data/egress-audit",
-		KeysRoot:      "/app/saqr-keys",
+		KeysRoot:      "/app/keys",
 	}, selfMountsHandlerFunc(nil))
 	if got := b.resolveHostKeysRoot(context.Background()); got != "" {
 		t.Fatalf("host keys root = %q, want empty when nothing locates it", got)
@@ -103,12 +103,12 @@ func TestResolveHostKeysRootLegacyMount(t *testing.T) {
 	b := newExtraBindsBackend(t, DockerConfig{
 		WorkspaceRoot: "/app/data/tasks",
 		AuditRoot:     "/app/data/egress-audit",
-		KeysRoot:      "/app/saqr-keys",
+		KeysRoot:      "/app/keys",
 	}, selfMountsHandlerFunc([]mountPair{
-		{Type: "bind", Source: "/host/saqr-keys", Destination: "/app/saqr-keys"},
+		{Type: "bind", Source: "/host/keys", Destination: "/app/keys"},
 	}))
-	if got := b.resolveHostKeysRoot(context.Background()); got != "/host/saqr-keys" {
-		t.Fatalf("legacy keys mount: host keys root = %q, want /host/saqr-keys", got)
+	if got := b.resolveHostKeysRoot(context.Background()); got != "/host/keys" {
+		t.Fatalf("legacy keys mount: host keys root = %q, want /host/keys", got)
 	}
 }
 
@@ -117,7 +117,7 @@ func TestBuildExtraBindPolicyIdentityAndRefused(t *testing.T) {
 	b := newExtraBindsBackend(t, DockerConfig{
 		WorkspaceRoot: "/app/data/tasks",
 		AuditRoot:     "/app/data/egress-audit",
-		KeysRoot:      "/app/saqr-keys",
+		KeysRoot:      "/app/keys",
 	}, selfMountsHandlerFunc([]mountPair{
 		{Type: "bind", Source: "/opt/saqrsec/data/tasks", Destination: "/app/data/tasks"},
 		{Type: "bind", Source: "/srv/kb", Destination: "/srv/kb"},                             // identity bind => allowed
@@ -140,7 +140,7 @@ func TestBuildExtraBindPolicyIdentityAndRefused(t *testing.T) {
 	if !pathInSlice(p.refusedHostRoots, "/opt/saqrsec/data/tasks") {
 		t.Fatalf("refusedHostRoots missing the host workspace root: %v", p.refusedHostRoots)
 	}
-	if !pathInSlice(p.refusedHostRoots, "/opt/saqrsec/saqr-keys") {
+	if !pathInSlice(p.refusedHostRoots, "/opt/saqrsec/keys") {
 		t.Fatalf("refusedHostRoots missing the derived keys dir /opt/saqrsec/keys: %v", p.refusedHostRoots)
 	}
 }
@@ -161,7 +161,7 @@ func TestBuildExtraBindPolicyRefusesSymlinkResolvedSaqrSecDir(t *testing.T) {
 	b := newExtraBindsBackend(t, DockerConfig{
 		WorkspaceRoot: "/app/data/tasks",
 		AuditRoot:     "/app/data/egress-audit",
-		KeysRoot:      "/app/saqr-keys",
+		KeysRoot:      "/app/keys",
 	}, selfMountsHandlerFunc([]mountPair{
 		{Type: "bind", Source: symWS, Destination: "/app/data/tasks"},
 	}))

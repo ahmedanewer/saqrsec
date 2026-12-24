@@ -12,7 +12,7 @@ playwright-cli route "**/*.jpg" --status=404
 playwright-cli route "**/api/users" --body='[{"id":1,"name":"Alice"}]' --content-type=application/json
 
 # Mock with custom headers
-playwright-cli route "**/api/saqr-data" --body='{"ok":true}' --header="X-Custom: value"
+playwright-cli route "**/api/data" --body='{"ok":true}' --header="X-Custom: value"
 
 # Remove headers from requests
 playwright-cli route "**/*" --remove-header=cookie,authorization

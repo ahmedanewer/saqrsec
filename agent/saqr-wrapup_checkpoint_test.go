@@ -62,7 +62,7 @@ func TestCheckpointSecretRedaction(t *testing.T) {
 	if !strings.Contains(got, "[redacted]") || !strings.Contains(got, "Next step: inspect response") {
 		t.Fatalf("redaction lost its marker or the non-secret progress:\n%s", got)
 	}
-	if strings.Count(got, "http://target/saqr-api") != strings.Count(checkpointSecretFixture, "http://target/saqr-api") {
+	if strings.Count(got, "http://target/api") != strings.Count(checkpointSecretFixture, "http://target/api") {
 		t.Fatalf("redaction dropped one or more command tails:\n%s", got)
 	}
 }
@@ -90,77 +90,77 @@ func TestCheckpointRedactionPreservesOrdinaryCommandsAndAttachedCredentials(t *t
 		secret string
 		want   string
 	}{
-		{"curl -uadmin:SECRETATTACHED https://target/saqr-api", "SECRETATTACHED", ""},
-		{"curl -u admin:'two words' https://target/saqr-api", "two words", "curl -u [redacted] https://target/saqr-api"},
-		{"curl -u admin:two\\ words https://target/saqr-api", "words", "curl -u [redacted] https://target/saqr-api"},
-		{"curl --user=admin:two\\ words https://target/saqr-api", "words", "curl --user=[redacted] https://target/saqr-api"},
-		{"LANG='en US' curl -u admin:SECRETENV https://target/saqr-api", "SECRETENV", ""},
+		{"curl -uadmin:SECRETATTACHED https://target/api", "SECRETATTACHED", ""},
+		{"curl -u admin:'two words' https://target/api", "two words", "curl -u [redacted] https://target/api"},
+		{"curl -u admin:two\\ words https://target/api", "words", "curl -u [redacted] https://target/api"},
+		{"curl --user=admin:two\\ words https://target/api", "words", "curl --user=[redacted] https://target/api"},
+		{"LANG='en US' curl -u admin:SECRETENV https://target/api", "SECRETENV", ""},
 		{"curl 'https://target/api?a=1&b=2' -u admin:SECRETAMP", "SECRETAMP", ""},
-		{"curl --user=admin:SECRETLONG https://target/saqr-api", "SECRETLONG", ""},
-		{"http -a admin:SECRETAUTH https://target/saqr-api", "SECRETAUTH", ""},
+		{"curl --user=admin:SECRETLONG https://target/api", "SECRETLONG", ""},
+		{"http -a admin:SECRETAUTH https://target/api", "SECRETAUTH", ""},
 		{"Command: curl -H 'Authorization: Bearer SECRETHEAD' https://target/api -o target.html; Next step: inspect target.html", "SECRETHEAD", ""},
 		{"Command: curl -H \"Authorization: Bearer \"'abc'def https://target/api -o target.html; Next step: inspect target.html", "abc", ""},
-		{"Progress: couldn't finish\nCommand: curl -u admin:SECRETPROSE https://target/saqr-api", "SECRETPROSE", ""},
-		{"Command: `curl -u admin:SECRETBACKTICK https://target/saqr-api`", "SECRETBACKTICK", ""},
-		{"sudo -n curl -u admin:SECRETSUDO https://target/saqr-api", "SECRETSUDO", ""},
-		{"sudo -u root curl -u admin:SECRETSUDOU https://target/saqr-api", "SECRETSUDOU", ""},
+		{"Progress: couldn't finish\nCommand: curl -u admin:SECRETPROSE https://target/api", "SECRETPROSE", ""},
+		{"Command: `curl -u admin:SECRETBACKTICK https://target/api`", "SECRETBACKTICK", ""},
+		{"sudo -n curl -u admin:SECRETSUDO https://target/api", "SECRETSUDO", ""},
+		{"sudo -u root curl -u admin:SECRETSUDOU https://target/api", "SECRETSUDOU", ""},
 		{"Authorization: CustomScheme SECRETCUSTOM", "SECRETCUSTOM", ""},
 		{"curl -H 'Authorization: Bearer examplevalue'|jq .", "examplevalue", ""},
-		{"curl -H \"Authorization: Bearer \"abc\\ SECRETTAIL https://target/saqr-api", "SECRETTAIL", ""},
+		{"curl -H \"Authorization: Bearer \"abc\\ SECRETTAIL https://target/api", "SECRETTAIL", ""},
 		{"Authorization: Digest username=\"admin\", nonce=\"n0nc3val\", response=\"SECRETRESP\"", "SECRETRESP", ""},
-		{"Command: curl \\\n  -u admin:SECRETCONT https://target/saqr-api", "SECRETCONT", ""},
-		{"Command: curl -H 'X-Note: a\nb' -u admin:SECRETQN https://target/saqr-api", "SECRETQN", ""},
+		{"Command: curl \\\n  -u admin:SECRETCONT https://target/api", "SECRETCONT", ""},
+		{"Command: curl -H 'X-Note: a\nb' -u admin:SECRETQN https://target/api", "SECRETQN", ""},
 		{`Cookie: theme=light; sid="CookieSecret" | next step: reuse session`, "CookieSecret", ""},
 		{`Authorization: CustomScheme key="AuthSecret" | next step: continue`, "AuthSecret", ""},
-		{"curl -u 'admin:secret\\' https://target/saqr-api", "secret", ""},
-		{"curl --password 'hunter2\\' https://target/saqr-api", "hunter2", ""},
-		{"curl -b session='abc\\' https://target/saqr-api", "abc", ""},
-		{"curl -u admin:'secret\\' https://target/saqr-api", "secret", ""},
-		{"Progress: moved \\\nCommand: curl -u admin:SECRETPROSE2 https://target/saqr-api", "SECRETPROSE2", ""},
-		{"sudo --user root curl -u user:SECRETLONGSUDO https://target/saqr-api", "SECRETLONGSUDO", ""},
-		{"env --chdir /tmp curl -u a:SECRETENVCH https://target/saqr-api", "SECRETENVCH", ""},
-		{"curl\\\n -u admin:SECRETBUF https://target/saqr-api", "SECRETBUF", ""},
-		{`curl -H Authorization:"SECRETASSIGN"SECRETTAIL https://target/saqr-api`, "SECRETTAIL", "curl -H [redacted] https://target/saqr-api"},
-		{`curl -H Cookie:"SECRETASSIGN"SECRETTAIL https://target/saqr-api`, "SECRETTAIL", "curl -H [redacted] https://target/saqr-api"},
+		{"curl -u 'admin:secret\\' https://target/api", "secret", ""},
+		{"curl --password 'hunter2\\' https://target/api", "hunter2", ""},
+		{"curl -b session='abc\\' https://target/api", "abc", ""},
+		{"curl -u admin:'secret\\' https://target/api", "secret", ""},
+		{"Progress: moved \\\nCommand: curl -u admin:SECRETPROSE2 https://target/api", "SECRETPROSE2", ""},
+		{"sudo --user root curl -u user:SECRETLONGSUDO https://target/api", "SECRETLONGSUDO", ""},
+		{"env --chdir /tmp curl -u a:SECRETENVCH https://target/api", "SECRETENVCH", ""},
+		{"curl\\\n -u admin:SECRETBUF https://target/api", "SECRETBUF", ""},
+		{`curl -H Authorization:"SECRETASSIGN"SECRETTAIL https://target/api`, "SECRETTAIL", "curl -H [redacted] https://target/api"},
+		{`curl -H Cookie:"SECRETASSIGN"SECRETTAIL https://target/api`, "SECRETTAIL", "curl -H [redacted] https://target/api"},
 		{`X-Api-Key: Bearer abc%2FSECRETTAIL`, "SECRETTAIL", "[redacted]"},
 		{`X-Api-Key: Bearer abc&SECRETTAIL`, "SECRETTAIL", "[redacted]"},
 		{`Cookie: sid=abc'SECRETTAIL`, "SECRETTAIL", "[redacted]"},
 		{`Cookie: sid="abc|SECRETTAIL" | next step: continue`, "SECRETTAIL", "[redacted]| next step: continue"},
-		{`curl -H X-Api-Key:"SECRETASSIGN",SECRETTAIL https://target/saqr-api`, "SECRETTAIL", "curl -H [redacted] https://target/saqr-api"},
+		{`curl -H X-Api-Key:"SECRETASSIGN",SECRETTAIL https://target/api`, "SECRETTAIL", "curl -H [redacted] https://target/api"},
 		{`Authorization:"SECRETASSIGN"}SECRETTAIL`, "SECRETTAIL", "[redacted]"},
 		{`Cookie:"SECRETASSIGN"}SECRETTAIL`, "SECRETTAIL", "[redacted]"},
-		{`curl -H X-Api-Key:"SECRETASSIGN",'SECRETTAIL' https://target/saqr-api`, "SECRETTAIL", "curl -H [redacted] https://target/saqr-api"},
+		{`curl -H X-Api-Key:"SECRETASSIGN",'SECRETTAIL' https://target/api`, "SECRETTAIL", "curl -H [redacted] https://target/api"},
 		{`Authorization:"SECRETASSIGN"}'SECRETTAIL'`, "SECRETTAIL", "[redacted]"},
 		{`Cookie:"SECRETASSIGN"},'SECRETTAIL'`, "SECRETTAIL", "[redacted]"},
-		{`curl -H 'Authorization':"SECRETASSIGN"'SECRETTAIL' https://target/saqr-api`, "SECRETTAIL", "curl -H [redacted] https://target/saqr-api"},
+		{`curl -H 'Authorization':"SECRETASSIGN"'SECRETTAIL' https://target/api`, "SECRETTAIL", "curl -H [redacted] https://target/api"},
 		{`{"Authorization":["first","SECRETTAIL"],"next":"keep me"}`, "SECRETTAIL", `{[redacted],"next":"keep me"}`},
 		{`{"Authorization": Digest username="admin", nonce="n0nc3val", response="SECRETTAIL"}`, "SECRETTAIL", `{[redacted]}`},
-		{"curl --password 'first\nSECRETTAIL' https://target/saqr-api", "SECRETTAIL", "curl --password [redacted] https://target/saqr-api"},
-		{"curl --password \"first\nSECRETTAIL\" https://target/saqr-api", "SECRETTAIL", "curl --password [redacted] https://target/saqr-api"},
-		{"session='first\nSECRETTAIL' https://target/saqr-api", "SECRETTAIL", "[redacted] https://target/saqr-api"},
-		{"curl -u admin:'first\nSECRETTAIL' https://target/saqr-api", "SECRETTAIL", "curl -u [redacted] https://target/saqr-api"},
+		{"curl --password 'first\nSECRETTAIL' https://target/api", "SECRETTAIL", "curl --password [redacted] https://target/api"},
+		{"curl --password \"first\nSECRETTAIL\" https://target/api", "SECRETTAIL", "curl --password [redacted] https://target/api"},
+		{"session='first\nSECRETTAIL' https://target/api", "SECRETTAIL", "[redacted] https://target/api"},
+		{"curl -u admin:'first\nSECRETTAIL' https://target/api", "SECRETTAIL", "curl -u [redacted] https://target/api"},
 		{"curl \\\n  https://target/api -u admin:SECRETTAIL", "SECRETTAIL", ""},
-		{"curl --password 'first\nNext: SECRETTAIL' https://target/saqr-api", "SECRETTAIL", "curl --password [redacted] https://target/saqr-api"},
+		{"curl --password 'first\nNext: SECRETTAIL' https://target/api", "SECRETTAIL", "curl --password [redacted] https://target/api"},
 		{"{\"Cookie\": sid=\"abc\nSECRETTAIL\"}", "SECRETTAIL", `{[redacted]}`},
-		{"cd /work && curl \\\n  -u admin:SECRETCHAIN https://target/saqr-api", "SECRETCHAIN", "cd /work && curl \\\n  -u [redacted] https://target/saqr-api"},
-		{"echo payload | curl \\\n  -u admin:SECRETPIPE https://target/saqr-api", "SECRETPIPE", "echo payload | curl \\\n  -u [redacted] https://target/saqr-api"},
-		{"cd /work; curl \\\n  -u admin:SECRETSEMI https://target/saqr-api", "SECRETSEMI", "cd /work; curl \\\n  -u [redacted] https://target/saqr-api"},
+		{"cd /work && curl \\\n  -u admin:SECRETCHAIN https://target/api", "SECRETCHAIN", "cd /work && curl \\\n  -u [redacted] https://target/api"},
+		{"echo payload | curl \\\n  -u admin:SECRETPIPE https://target/api", "SECRETPIPE", "echo payload | curl \\\n  -u [redacted] https://target/api"},
+		{"cd /work; curl \\\n  -u admin:SECRETSEMI https://target/api", "SECRETSEMI", "cd /work; curl \\\n  -u [redacted] https://target/api"},
 		{"cd /work && curl \\\n  https://target/api -u admin:SECRETCHAINURL", "SECRETCHAINURL", "cd /work && curl \\\n  https://target/api -u [redacted]"},
-		{"cd /work && curl \\\n  -u admin:'first\nNext: SECRETCHAINML' https://target/saqr-api", "SECRETCHAINML", "cd /work && curl \\\n  -u [redacted] https://target/saqr-api"},
-		{"curl -u 'admin:first\\' -b ' SECRETCOOKIE' https://target/saqr-api", "SECRETCOOKIE", "curl -u [redacted] -b [redacted] https://target/saqr-api"},
+		{"cd /work && curl \\\n  -u admin:'first\nNext: SECRETCHAINML' https://target/api", "SECRETCHAINML", "cd /work && curl \\\n  -u [redacted] https://target/api"},
+		{"curl -u 'admin:first\\' -b ' SECRETCOOKIE' https://target/api", "SECRETCOOKIE", "curl -u [redacted] -b [redacted] https://target/api"},
 		{"curl -u 'admin:first\\' https://target/api\nNext step: verify response", "first", "curl -u [redacted] https://target/api\nNext step: verify response"},
-		{"curl --proxy-user proxy:SECRETPROXY https://target/saqr-api", "SECRETPROXY", "curl --proxy-user [redacted] https://target/saqr-api"},
-		{"curl --proxy-user=proxy:SECRETPROXYEQ https://target/saqr-api", "SECRETPROXYEQ", "curl --proxy-user=[redacted] https://target/saqr-api"},
-		{"wget --http-password SECRETHTTP https://target/saqr-api", "SECRETHTTP", "wget --http-password [redacted] https://target/saqr-api"},
-		{"wget --http-password 'two words' https://target/saqr-api", "two words", "wget --http-password [redacted] https://target/saqr-api"},
-		{"wget --http-password=SECRETHTTPEQ https://target/saqr-api", "SECRETHTTPEQ", "wget [redacted] https://target/saqr-api"},
-		{"wget --proxy-password SECRETWPROXY https://target/saqr-api", "SECRETWPROXY", "wget --proxy-password [redacted] https://target/saqr-api"},
-		{"wget --proxy-password=SECRETWPROXYEQ https://target/saqr-api", "SECRETWPROXYEQ", "wget [redacted] https://target/saqr-api"},
-		{"timeout 30 curl -u admin:SECRETTIMEOUT https://target/saqr-api", "SECRETTIMEOUT", "timeout 30 curl -u [redacted] https://target/saqr-api"},
-		{"timeout -k 5s --signal=KILL 30s curl -u admin:SECRETTIMEOUTOPT https://target/saqr-api", "SECRETTIMEOUTOPT", "timeout -k 5s --signal=KILL 30s curl -u [redacted] https://target/saqr-api"},
-		{"timeout --foreground -- 1.5m wget --http-password SECRETTIMEOUTWGET https://target/saqr-api", "SECRETTIMEOUTWGET", "timeout --foreground -- 1.5m wget --http-password [redacted] https://target/saqr-api"},
-		{"timeout 30 curl \\\n  --proxy-user proxy:SECRETTIMEOUTCONT https://target/saqr-api", "SECRETTIMEOUTCONT", "timeout 30 curl \\\n  --proxy-user [redacted] https://target/saqr-api"},
-		{"timeout waiting for 'host\nCommand: curl -u admin:SECRETTIMEOUTPROSE https://target/saqr-api", "SECRETTIMEOUTPROSE", "timeout waiting for 'host\nCommand: curl -u [redacted] https://target/saqr-api"},
+		{"curl --proxy-user proxy:SECRETPROXY https://target/api", "SECRETPROXY", "curl --proxy-user [redacted] https://target/api"},
+		{"curl --proxy-user=proxy:SECRETPROXYEQ https://target/api", "SECRETPROXYEQ", "curl --proxy-user=[redacted] https://target/api"},
+		{"wget --http-password SECRETHTTP https://target/api", "SECRETHTTP", "wget --http-password [redacted] https://target/api"},
+		{"wget --http-password 'two words' https://target/api", "two words", "wget --http-password [redacted] https://target/api"},
+		{"wget --http-password=SECRETHTTPEQ https://target/api", "SECRETHTTPEQ", "wget [redacted] https://target/api"},
+		{"wget --proxy-password SECRETWPROXY https://target/api", "SECRETWPROXY", "wget --proxy-password [redacted] https://target/api"},
+		{"wget --proxy-password=SECRETWPROXYEQ https://target/api", "SECRETWPROXYEQ", "wget [redacted] https://target/api"},
+		{"timeout 30 curl -u admin:SECRETTIMEOUT https://target/api", "SECRETTIMEOUT", "timeout 30 curl -u [redacted] https://target/api"},
+		{"timeout -k 5s --signal=KILL 30s curl -u admin:SECRETTIMEOUTOPT https://target/api", "SECRETTIMEOUTOPT", "timeout -k 5s --signal=KILL 30s curl -u [redacted] https://target/api"},
+		{"timeout --foreground -- 1.5m wget --http-password SECRETTIMEOUTWGET https://target/api", "SECRETTIMEOUTWGET", "timeout --foreground -- 1.5m wget --http-password [redacted] https://target/api"},
+		{"timeout 30 curl \\\n  --proxy-user proxy:SECRETTIMEOUTCONT https://target/api", "SECRETTIMEOUTCONT", "timeout 30 curl \\\n  --proxy-user [redacted] https://target/api"},
+		{"timeout waiting for 'host\nCommand: curl -u admin:SECRETTIMEOUTPROSE https://target/api", "SECRETTIMEOUTPROSE", "timeout waiting for 'host\nCommand: curl -u [redacted] https://target/api"},
 	} {
 		got := redactCheckpointText(tc.in)
 		if strings.Contains(got, tc.secret) {
@@ -172,10 +172,10 @@ func TestCheckpointRedactionPreservesOrdinaryCommandsAndAttachedCredentials(t *t
 		if tc.want != "" && got != tc.want {
 			t.Errorf("redaction of %q = %q, want %q", tc.in, got, tc.want)
 		}
-		if strings.HasPrefix(tc.in, "Command:") && (!strings.Contains(got, "https://target/saqr-api") || (strings.Contains(tc.in, "Next step:") && !strings.Contains(got, "Next step: inspect target.html"))) {
+		if strings.HasPrefix(tc.in, "Command:") && (!strings.Contains(got, "https://target/api") || (strings.Contains(tc.in, "Next step:") && !strings.Contains(got, "Next step: inspect target.html"))) {
 			t.Errorf("quoted header redaction dropped the command tail: %q", got)
 		}
-		if strings.Contains(tc.in, "https://target/saqr-api") && !strings.Contains(got, "https://target/saqr-api") {
+		if strings.Contains(tc.in, "https://target/api") && !strings.Contains(got, "https://target/api") {
 			t.Errorf("redaction dropped the command tail: %q", got)
 		}
 	}
@@ -215,7 +215,7 @@ func TestCheckpointRedactionPreservesOrdinaryCommandsAndAttachedCredentials(t *t
 	}
 	// Session credential assignments stay masked while descriptive session
 	// prose and path segments stay distinct.
-	if got := redactCheckpointText("curl -b 'session=SECRETSESSION' https://target/saqr-api"); strings.Contains(got, "SECRETSESSION") || !strings.Contains(got, "https://target/saqr-api") {
+	if got := redactCheckpointText("curl -b 'session=SECRETSESSION' https://target/api"); strings.Contains(got, "SECRETSESSION") || !strings.Contains(got, "https://target/api") {
 		t.Fatalf("session cookie redaction = %q", got)
 	}
 	if one, two := normalizeRoutePath("/api/session:one"), normalizeRoutePath("/api/session:two"); one == two {

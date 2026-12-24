@@ -35,11 +35,11 @@ func TestRenderSystemOverrideAndFallback(t *testing.T) {
 	// [C] (intermediate artifact output rules) is ALWAYS appended — editing the body
 	// can't drop it.
 	SetPromptOverride(func(k string) (string, bool) { return "PLANNER {{.Goal}}", true })
-	got := plannerSystem("capture X", "/saqr-data", "/saqr-data")
+	got := plannerSystem("capture X", "/data", "/data")
 	if !strings.HasPrefix(got, "PLANNER capture X") {
 		t.Fatalf("plannerSystem body not honored: %q", got)
 	}
-	if !strings.Contains(got, "Intermediate artifact output rules") || !strings.Contains(got, "/saqr-data") {
+	if !strings.Contains(got, "Intermediate artifact output rules") || !strings.Contains(got, "/data") {
 		t.Fatalf("plannerSystem missing code-owned artifact tail: %q", got)
 	}
 
@@ -51,7 +51,7 @@ func TestRenderSystemOverrideAndFallback(t *testing.T) {
 	SetPromptOverride(func(k string) (string, bool) {
 		return "{{if .ProxyAddr}}via proxy {{.ProxyAddr}}{{else}}manual{{end}}", true
 	})
-	recording := workerSystem("127.0.0.1:8080", "/ca.pem", "/saqr-data", "/saqr-data")
+	recording := workerSystem("127.0.0.1:8080", "/ca.pem", "/data", "/data")
 	if !strings.HasPrefix(recording, "via proxy 127.0.0.1:8080") {
 		t.Fatalf("worker proxy branch body: %q", recording)
 	}
@@ -66,14 +66,14 @@ func TestRenderSystemOverrideAndFallback(t *testing.T) {
 	}
 	// Egress proxy set but capture OFF (no CA): the ProxyAddr template branch still
 	// renders, but the trafficTool block must NOT — those tools are not registered.
-	egressOnly := workerSystem("127.0.0.1:8080", "", "/saqr-data", "/saqr-data")
+	egressOnly := workerSystem("127.0.0.1:8080", "", "/data", "/data")
 	if !strings.HasPrefix(egressOnly, "via proxy 127.0.0.1:8080") {
 		t.Fatalf("worker egress-only branch body: %q", egressOnly)
 	}
 	if strings.Contains(egressOnly, "traffic_search") {
 		t.Fatalf("worker without recording must NOT inject trafficTool: %q", egressOnly)
 	}
-	noProxy := workerSystem("", "", "/saqr-data", "/saqr-data")
+	noProxy := workerSystem("", "", "/data", "/data")
 	if !strings.HasPrefix(noProxy, "manual") {
 		t.Fatalf("worker no-proxy branch body: %q", noProxy)
 	}

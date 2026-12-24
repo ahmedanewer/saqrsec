@@ -24,7 +24,7 @@ func TestSelectTaskProcsKeepsOtherTasks(t *testing.T) {
 	exe := []int{10001, 10001, 10001, 10001}
 	root := []int{0, 0, 0, 0}
 	procs := []procEntry{
-		{pid: 100, ppid: 1, pgrp: 100, stat: "S", uids: root, cwd: "/saqr-data"}, // the server
+		{pid: 100, ppid: 1, pgrp: 100, stat: "S", uids: root, cwd: "/data"}, // the server
 		{pid: 200, ppid: 100, pgrp: 200, stat: "S", uids: exe, cwd: "/data/tasks/1/main"},
 		{pid: 201, ppid: 200, pgrp: 200, stat: "S", uids: exe, cwd: "/tmp"},                // task 1 child that left the directory
 		{pid: 202, ppid: 100, pgrp: 202, stat: "S", uids: exe, cwd: "/", task: "1"},        // task 1 daemon: setsid, reparented, cd /
@@ -36,7 +36,7 @@ func TestSelectTaskProcsKeepsOtherTasks(t *testing.T) {
 		{pid: 303, ppid: 100, pgrp: 303, stat: "S", uids: exe, cwd: "/data/tasks/1/main", task: "10"}, // task 10 daemon inside task 1's directory
 		{pid: 400, ppid: 1, pgrp: 400, stat: "S", uids: exe, cwd: "/data/tasks/1/main"},               // not started by the server
 		{pid: 401, ppid: 1, pgrp: 401, stat: "S", uids: exe, cwd: "/tmp"},
-		{pid: 500, ppid: 100, pgrp: 500, stat: "S", uids: exe, cwd: "/saqr-data"}, // shared browser
+		{pid: 500, ppid: 100, pgrp: 500, stat: "S", uids: exe, cwd: "/data"}, // shared browser
 	}
 	priv := ExecPrivilege{Enabled: true, UID: 10001, GID: 10001}
 	cases := []struct {

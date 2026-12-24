@@ -1165,7 +1165,7 @@ func (b *DockerBackend) resolveHostRoot(ctx context.Context, field *string, root
 //  3. derived from the discovered host workspace root by applying the in-container
 //     offset from WorkspaceRoot to KeysRoot. Compose binds data/ and keys/ as
 //     siblings of the install dir, so with /app/data/tasks mounted from host X the
-//     keys live at Clean(X + "../../saqr-keys"); only taken when the workspace root was
+//     keys live at Clean(X + "../../keys"); only taken when the workspace root was
 //     actually discovered on the host (differs from the in-container path);
 //  4. "" when nothing locates it -- the default-deny allowlist already refuses every
 //     extra bind, and an in-container path would not be a host path.

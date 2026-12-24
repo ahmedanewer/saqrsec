@@ -46,7 +46,7 @@ import {
   VerificationBadge,
   withPendingPatches,
 } from "../_components/saqr-findings-table";
-import { FindingLineageView } from "./saqr-lineage";
+import { FindingLineageView } from "./lineage";
 
 function fmtTime(ts: string) {
   const date = new Date(ts);

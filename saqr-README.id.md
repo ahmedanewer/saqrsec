@@ -460,8 +460,8 @@ docker run -d --name saqrsec \
   -e SAQRSEC_PG_DBNAME=saqrsec \
   -e SAQRSEC_PG_SSLMODE=disable \
   -e SAQRSEC_JWT_KEY_DIR=/app/keys \
-  -v "$PWD/data:/app/saqr-data" \
-  -v "$PWD/keys:/app/saqr-keys" \
+  -v "$PWD/data:/app/data" \
+  -v "$PWD/keys:/app/keys" \
   ghcr.io/baarai/saqrsec:latest
 # → http://localhost:8787  (docker logs saqrsec | grep "Setup token")
 ```
@@ -477,7 +477,7 @@ Image mencakup toolchain scanner (`nmap`, `nuclei`, `httpx`, `katana`, `ffuf`, `
 (`$WORDLISTS_DIR=/opt/wordlists`: `saqr-common.txt`, `saqr-api.txt`, `saqr-subdomains.txt`,
 `saqr-params.txt` — lihat `wordlists/saqr-README.md`; set upstream yang lebih besar via
 `wordlists/saqr-fetch-seclists.sh`) dan `/app/skills` bawaan. File Compose GHCR di bawah
-mempersist `./saqr-keys` dan `./saqr-data`; ia tidak me-mount direktori `skills/` host, sehingga skill
+mempersist `./keys` dan `./data`; ia tidak me-mount direktori `skills/` host, sehingga skill
 bawaan image yang digunakan.
 
 #### Stack Compose dari image siap pakai
@@ -519,10 +519,10 @@ Untuk skill kustom, salin ke direktori host dan tambahkan `- ./skills:/app/skill
 
 #### Docker Desktop di Windows dan macOS
 
-Docker Desktop menjalankan container di dalam VM Linux dan menyajikan direktori host `./saqr-data`,
-`./saqr-keys` dan `./skills` proyek ke container sebagai bind mount yang tidak bisa dikunci server.
+Docker Desktop menjalankan container di dalam VM Linux dan menyajikan direktori host `./data`,
+`./keys` dan `./skills` proyek ke container sebagai bind mount yang tidak bisa dikunci server.
 Self-test isolasi agent (privilege drop yang fail-closed) lalu menolak start, sehingga container
-`saqrsec` crash-loop saat startup dengan `self-test failed ... Bash can create files in /app/saqr-data`.
+`saqrsec` crash-loop saat startup dengan `self-test failed ... Bash can create files in /app/data`.
 Saat startup server berjalan sebagai root dan melakukan `chown`/`chmod` pada path tersebut agar
 executor agent uid-10001 tidak bisa menulis ke sana; di Docker Desktop itu tidak bisa: Windows/WSL
 memaksa bind mount world-writable (`0777`) dan mengabaikan `chown`/`chmod`, sementara macOS
@@ -562,8 +562,8 @@ Gunakan pasangan `-f` yang sama untuk setiap perintah `docker compose` berikutny
 lokal, atau `-f saqr-docker-compose.ghcr.yml -f saqr-docker-compose.desktop.yml` saat menjalankan image GHCR
 siap pakai. Named volume bertahan lintas rebuild, tetapi `data` dan `keys` tidak lagi bisa dijelajahi
 langsung di path proyek — periksa atau backup dengan
-`docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.desktop.yml cp saqrsec:/app/data ./saqr-data` (dan
-hal yang sama untuk `/app/saqr-keys`, mengganti dengan `-f saqr-docker-compose.ghcr.yml` untuk GHCR).
+`docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.desktop.yml cp saqrsec:/app/data ./data` (dan
+hal yang sama untuk `/app/keys`, mengganti dengan `-f saqr-docker-compose.ghcr.yml` untuk GHCR).
 `/app/skills` diisi dari skill bawaan image saat volume pertama kali dibuat; dengan checkout lokal
 kamu bisa menyegarkannya dengan
 `docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.desktop.yml cp ./skills/. saqrsec:/app/skills`,
@@ -571,7 +571,7 @@ sementara instalasi GHCR tanpa checkout bisa menghentikan stack (`down`) dan men
 `skills` agar start berikutnya mengisi ulang skill bawaan dari image baru, atau me-mount direktori
 host berisi skill kustom. **Instalasi Linux native di filesystem Linux tidak memerlukan overlay
 ini** — di sana bind mount host menegakkan ownership dan mode POSIX, sehingga
-`saqr-docker-compose.yml` default sudah lolos self-test dan tetap menyimpan `./saqr-data`, `./saqr-keys` dan
+`saqr-docker-compose.yml` default sudah lolos self-test dan tetap menyimpan `./data`, `./keys` dan
 `./skills` di host. (Catatan: Docker Engine di dalam WSL2 dengan repository di `/mnt/c` mengalami
 keterbatasan bind-mount `0777` yang sama seperti Docker Desktop — gunakan overlay ini atau pindahkan
 repository ke filesystem ext4 native WSL2.)
@@ -1009,9 +1009,9 @@ scripts/saqr-backup.sh --with-data          # db dump + host data/ archive, keep
 scripts/saqr-backup.sh --keep 7             # db only, keep 7
 ```
 
-> **Dengan `saqr-docker-compose.desktop.yml` (named volume):** `--with-data` mengarsipkan direktori host `./saqr-data`,
+> **Dengan `saqr-docker-compose.desktop.yml` (named volume):** `--with-data` mengarsipkan direktori host `./data`,
 > bukan volume `data` yang dikelola Docker. Backup named volume langsung via
-> `docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.desktop.yml cp saqrsec:/app/data ./saqr-data`
+> `docker compose -f saqr-docker-compose.yml -f saqr-docker-compose.desktop.yml cp saqrsec:/app/data ./data`
 > (gunakan `-f saqr-docker-compose.ghcr.yml -f saqr-docker-compose.desktop.yml` untuk GHCR), atau arsipkan dengan
 > `docker run --rm -v <project>_data:/from:ro -v "$PWD/backups":/to alpine tar -czf /to/saqrsec-data.tar.gz -C /from .`
 > (di mana `<project>_data` adalah volume `data` proyek Compose — periksa nama volume dengan
@@ -1043,11 +1043,11 @@ Contoh cron harian (03:20, crontab operator):
 
 ### Memperbarui dan meningkatkan versi
 
-> Upgrade mengganti program dan tidak pernah menyentuh data: volume Postgres `pgdata`, `./saqr-data`
-> (indeks lalu lintas, file tugas, transkrip), `./saqr-keys` (`jwt.key`, `secret.key`) dan `./skills`
+> Upgrade mengganti program dan tidak pernah menyentuh data: volume Postgres `pgdata`, `./data`
+> (indeks lalu lintas, file tugas, transkrip), `./keys` (`jwt.key`, `secret.key`) dan `./skills`
 > dipertahankan. **Tidak perlu langkah database manual**: pada setiap start SAQRSEC menerapkan baseline
 > `saqr-schema.sql` bawaannya, lalu migration bernomor yang tertunda dari `db/migrations/`, berurutan, masing-masing
-> dalam transaksinya sendiri. Restart binary baru adalah upgrade-nya. Backup `./saqr-data`, `keys/` dan
+> dalam transaksinya sendiri. Restart binary baru adalah upgrade-nya. Backup `./data`, `keys/` dan
 > database sebelum upgrade.
 
 > **Pada [overlay Docker Desktop](#docker-desktop-di-windows-dan-macos) (Windows/macOS)**, `data`,
@@ -1080,7 +1080,7 @@ git reset --hard origin/main
 git stash pop             # only if you stashed
 ```
 
-Datamu tidak terpengaruh: `./saqr-data`, volume `pgdata` dan `./skills` bukan bagian dari riwayat git.
+Datamu tidak terpengaruh: `./data`, volume `pgdata` dan `./skills` bukan bagian dari riwayat git.
 
 #### Opsi 1: skrip update sekali klik
 
@@ -1110,7 +1110,7 @@ sama seperti yang dilakukan `./saqr-update.sh`; tanpanya, pull yang mengubah `sa
 
 Jika menjalankan container `ghcr.io/baarai/saqrsec` siap pakai secara langsung, tarik tag baru (`docker pull
 ghcr.io/baarai/saqrsec:latest` atau `:v<version>` yang dipin) dan buat ulang container dengan mount
-`/app/saqr-data` dan `/app/saqr-keys` yang sama. Jika memakai stack Compose siap pakai, update-nya:
+`/app/data` dan `/app/keys` yang sama. Jika memakai stack Compose siap pakai, update-nya:
 
 ```bash
 docker compose -f saqr-docker-compose.ghcr.yml --profile build-only pull
@@ -1146,7 +1146,7 @@ CGO_ENABLED=0 go build -tags embedui -o saqrsec ./cmd/saqrsec
 ```
 
 - Backend: `go run ./cmd/saqrsec` (tanpa `-tags embedui`, frontend tidak ditanamkan)
-- Frontend: `cd web && npm run dev` (`/saqr-api` di-reverse-proxy ke backend, dengan hot reload)
+- Frontend: `cd web && npm run dev` (`/api` di-reverse-proxy ke backend, dengan hot reload)
 - Test: `go test ./...`
 - Reproduksi pemeriksaan CI cepat secara lokal: `./scripts/saqr-verify.sh` (tambahkan `--full` untuk `-race` dan build web statis; tambahkan `--security` untuk `govulncheck`)
 - Security scan: instal `govulncheck` dan jalankan `./scripts/saqr-verify.sh --security` (CI menjalankannya pada setiap push dan pull request)

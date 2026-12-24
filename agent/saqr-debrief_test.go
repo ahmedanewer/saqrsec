@@ -189,7 +189,7 @@ OBSERVED_DELTAS:
 	}{
 		{`Authorization: Digest username="admin", nonce="n0nc3val", response="SECRETRESP"`, "SECRETRESP", ""},
 		{`curl -H 'Authorization: Bearer examplevalue'|jq .`, "examplevalue", "|jq ."},
-		{`curl -H "Authorization: Bearer "abc\ SECRETTAIL https://target/saqr-api`, "SECRETTAIL", "https://target/saqr-api"},
+		{`curl -H "Authorization: Bearer "abc\ SECRETTAIL https://target/api`, "SECRETTAIL", "https://target/api"},
 		{`Authorization: Digest username="admin", nonce="n0nc3val", response="SECRETDIGEST"; next step: run tests`, "SECRETDIGEST", "; next step: run tests"},
 	} {
 		got := redactDebriefText(tc.text)

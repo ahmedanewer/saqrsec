@@ -41,7 +41,7 @@ skill even when no approval prompt appears — the prompt is a backstop, not the
 2. Read the code (`cat`/`sed -n`), then write a short review for the operator:
    - what it does, step by step;
    - every network destination it contacts (hosts, IPs, ports) and whether they are in scope;
-   - files it reads or writes (flag anything under `/app/saqr-keys`, `/app/saqr-data`, `/root`, `/etc`, env vars);
+   - files it reads or writes (flag anything under `/app/keys`, `/app/data`, `/root`, `/etc`, env vars);
    - obfuscation: base64/hex blobs, `eval`/`exec`, downloads of further stages, compiled binaries.
 3. If you find anything that acts against the operator or outside the scope (exfiltration, reverse
    shell to a non-target host, reading platform keys, persistence, further remote stages):

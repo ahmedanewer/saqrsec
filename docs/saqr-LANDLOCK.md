@@ -58,7 +58,7 @@ other tasks' workspaces out of the worker's mounts.
 | `/usr/local/lib/saqrsec-pycache` | yes | yes (pycache tmpfs subtrees) | inherited from `/usr`, so effectively yes: Docker mounts the subtrees `noexec`, a Kubernetes `emptyDir` does not |
 | `/dev/null`, `/dev/zero`, `/dev/full`, `/dev/random`, `/dev/urandom`, `/dev/tty`, `/dev/ptmx`, `/dev/pts`, `/dev/kvm` | yes | yes | — |
 
-In the standard worker layout, the policy grants no access to `/saqr-data`, `/root`
+In the standard worker layout, the policy grants no access to `/data`, `/root`
 or the parts of `/app` outside `/app/skills`. The read grant on `/dev` also
 covers `/dev/shm`. Only the listed device paths receive write access.
 
@@ -259,7 +259,7 @@ not ask for what it has. The result is one of:
   same pending row already existed); it is not a grant, and the model must not
   poll or retry the denied command. Only one automatic review runs per row at a
   time, and a repeated request for a pending row does not call the judge again.
-- `denied` — the path is a protected root (`/app`, `/saqr-data`, `/saqr-keys`, `/root`,
+- `denied` — the path is a protected root (`/app`, `/data`, `/keys`, `/root`,
   `/proc`, `/sys`, `/dev`); the request is not recorded. A malformed argument,
   duplicate field, or non-canonical field name (for example `Path`) returns
   `PATH_INVALID_INPUT` and is not recorded.

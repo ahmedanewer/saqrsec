@@ -20,7 +20,7 @@ func TestCausalCandidateVhostsFilterPublicHTMLAndCDN(t *testing.T) {
 		`Host: internal.router`,
 		`ServerName https://backend.example.net:8443`,
 		`Server at 172.16.9.9 Port 9090`,
-		`<a href="http://192.168.0.5:8001/saqr-status">internal service</a>`,
+		`<a href="http://192.168.0.5:8001/status">internal service</a>`,
 		`<a href="http://100.64.0.42:8080/overlay">overlay</a>`,
 		`<a href="http://198.18.0.42:8080/fake-ip">fake ip</a>`,
 		`<a href="http://8.8.8.8/public">public</a>`,

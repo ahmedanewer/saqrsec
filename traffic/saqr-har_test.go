@@ -100,7 +100,7 @@ func TestHARRoundTripPlainBase64BinaryEmptyAndLargeBlob(t *testing.T) {
 					StartedDateTime: "2026-05-01T10:00:10Z",
 					Request: HARRequest{
 						Method:  "GET",
-						URL:     "https://app.example.com/saqr-empty",
+						URL:     "https://app.example.com/empty",
 						Headers: []HARHeader{{Name: "Accept", Value: "*/*"}},
 					},
 					Response: HARResponse{

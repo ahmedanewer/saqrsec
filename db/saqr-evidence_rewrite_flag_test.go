@@ -178,7 +178,7 @@ VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
 	}
 	gotLegacy := ftLegacy.Bindings[0].Snapshot
 	if gotLegacy.Rewritten || len(gotLegacy.RewriteRuleIDs) != 0 {
-		t.Fatalf("pre-0008 snapshot = rewritten:%v ids:%v, want false/saqr-empty", gotLegacy.Rewritten, gotLegacy.RewriteRuleIDs)
+		t.Fatalf("pre-0008 snapshot = rewritten:%v ids:%v, want false/empty", gotLegacy.Rewritten, gotLegacy.RewriteRuleIDs)
 	}
 
 	// New snapshot with Rewritten=true and unsorted/duplicate rule IDs round-trips cleanly
@@ -186,7 +186,7 @@ VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
 	rewrittenSnap := TrafficEvidenceSnapshot{
 		SourceTrafficID: "tr-rewritten-1",
 		CapturedAt:      1700000002,
-		URL:             "https://rewritten.example/saqr-item",
+		URL:             "https://rewritten.example/item",
 		Method:          "POST",
 		Status:          201,
 		ContentType:     "application/json",

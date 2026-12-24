@@ -105,7 +105,7 @@ A request over a limit is refused with HTTP 400.
 
 ## API
 
-All routes require the administrator token, like the rest of `/saqr-api`.
+All routes require the administrator token, like the rest of `/api`.
 
 | Route | Effect |
 |---|---|
@@ -113,7 +113,7 @@ All routes require the administrator token, like the rest of `/saqr-api`.
 | `POST /api/traffic/rewrite-rules` | Creates a rule (disabled). |
 | `PUT /api/traffic/rewrite-rules/{id}` | Replaces a rule. |
 | `DELETE /api/traffic/rewrite-rules/{id}` | Deletes a rule. |
-| `POST /api/traffic/rewrite-rules/{id}/saqr-toggle` | Body `{"enabled": true}`. |
+| `POST /api/traffic/rewrite-rules/{id}/toggle` | Body `{"enabled": true}`. |
 
 A rule the validation refuses, or a limit reached, answers 400; an unknown id answers 404.
 
@@ -209,7 +209,7 @@ the slot may be converted into a tombstone if a new reservation needs the room.
 
 ### Replay
 
-`POST /api/traffic/saqr-replay` sends the edited request through the recording proxy so the exchange is
+`POST /api/traffic/replay` sends the edited request through the recording proxy so the exchange is
 captured in Traffic, but **bypasses capture rewrite rules by default** (`apply_rules: false`). To
 run enabled capture rules against a replay and trace them like captured traffic, opt in with
 `"apply_rules": true` (or check **Apply capture rewrite rules** in the Replay panel).

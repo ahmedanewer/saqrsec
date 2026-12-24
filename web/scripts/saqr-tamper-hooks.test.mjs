@@ -23,7 +23,7 @@ function loadTsModule(relPath, deps = {}) {
 }
 
 const replay = loadTsModule("src/lib/saqr-replay.ts");
-const hooks = loadTsModule("src/lib/saqr-tamper-hooks.ts", { "./saqr-replay": replay });
+const hooks = loadTsModule("src/lib/saqr-tamper-hooks.ts", { "./replay": replay });
 const plain = (v) => JSON.parse(JSON.stringify(v));
 
 test("parseRawResponse parses status, multi-value headers, and body", () => {
@@ -65,7 +65,7 @@ test("buildMatchers omits response-only matchers for request phase", () => {
     phase: "request",
     methods: "post, get",
     host: "*.example.test",
-    urlRegex: "^/saqr-api",
+    urlRegex: "^/api",
     headers: "X-Auth",
     bodyRegex: "role",
     status: "200, 4xx",
@@ -75,7 +75,7 @@ test("buildMatchers omits response-only matchers for request phase", () => {
   assert.deepEqual(plain(m), {
     methods: ["POST", "GET"],
     host: "*.example.test",
-    url_regex: "^/saqr-api",
+    url_regex: "^/api",
     headers: [{ name: "X-Auth" }],
     body_regex: "role",
   });

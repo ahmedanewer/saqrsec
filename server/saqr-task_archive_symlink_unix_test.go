@@ -146,7 +146,7 @@ func TestTaskArchivePackageDirSwappedForDotDotSymlink(t *testing.T) {
 		if err := os.Rename(dir, dir+".original"); err != nil {
 			return err
 		}
-		return os.Symlink("../../saqr-keys", dir)
+		return os.Symlink("../../keys", dir)
 	})
 	packSwapped(t, payload, archiveOutsideSecret)
 }
@@ -156,7 +156,7 @@ func TestTaskArchivePackageDirSwappedForDotDotSymlink(t *testing.T) {
 // payload either. The same-file check cannot catch this case, because the children
 // would be listed and opened through the same link.
 func TestTaskArchivePackageDirSwappedBeforeDescent(t *testing.T) {
-	for name, link := range map[string]string{"outside": "", "dotdot": "../../saqr-keys"} {
+	for name, link := range map[string]string{"outside": "", "dotdot": "../../keys"} {
 		t.Run(name, func(t *testing.T) {
 			payload, outside := archiveSymlinkFixture(t)
 			if err := os.WriteFile(filepath.Join(payload, "main", "a_first"), []byte("earlier file"), 0o600); err != nil {

@@ -35,7 +35,7 @@ import type {
   TrafficEvidenceRole,
   TrafficEvidenceSnapshot,
 } from "../saqr-types";
-import * as D from "./saqr-data";
+import * as D from "./data";
 
 const delay = (ms = 120) => new Promise((r) => setTimeout(r, ms));
 
@@ -1099,7 +1099,7 @@ function route(m: string, path: string, seg: string[], q: URLSearchParams, b: Re
   }
 
   // ── auth: let the demo go straight to the main UI ──
-  if (path === "/auth/saqr-status") return { initialized: true };
+  if (path === "/auth/status") return { initialized: true };
   if (path === "/auth/login" || path === "/auth/init") return { token: "mock-demo" };
   if (path === "/auth/change-password") return { ok: true };
   if (path === "/target-gate/posture" && m === "GET") return getMockTargetGatePosture(mockTasks);
@@ -2020,7 +2020,7 @@ function route(m: string, path: string, seg: string[], q: URLSearchParams, b: Re
     });
     return { updated, missing, results };
   }
-  if (path === "/exploration/findings/saqr-asset-tree") {
+  if (path === "/exploration/findings/asset-tree") {
     const list = mockApplyAssetScope(mockFilterFindings(q), null);
     return { nodes: mockBuildAssetTree(list), finding_total: list.length, truncated: false };
   }
@@ -2575,7 +2575,7 @@ function route(m: string, path: string, seg: string[], q: URLSearchParams, b: Re
   if (seg[0] === "mcp" && seg.length === 2 && m === "DELETE") return { deleted: Number(seg[1]) };
 
   // ── scopesentry (demo: not configured) ──
-  if (path === "/sync/scopesentry/saqr-status")
+  if (path === "/sync/scopesentry/status")
     return { exists: false, configured: false, enabled: false, reachable: false, tools: [] };
   if (path === "/sync/scopesentry/projects") return { projects: [], tag: {} };
   if (path === "/sync/scopesentry/tasks") return { tasks: [] };

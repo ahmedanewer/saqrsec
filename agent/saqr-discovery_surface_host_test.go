@@ -9,7 +9,7 @@ func TestNormalizeDiscoverySurfaceHost(t *testing.T) {
 	}{
 		{"example.com", "example.com"},
 		{"Example.COM:8443", "example.com"},
-		{"example.com./saqr-api", "example.com"},
+		{"example.com./api", "example.com"},
 		{"https://example.com:8443/app", "example.com"},
 		{"https://[2001:db8::1]:8443/app", "2001:db8::1"},
 		{"[2001:db8::1]:8443", "2001:db8::1"},

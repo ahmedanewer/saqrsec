@@ -363,11 +363,11 @@ func TestPlannerIsToldToBatchReads(t *testing.T) {
 	t.Cleanup(func() { SetPromptOverride(prev) })
 	SetPromptOverride(func(string) (string, bool) { return "BARE BODY", true })
 	for _, compact := range []bool{false, true} {
-		if n := strings.Count(plannerSystemWithMode("goal", "/saqr-data", "/work", compact), plannerHistoryReadsRule); n != 1 {
+		if n := strings.Count(plannerSystemWithMode("goal", "/data", "/work", compact), plannerHistoryReadsRule); n != 1 {
 			t.Errorf("compact=%v: rule rendered %d times, want 1", compact, n)
 		}
 	}
-	if sys := workerSystem("", "", "/saqr-data", "/run"); strings.Contains(sys, plannerHistoryReadsRule) {
+	if sys := workerSystem("", "", "/data", "/run"); strings.Contains(sys, plannerHistoryReadsRule) {
 		t.Error("the worker prompt carries the planner's rule")
 	}
 	for _, want := range []string{

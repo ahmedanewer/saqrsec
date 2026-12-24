@@ -102,7 +102,7 @@ All routes require the administrator token:
 | `POST /api/traffic/hooks` | Validates AST + matchers (400 on error) and creates a disabled hook (`version: 1`). |
 | `PUT /api/traffic/hooks/{id}` | Validates and updates the hook, incrementing `version` and appending to `traffic_tamper_hook_versions`. |
 | `DELETE /api/traffic/hooks/{id}` | Deletes hook and cascades its version history. |
-| `POST /api/traffic/hooks/{id}/saqr-toggle` | Body `{"enabled": true|false}`. |
+| `POST /api/traffic/hooks/{id}/toggle` | Body `{"enabled": true|false}`. |
 | `GET /api/traffic/hooks/{id}/versions` | Lists stored revisions newest-first. |
 | `POST /api/traffic/hooks/{id}/rollback` | Body `{"version": N}`; restores revision `N` as a new monotonic version. |
 | `POST /api/traffic/hooks/dry-run` | Executes a stored (`hook_id`) or inline (`phase`, `matchers`, `source`) hook against synthetic `request`/`response` without touching live traffic. |

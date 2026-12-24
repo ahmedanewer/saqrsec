@@ -33,8 +33,8 @@ sudo install -d -o saqrsec -g saqrsec -m 0700 /opt/saqrsec/keys
 Directory ownership and modes:
 
 - `<install-dir>` (`/opt/saqrsec`): `root:<saqrsec-user>`, mode `0755` (executable `/opt/saqrsec/saqrsec` mode `0755`).
-- `<install-dir>/saqr-data` (`/opt/saqrsec/saqr-data`): `<saqrsec-user>:<saqrsec-user>`, mode `0770` so the service user (and, in a root-run deployment using an executor group, that group) can write task run directories while blocking world access.
-- `<install-dir>/saqr-keys` (`/opt/saqrsec/saqr-keys`): `<saqrsec-user>:<saqrsec-user>`, mode `0700`. Holds `jwt.key` and `secret.key` (mode `0600`) outside the browsable `data/` directory. `docs/examples/saqrsec.service` sets `Environment=SAQRSEC_JWT_KEY_DIR=/opt/saqrsec/saqr-keys` so the non-root service writes key files here rather than into `root`-owned `/opt/saqrsec` (if `SAQRSEC_JWT_KEY_DIR` were left unset, SAQRSEC would fall back to `<install-dir>/saqr-keys`, or to `<install-dir>` itself when a key file is already there, and fail to create it when `<install-dir>` is `root:<saqrsec-user>` `0755`).
+- `<install-dir>/data` (`/opt/saqrsec/data`): `<saqrsec-user>:<saqrsec-user>`, mode `0770` so the service user (and, in a root-run deployment using an executor group, that group) can write task run directories while blocking world access.
+- `<install-dir>/keys` (`/opt/saqrsec/keys`): `<saqrsec-user>:<saqrsec-user>`, mode `0700`. Holds `jwt.key` and `secret.key` (mode `0600`) outside the browsable `data/` directory. `docs/examples/saqrsec.service` sets `Environment=SAQRSEC_JWT_KEY_DIR=/opt/saqrsec/keys` so the non-root service writes key files here rather than into `root`-owned `/opt/saqrsec` (if `SAQRSEC_JWT_KEY_DIR` were left unset, SAQRSEC would fall back to `<install-dir>/keys`, or to `<install-dir>` itself when a key file is already there, and fail to create it when `<install-dir>` is `root:<saqrsec-user>` `0755`).
 - `<install-dir>/config.json` (`/opt/saqrsec/config.json`): `<saqrsec-user>:<saqrsec-user>`, mode `0600`.
 
 ## Database and credentials
@@ -94,7 +94,7 @@ Requires=<pg-unit>
 After=<pg-unit>
 ```
 
-For example, set `<pg-unit>` to `postgresql.service` on RHEL/Fedora/Arch, or to `postgresql@<pg-version>-<pg-cluster>.service` on Debian/Ubuntu (and verify `/etc/postgresql/<pg-version>/<pg-cluster>/start.conf` is `auto`, not `disabled`). `SAQRSEC_JWT_KEY_DIR=/opt/saqrsec/saqr-keys` is already set in `docs/examples/saqrsec.service`; override it in the drop-in only if you install SAQRSEC under a different `<install-dir>`. Run `sudo systemctl daemon-reload` after editing the drop-in.
+For example, set `<pg-unit>` to `postgresql.service` on RHEL/Fedora/Arch, or to `postgresql@<pg-version>-<pg-cluster>.service` on Debian/Ubuntu (and verify `/etc/postgresql/<pg-version>/<pg-cluster>/start.conf` is `auto`, not `disabled`). `SAQRSEC_JWT_KEY_DIR=/opt/saqrsec/keys` is already set in `docs/examples/saqrsec.service`; override it in the drop-in only if you install SAQRSEC under a different `<install-dir>`. Run `sudo systemctl daemon-reload` after editing the drop-in.
 
 ### Enable and start
 
@@ -150,7 +150,7 @@ python3 -c 'import json; from pathlib import Path; old=json.loads(Path("data/reb
 systemctl is-enabled saqrsec.service
 systemctl is-active <pg-unit> saqrsec.service
 curl --fail --silent --show-error http://127.0.0.1:8787/api/health
-python3 -c 'import json, urllib.request; r=json.load(urllib.request.urlopen("http://127.0.0.1:8787/api/auth/saqr-status", timeout=5)); print("Authentication initialized:", r.get("initialized")); raise SystemExit(0 if r.get("initialized") else 1)'
+python3 -c 'import json, urllib.request; r=json.load(urllib.request.urlopen("http://127.0.0.1:8787/api/auth/status", timeout=5)); print("Authentication initialized:", r.get("initialized")); raise SystemExit(0 if r.get("initialized") else 1)'
 systemctl show saqrsec.service --no-pager -p ActiveState -p SubState -p MainPID -p ActiveEnterTimestamp
 ```
 
@@ -164,7 +164,7 @@ Example of a completed post-reboot verification (recorded from the original Debi
 - `saqrsec.service` remained enabled and was `active (running)` under its non-root service user with `NRestarts=0`.
 - The local PostgreSQL cluster service was `active`.
 - `/api/health` returned HTTP 200.
-- `/api/auth/saqr-status` confirmed initialized authentication was preserved.
+- `/api/auth/status` confirmed initialized authentication was preserved.
 
 Observed timestamps, PIDs, and restart counts are host-specific examples, not fixed configuration values.
 
@@ -178,11 +178,11 @@ journalctl -b -u saqrsec.service --no-pager
 journalctl -u saqrsec.service -f
 ```
 
-Treat journal output as potentially sensitive; never share unredacted setup tokens or credentials. If startup fails, check PostgreSQL status, database settings and permissions on `<install-dir>/config.json`, `<install-dir>/saqr-data`, and `<install-dir>/saqr-keys`, occupied ports (`8787`/`8788`), and the journal. After a PostgreSQL dependency failure, restart SAQRSEC explicitly once the database is healthy. To recover from the start limit:
+Treat journal output as potentially sensitive; never share unredacted setup tokens or credentials. If startup fails, check PostgreSQL status, database settings and permissions on `<install-dir>/config.json`, `<install-dir>/data`, and `<install-dir>/keys`, occupied ports (`8787`/`8788`), and the journal. After a PostgreSQL dependency failure, restart SAQRSEC explicitly once the database is healthy. To recover from the start limit:
 
 ```bash
 sudo systemctl reset-failed saqrsec.service
 sudo systemctl start saqrsec.service
 ```
 
-Back up PostgreSQL, `<install-dir>/config.json`, `<install-dir>/saqr-data`, and `<install-dir>/saqr-keys` (`jwt.key` and `secret.key`) securely before upgrades. The application stays loopback-only; remote access requires a separately reviewed tunnel or reverse proxy.
+Back up PostgreSQL, `<install-dir>/config.json`, `<install-dir>/data`, and `<install-dir>/keys` (`jwt.key` and `secret.key`) securely before upgrades. The application stays loopback-only; remote access requires a separately reviewed tunnel or reverse proxy.
