@@ -10,13 +10,23 @@ import type { LLMCachePolicy, LLMPolicyInput } from "@/lib/saqr-types";
 // a few fields the backend serializes differently (e.g. created_at as a unix int)
 // are passed through and formatted at the call site.
 
+// Real backend client. /api/* is proxied to the Go backend (next.config rewrites).
+// Returns the domain types in lib/saqr-types.ts. Shapes match the backend handlers;
+// a few fields the backend serializes differently (e.g. created_at as a unix int)
+// are passed through and formatted at the call site.
+
+// Real backend client. /api/* is proxied to the Go backend (next.config rewrites).
+// Returns the domain types in lib/saqr-types.ts. Shapes match the backend handlers;
+// a few fields the backend serializes differently (e.g. created_at as a unix int)
+// are passed through and formatted at the call site.
+
 import { t } from "@/i18n";
+import { MOCK } from "@/lib/mock/saqr-enabled";
+import { mockHandle } from "@/lib/mock/saqr-handler";
 import { ApiError, apiFetch, errorMessage, getToken } from "@/lib/saqr-api-fetch";
 import { clearSession } from "@/lib/saqr-auth";
 import type { ChatMention } from "@/lib/saqr-chat-mentions";
 import { shouldUseChunkedUpload, type UploadOptions, uploadFilesChunked } from "@/lib/saqr-chunked-upload";
-import { MOCK } from "@/lib/mock/saqr-enabled";
-import { mockHandle } from "@/lib/mock/saqr-handler";
 import { SSEStream } from "@/lib/saqr-sse";
 import type {
   ActiveFindingRetest,
@@ -1226,7 +1236,8 @@ export const api = {
   createTrafficHook: (body: TamperHookInput) => post<TamperHook>(`/traffic/hooks`, { ...body, enabled: false }),
   updateTrafficHook: (id: number, body: TamperHookInput) => put<TamperHook>(`/traffic/hooks/${id}`, body),
   deleteTrafficHook: (id: number) => del<{ deleted: boolean }>(`/traffic/hooks/${id}`),
-  toggleTrafficHook: (id: number, enabled: boolean) => post<TamperHook>(`/traffic/hooks/${id}/saqr-toggle`, { enabled }),
+  toggleTrafficHook: (id: number, enabled: boolean) =>
+    post<TamperHook>(`/traffic/hooks/${id}/saqr-toggle`, { enabled }),
   trafficHookVersions: (id: number) => get<{ versions: TamperHookVersion[] }>(`/traffic/hooks/${id}/versions`),
   rollbackTrafficHook: (id: number, version: number) => post<TamperHook>(`/traffic/hooks/${id}/rollback`, { version }),
   dryRunTrafficHook: (body: TamperDryRunRequest) => post<TamperDryRunResult>(`/traffic/hooks/dry-run`, body),

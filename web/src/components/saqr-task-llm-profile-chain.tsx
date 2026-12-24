@@ -17,7 +17,14 @@ import {
   ComboboxList,
   ComboboxValue,
 } from "@/components/ui/saqr-combobox";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/saqr-select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/saqr-select";
 import { Switch } from "@/components/ui/saqr-switch";
 import { t } from "@/i18n";
 import { api } from "@/lib/saqr-api";

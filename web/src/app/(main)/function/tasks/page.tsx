@@ -98,12 +98,27 @@ import {
   FieldSet,
 } from "@/components/ui/saqr-field";
 import { Input } from "@/components/ui/saqr-input";
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/saqr-item";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@/components/ui/saqr-item";
 import { Label } from "@/components/ui/saqr-label";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/saqr-native-select";
 import { Progress } from "@/components/ui/saqr-progress";
 import { ScrollArea } from "@/components/ui/saqr-scroll-area";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/saqr-select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/saqr-select";
 import {
   Sheet,
   SheetClose,
@@ -153,7 +168,12 @@ import {
 } from "./_state/saqr-concurrency-settings-dialog.reducer";
 import { createTaskSheetReducer, initialCreateTaskSheetState } from "./_state/saqr-create-task-sheet.reducer";
 import { initialTaskArchivesPanelState, taskArchivesPanelReducer } from "./_state/saqr-task-archives-panel.reducer";
-import { bulkControlling, initTasksPageState, moveTaskCategory, tasksPageReducer } from "./_state/saqr-tasks-page.reducer";
+import {
+  bulkControlling,
+  initTasksPageState,
+  moveTaskCategory,
+  tasksPageReducer,
+} from "./_state/saqr-tasks-page.reducer";
 
 // POLL_MS is the task-list refresh interval. Task state moves on the server (planner /
 // worker), so the list has to be pulled; 10s is plenty for status / progress / token changes.

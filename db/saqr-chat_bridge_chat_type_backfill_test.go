@@ -69,7 +69,7 @@ func TestChatBridgeChatTypeBackfill(t *testing.T) {
 		t.Fatalf("before backfill: %+v %v", got, err)
 	}
 
-	sql, err := fs.ReadFile(migrationsFS(), "saqr-0020_chat_bridge_chat_type_backfill.sql")
+	sql, err := fs.ReadFile(migrationsFS(), "0020_chat_bridge_chat_type_backfill.sql")
 	if err != nil {
 		t.Fatal(err)
 	}

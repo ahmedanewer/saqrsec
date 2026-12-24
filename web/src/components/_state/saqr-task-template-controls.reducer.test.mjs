@@ -1,4 +1,7 @@
-import { initialTaskTemplateControlsState, taskTemplateControlsReducer } from "./saqr-task-template-controls.reducer.ts";
+import {
+  initialTaskTemplateControlsState,
+  taskTemplateControlsReducer,
+} from "./saqr-task-template-controls.reducer.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 

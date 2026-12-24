@@ -22,8 +22,8 @@ import { Button } from "@/components/ui/saqr-button";
 import { Input } from "@/components/ui/saqr-input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/saqr-select";
 import { t } from "@/i18n";
-import { api, openSSE } from "@/lib/saqr-api";
 import { MOCK } from "@/lib/mock/saqr-enabled";
+import { api, openSSE } from "@/lib/saqr-api";
 import type { SharedBrowserAction, SharedBrowserInput, SharedBrowserStatus } from "@/lib/saqr-types";
 import { cn } from "@/lib/saqr-utils";
 

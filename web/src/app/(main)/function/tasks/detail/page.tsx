@@ -54,7 +54,11 @@ import type { LLMProfile, Task } from "@/lib/saqr-types";
 
 import { ScopeApprovalBanner } from "./_components/saqr-scope-approval-banner";
 import { initialTaskDetailState, taskDetailReducer } from "./_state/saqr-task-detail.reducer";
-import { initTaskLLMControlState, type TaskLLMDraft, taskLLMControlReducer } from "./_state/saqr-task-llm-control.reducer";
+import {
+  initTaskLLMControlState,
+  type TaskLLMDraft,
+  taskLLMControlReducer,
+} from "./_state/saqr-task-llm-control.reducer";
 import { AssetsTab } from "./_tabs/saqr-assets-tab";
 import { BroadcastTab } from "./_tabs/saqr-broadcast-tab";
 import { CoverageGraphTab } from "./_tabs/saqr-coverage-graph-tab";

@@ -22,8 +22,8 @@ var embeddedMigrationFiles embed.FS
 
 // Original migrations for the LLM records and usage tables.
 const (
-	llmRecordsMigration = "saqr-0001_llm_records.sql"
-	llmUsageMigration   = "saqr-0002_llm_usage.sql"
+	llmRecordsMigration = "0001_llm_records.sql"
+	llmUsageMigration   = "0002_llm_usage.sql"
 )
 
 // migrationsFS is the embedded migrations directory, rooted so file names are
@@ -49,7 +49,7 @@ var migrationNameRE = regexp.MustCompile(`^([0-9]{4})_[a-z0-9_]+\.sql$`)
 
 type migration struct {
 	version  int
-	name     string // file name, e.g. saqr-0001_llm_records.sql
+	name     string // file name, e.g. 0001_llm_records.sql
 	sql      string
 	checksum string // hex SHA-256 of the file content
 }

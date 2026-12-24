@@ -33,7 +33,14 @@ import { Checkbox } from "@/components/ui/saqr-checkbox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/saqr-collapsible";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/saqr-empty";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/saqr-field";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/saqr-select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/saqr-select";
 import { Skeleton } from "@/components/ui/saqr-skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/saqr-table";
 import { t } from "@/i18n";

@@ -22,7 +22,11 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { ApprovalExecutionFocus, useApprovalFocus, useApprovalHistory } from "@/components/saqr-approval-execution-focus";
+import {
+  ApprovalExecutionFocus,
+  useApprovalFocus,
+  useApprovalHistory,
+} from "@/components/saqr-approval-execution-focus";
 import { MentionTextarea } from "@/components/saqr-mention-textarea";
 import { ScrollToBottomButton, useStickyBottomScroll } from "@/components/saqr-scroll-to-bottom-button";
 import { SideQuestionButton, SideQuestionWorkspace } from "@/components/saqr-side-question-workspace";
@@ -51,7 +55,14 @@ import {
 } from "@/components/ui/saqr-dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/saqr-popover";
 import { ScrollArea } from "@/components/ui/saqr-scroll-area";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/saqr-select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/saqr-select";
 import { Spinner } from "@/components/ui/saqr-spinner";
 import { Switch } from "@/components/ui/saqr-switch";
 import { useQueryState } from "@/hooks/saqr-use-query-state";

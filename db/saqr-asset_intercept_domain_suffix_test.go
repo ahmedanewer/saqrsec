@@ -18,7 +18,7 @@ ALTER TABLE task_intercept_rules DROP CONSTRAINT IF EXISTS task_intercept_rules_
 ALTER TABLE task_intercept_rules ADD CONSTRAINT task_intercept_rules_kind_check CHECK (kind IN ` + oldKinds + `);`); err != nil {
 		t.Fatal(err)
 	}
-	migration, err := fs.ReadFile(migrationsFS(), "saqr-0026_asset_intercept_domain_suffix.sql")
+	migration, err := fs.ReadFile(migrationsFS(), "0026_asset_intercept_domain_suffix.sql")
 	if err != nil {
 		t.Fatal(err)
 	}

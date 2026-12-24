@@ -10,9 +10,9 @@ import { Label } from "@/components/ui/saqr-label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/saqr-select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/saqr-table";
 import { t } from "@/i18n";
-import { api } from "@/lib/saqr-api";
 import { refreshQueries } from "@/lib/query/saqr-client";
 import { queryKeys } from "@/lib/query/saqr-keys";
+import { api } from "@/lib/saqr-api";
 import type { NoiseProfileName, NoiseStatus } from "@/lib/saqr-types";
 
 // Mirrors egress.Profiles in egress/saqr-egress.go; the jitter of one send is

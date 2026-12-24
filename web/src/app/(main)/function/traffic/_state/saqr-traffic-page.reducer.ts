@@ -15,7 +15,13 @@ import {
 } from "@/lib/reducers/saqr-request";
 import { isSelectionAction, type SelectionAction, selectionReducer } from "@/lib/reducers/saqr-selection";
 import { mergePatch, setSlice } from "@/lib/reducers/saqr-slice";
-import type { TrafficDetail, TrafficExchange, TrafficHARImportResult, TrafficHost, TrafficResp } from "@/lib/saqr-types";
+import type {
+  TrafficDetail,
+  TrafficExchange,
+  TrafficHARImportResult,
+  TrafficHost,
+  TrafficResp,
+} from "@/lib/saqr-types";
 
 export const DEFAULT_PAGE_SIZE = 50;
 

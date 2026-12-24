@@ -21,10 +21,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/saqr-t
 import { Textarea } from "@/components/ui/saqr-textarea";
 import { useQueryState } from "@/hooks/saqr-use-query-state";
 import { t } from "@/i18n";
-import { api } from "@/lib/saqr-api";
 import { refreshQueries } from "@/lib/query/saqr-client";
 import { queryKeys } from "@/lib/query/saqr-keys";
 import { useReadState } from "@/lib/query/saqr-use-fresh-read";
+import { api } from "@/lib/saqr-api";
 import type { Agent, Tool } from "@/lib/saqr-types";
 
 import {

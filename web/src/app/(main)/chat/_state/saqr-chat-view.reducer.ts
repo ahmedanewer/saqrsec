@@ -1,4 +1,3 @@
-import { mergeActivities } from "@/lib/saqr-activity-merge";
 import {
   createRequests,
   isRequestAction,
@@ -7,6 +6,7 @@ import {
   requestReducer,
 } from "@/lib/reducers/saqr-request";
 import { mergePatch, setSlice } from "@/lib/reducers/saqr-slice";
+import { mergeActivities } from "@/lib/saqr-activity-merge";
 import type { Activity, ChatAttachment } from "@/lib/saqr-types";
 
 export type ChatViewRequest = "send" | "stop" | "upload";

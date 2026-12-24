@@ -1,4 +1,4 @@
--- On-demand repair of the table and retained indexes from saqr-0002_llm_usage.sql.
+-- On-demand repair of the table and retained indexes from 0002_llm_usage.sql.
 -- Keep this out of Open so a failed repair does not prevent startup.
 SELECT set_config('lock_timeout', '2s', true)
 WHERE (SELECT setting::int FROM pg_settings WHERE name = 'lock_timeout') NOT BETWEEN 1 AND 2000;

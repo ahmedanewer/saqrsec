@@ -5,10 +5,16 @@ import { type ComponentRef, type ReactNode, useEffect, useId, useRef, useState }
 import { Button } from "@/components/ui/saqr-button";
 import { Label } from "@/components/ui/saqr-label";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/saqr-popover";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/saqr-select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/saqr-select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/saqr-toggle-group";
 import { LOCALES, type Locale, locale, setLocale, t } from "@/i18n";
-import { api } from "@/lib/saqr-api";
 import { type FontKey, fontOptions } from "@/lib/fonts/saqr-registry";
 import type { ContentLayout, NavbarStyle, SidebarCollapsible, SidebarVariant } from "@/lib/preferences/layout";
 import {
@@ -22,6 +28,7 @@ import { PREFERENCE_DEFAULTS } from "@/lib/preferences/saqr-preferences-config";
 import { persistPreference } from "@/lib/preferences/saqr-preferences-storage";
 import { THEME_PRESET_OPTIONS, type ThemeMode, type ThemePreset } from "@/lib/preferences/saqr-theme";
 import { applyThemePreset } from "@/lib/preferences/saqr-theme-utils";
+import { api } from "@/lib/saqr-api";
 import { usePreferencesStore } from "@/stores/preferences/saqr-preferences-provider";
 
 // The preferences panel. It has no button of its own: the sidebar profile menu

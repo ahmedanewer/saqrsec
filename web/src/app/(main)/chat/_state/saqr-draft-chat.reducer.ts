@@ -1,4 +1,3 @@
-import { type AgentFilterOption, resolveDraftAgentKey } from "@/lib/saqr-chat-agent-filter";
 import {
   createRequests,
   isRequestAction,
@@ -7,6 +6,7 @@ import {
   requestReducer,
 } from "@/lib/reducers/saqr-request";
 import { setSlice } from "@/lib/reducers/saqr-slice";
+import { type AgentFilterOption, resolveDraftAgentKey } from "@/lib/saqr-chat-agent-filter";
 
 export type DraftChatRequest = "send" | "upload";
 

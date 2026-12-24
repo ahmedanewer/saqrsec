@@ -26,13 +26,20 @@ import {
 } from "@/components/ui/saqr-dialog";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/saqr-empty";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/saqr-field";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/saqr-select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/saqr-select";
 import { Skeleton } from "@/components/ui/saqr-skeleton";
 import { Textarea } from "@/components/ui/saqr-textarea";
 import { intlLocale, t } from "@/i18n";
-import { api } from "@/lib/saqr-api";
 import { refreshQueries, writeQueryData } from "@/lib/query/saqr-client";
 import { queryKeys } from "@/lib/query/saqr-keys";
+import { api } from "@/lib/saqr-api";
 import type { FindingTraffic, TrafficEvidenceRole } from "@/lib/saqr-types";
 
 const ROLES: Record<TrafficEvidenceRole, string> = {

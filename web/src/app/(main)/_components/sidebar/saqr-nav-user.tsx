@@ -17,9 +17,9 @@ import {
 } from "@/components/ui/saqr-dropdown-menu";
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/saqr-sidebar";
 import { t } from "@/i18n";
-import { signOut } from "@/lib/saqr-api-fetch";
 import { persistPreference } from "@/lib/preferences/saqr-preferences-storage";
 import type { ThemeMode } from "@/lib/preferences/saqr-theme";
+import { signOut } from "@/lib/saqr-api-fetch";
 import { usePreferencesStore } from "@/stores/preferences/saqr-preferences-provider";
 
 import { ChangePasswordDialog } from "./saqr-change-password-dialog";

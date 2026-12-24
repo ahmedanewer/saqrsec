@@ -26,7 +26,7 @@ DELETE FROM llm_context WHERE ts < now() - interval '30 days';
 
 ## Measurement Semantics (`llmrec.MeasureContext`)
 
-Every enabled `Stream` and `Complete` call measures the assembled `llm.CompletionRequest` right before it is handed to the inner provider, and persists one row to `llm_context` (migration `saqr-0009_llm_context.sql`) on completion or error:
+Every enabled `Stream` and `Complete` call measures the assembled `llm.CompletionRequest` right before it is handed to the inner provider, and persists one row to `llm_context` (migration `0009_llm_context.sql`) on completion or error:
 
 - **`system_static_bytes` & `system_dynamic_bytes`**:
   - `norma`'s `CompletionRequest.System` is a slice of segments that `llm.joinSystem` trims (`strings.TrimSpace`), drops when empty, and joins with blank lines (`"\n\n"`). `MeasureContext` applies the exact same trim, drop-empty, and `"\n\n"` join rules per slice.

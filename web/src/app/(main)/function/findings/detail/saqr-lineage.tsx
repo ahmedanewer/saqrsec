@@ -5,8 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 import { ExplorationGraph } from "@/components/saqr-exploration-graph";
 import { ReadErrorNotice } from "@/components/saqr-read-error-notice";
 import { t } from "@/i18n";
-import { api } from "@/lib/saqr-api";
 import { queryKeys } from "@/lib/query/saqr-keys";
+import { api } from "@/lib/saqr-api";
 import type { Edge, TaskNode } from "@/lib/saqr-types";
 
 const NO_NODES: TaskNode[] = [];

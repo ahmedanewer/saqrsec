@@ -23,7 +23,7 @@ func TestMigrationOverlap(t *testing.T) {
 	got := err.Error()
 	for _, want := range []string{
 		"migration version 0043 is used by",
-		"this pull request (saqr-0043_llm_profile_request_timeout.sql)",
+		"this pull request (0043_llm_profile_request_timeout.sql)",
 		"#1566 (0043_other.sql)",
 		"#1761 (0043_dreamer_completed_lease.sql)",
 	} {

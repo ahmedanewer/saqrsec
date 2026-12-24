@@ -154,7 +154,7 @@ type LLMRecord struct {
 }
 
 // EnsureLLMRecordsTable creates the llm_records table if it does not exist, by
-// re-running the idempotent migration saqr-0001_llm_records.sql. Open already applies
+// re-running the idempotent migration 0001_llm_records.sql. Open already applies
 // it through the migration runner; this stays for callers that want the table
 // guaranteed. It takes the schema lock in its own transaction, so it must not be
 // called while Open holds that lock.

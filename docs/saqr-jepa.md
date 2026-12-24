@@ -190,7 +190,7 @@ Two read-only endpoints, both needing an authenticated session:
 - `GET /api/jepa/saqr-status`: the global state of the integration.
 - `GET /api/tasks/{id}/jepa`: one task's counters, calibration and last surprises.
 
-Migration `saqr-0039_jepa_world_model.sql` adds two small per-task tables: counters and calibration, and the surprise ledger. They are deleted with their task.
+Migration `0039_jepa_world_model.sql` adds two small per-task tables: counters and calibration, and the surprise ledger. They are deleted with their task.
 
 The counters and the calibration are gathered in memory and added to their table in batches. A batch the database refuses (a timeout, for instance) is not lost: the panel keeps it, adds what the task gathers meanwhile, and writes it again, 30 seconds later at the earliest or when the task's status is read. Counts are lost only when the panel stops before a write succeeds. One write can count twice: one that the database applied but answered too late.
 

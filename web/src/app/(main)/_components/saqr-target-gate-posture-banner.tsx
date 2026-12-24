@@ -7,7 +7,11 @@ import Link from "next/link";
 import { t } from "@/i18n";
 import { api, TARGET_GATE_POSTURE_REFRESH_EVENT } from "@/lib/saqr-api";
 import { setVisibleInterval } from "@/lib/saqr-polling";
-import { createPostureRefresher, readPostureCounts, type TargetGatePostureCounts } from "@/lib/saqr-target-gate-posture";
+import {
+  createPostureRefresher,
+  readPostureCounts,
+  type TargetGatePostureCounts,
+} from "@/lib/saqr-target-gate-posture";
 
 type Posture = { kind: "loading" } | { kind: "unavailable" } | ({ kind: "ready" } & TargetGatePostureCounts);
 

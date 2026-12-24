@@ -32,6 +32,9 @@ import { Switch } from "@/components/ui/saqr-switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/saqr-tabs";
 import { useQueryState } from "@/hooks/saqr-use-query-state";
 import { t } from "@/i18n";
+import { POLL, refreshQueries } from "@/lib/query/saqr-client";
+import { queryKeys } from "@/lib/query/saqr-keys";
+import { useReadState } from "@/lib/query/saqr-use-fresh-read";
 import { api } from "@/lib/saqr-api";
 import {
   OPENAI_COMPATIBLE_BASE_PLACEHOLDER,
@@ -39,9 +42,6 @@ import {
   openAICompatiblePresetMissingBaseURL,
   openAICompatiblePresetSelected,
 } from "@/lib/saqr-openai-compatible";
-import { POLL, refreshQueries } from "@/lib/query/saqr-client";
-import { queryKeys } from "@/lib/query/saqr-keys";
-import { useReadState } from "@/lib/query/saqr-use-fresh-read";
 import type { LLMPoolMember, LLMPoolStatus, LLMProfile } from "@/lib/saqr-types";
 import { cn } from "@/lib/saqr-utils";
 

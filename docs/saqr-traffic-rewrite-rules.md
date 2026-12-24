@@ -141,7 +141,7 @@ Rules are never exposed as an agent tool.
 ## Storage
 
 Rules live in the PostgreSQL table `traffic_rewrite_rules` (migration
-`saqr-0005_traffic_rewrite_rules.sql`). They are global configuration and are not part of a task
+`0005_traffic_rewrite_rules.sql`). They are global configuration and are not part of a task
 archive. The `matchers` and `actions` columns are encrypted at rest with the instance secret key,
 like the other stored secrets: a database backup without `keys/secret.key` (or `SAQRSEC_SECRET_KEY`)
 cannot restore them, and SAQRSEC refuses to start under a key that cannot open them.

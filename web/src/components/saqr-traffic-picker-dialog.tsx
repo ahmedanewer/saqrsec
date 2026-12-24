@@ -26,11 +26,18 @@ import {
 } from "@/components/ui/saqr-dialog";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/saqr-field";
 import { Input } from "@/components/ui/saqr-input";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/saqr-select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/saqr-select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/saqr-table";
 import { intlLocale, t } from "@/i18n";
-import { api } from "@/lib/saqr-api";
 import { queryKeys } from "@/lib/query/saqr-keys";
+import { api } from "@/lib/saqr-api";
 import type { FindingTrafficBinding } from "@/lib/saqr-types";
 
 const METHODS = ["GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS"];

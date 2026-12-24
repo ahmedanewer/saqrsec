@@ -8,9 +8,9 @@ import { ScrollToEndArea } from "@/components/saqr-scroll-to-bottom-button";
 import { Button } from "@/components/ui/saqr-button";
 import { Input } from "@/components/ui/saqr-input";
 import { t } from "@/i18n";
+import { MOCK } from "@/lib/mock/saqr-enabled";
 import { openSSE } from "@/lib/saqr-api";
 import { apiFetch, errorMessage } from "@/lib/saqr-api-fetch";
-import { MOCK } from "@/lib/mock/saqr-enabled";
 import type { LogLine } from "@/lib/saqr-types";
 import { cn } from "@/lib/saqr-utils";
 
@@ -146,7 +146,7 @@ export default function LogsPage() {
       const limit = Math.min(HISTORY_PAGE_SIZE, HISTORY_LINES_MAX - lines.length);
       const res = await apiFetch(`/logs/history?before=${beforeId}&limit=${limit}`, { signal: request.signal });
       if (!res.ok) throw new Error(await errorMessage(res, `${t("Failed to load")} (HTTP ${res.status})`));
-      const data = (await rsaqr-es.json()) as { items: LogLine[]; has_more: boolean };
+      const data = (await res.json()) as { items: LogLine[]; has_more: boolean };
       if (request.signal.aborted) return;
       dispatch({ type: "olderLoaded", items: data.items ?? [], hasMore: data.has_more ?? false });
     } catch (reason) {

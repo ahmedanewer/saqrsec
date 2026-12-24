@@ -15,10 +15,10 @@ import { Label } from "@/components/ui/saqr-label";
 import { Switch } from "@/components/ui/saqr-switch";
 import { Textarea } from "@/components/ui/saqr-textarea";
 import { intlLocale, t } from "@/i18n";
-import { api } from "@/lib/saqr-api";
 import { POLL, writeQueryData } from "@/lib/query/saqr-client";
 import { queryKeys } from "@/lib/query/saqr-keys";
 import { useReadState } from "@/lib/query/saqr-use-fresh-read";
+import { api } from "@/lib/saqr-api";
 import type { ChatBridge, ChatBridgeStatus } from "@/lib/saqr-types";
 
 import { chatBridgePageReducer, initialChatBridgePageState } from "./_state/saqr-chat-bridge-page.reducer";

@@ -399,7 +399,7 @@ func TestPlannerProgressMigration(t *testing.T) {
 	}
 	d, s, _ := planningFixture(t)
 	ctx := context.Background()
-	migration, err := fs.ReadFile(migrationsFS(), "saqr-0021_planner_progress.sql")
+	migration, err := fs.ReadFile(migrationsFS(), "0021_planner_progress.sql")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -13,8 +13,8 @@ import { api } from "@/lib/saqr-api";
 import { getLocalStorageValue, setLocalStorageValue } from "@/lib/saqr-local-storage.client";
 import { cn } from "@/lib/saqr-utils";
 
-import { SearchDialog } from "./sidebar/saqr-search-dialog";
 import { TargetGatePostureBanner } from "./saqr-target-gate-posture-banner";
+import { SearchDialog } from "./sidebar/saqr-search-dialog";
 
 // Task detail pages stay as-is: they bring their own header/Tabs and padding, so no extra global header or padding is stacked here.
 function isFullBleed(pathname: string) {

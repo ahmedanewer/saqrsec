@@ -104,7 +104,8 @@ test("finding return destinations are local and preserve the task context", () =
 
 test("the user navigation uses logical alignment utilities", () => {
   const navUser = readFileSync(
-    process.env.SAQRSEC_NAV_USER_SOURCE ?? new URL("../app/(main)/_components/sidebar/saqr-nav-user.tsx", import.meta.url),
+    process.env.SAQRSEC_NAV_USER_SOURCE ??
+      new URL("../app/(main)/_components/sidebar/saqr-nav-user.tsx", import.meta.url),
     "utf8",
   );
   const physicalUtilities = navUser.match(/\b(?:ml|mr)-[^\s"']+|\btext-(?:left|right)\b/g) ?? [];

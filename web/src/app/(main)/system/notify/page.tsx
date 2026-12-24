@@ -18,10 +18,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/saqr-t
 import { Textarea } from "@/components/ui/saqr-textarea";
 import { useQueryState } from "@/hooks/saqr-use-query-state";
 import { t } from "@/i18n";
-import { api } from "@/lib/saqr-api";
 import { refreshQueries, writeQueryData } from "@/lib/query/saqr-client";
 import { queryKeys } from "@/lib/query/saqr-keys";
 import { useFreshRead, useReadState } from "@/lib/query/saqr-use-fresh-read";
+import { api } from "@/lib/saqr-api";
 import type { NotificationChannel, NotificationFilter, NotificationMeta } from "@/lib/saqr-types";
 
 import {

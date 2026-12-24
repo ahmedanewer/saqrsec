@@ -1,4 +1,7 @@
-import { initialTaskArchivesPanelState as initial, taskArchivesPanelReducer } from "./saqr-task-archives-panel.reducer.ts";
+import {
+  initialTaskArchivesPanelState as initial,
+  taskArchivesPanelReducer,
+} from "./saqr-task-archives-panel.reducer.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 

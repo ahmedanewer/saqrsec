@@ -22,11 +22,11 @@ and the panel does not act on it.
 
 ## Layout
 
-- `src/jepa_service/saqr-features.py`: validation and featurizer (numpy only).
-- `src/jepa_service/saqr-model.py`: the model (PyTorch).
-- `src/jepa_service/saqr-train.py`: offline trainer.
-- `src/jepa_service/saqr-serve.py`: HTTP service, inference only.
-- `src/jepa_service/saqr-fetch_weights.py`: one-off download of a published
+- `src/jepa_service/features.py`: validation and featurizer (numpy only).
+- `src/jepa_service/model.py`: the model (PyTorch).
+- `src/jepa_service/train.py`: offline trainer.
+- `src/jepa_service/serve.py`: HTTP service, inference only.
+- `src/jepa_service/fetch_weights.py`: one-off download of a published
   checkpoint (standard library only).
 
 The wire contract (version 1) is pinned by the fixtures in
@@ -117,7 +117,7 @@ model id, the two input sizes, the calibration constants and the training
 diagnostics.
 
 Nothing here unpickles: there is no `torch.load`, no `torch.save` and no
-pickle import in the package, and `tests/saqr-test_no_pickle.py` keeps it so. A
+pickle import in the package, and `tests/test_no_pickle.py` keeps it so. A
 file in any other format, a pickle or a PyTorch archive included, is refused
 without being interpreted. The loader also checks the version, the sizes,
 the model id and the calibration constants, refuses tensors that are not
@@ -232,5 +232,5 @@ or, with an interpreter that already has the dependencies:
 PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider
 ```
 
-The tests that need PyTorch (`saqr-test_model.py`, `saqr-test_checkpoint.py`, the two
-training runs of `saqr-test_train.py`) are skipped without it.
+The tests that need PyTorch (`test_model.py`, `test_checkpoint.py`, the two
+training runs of `test_train.py`) are skipped without it.

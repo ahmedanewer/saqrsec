@@ -5,8 +5,6 @@ import * as React from "react";
 
 import { AppSidebar } from "@/app/(main)/_components/sidebar/saqr-app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/saqr-sidebar";
-import { auth } from "@/lib/saqr-auth";
-import { getClientCookie } from "@/lib/saqr-cookie.client";
 import {
   SIDEBAR_COLLAPSIBLE_VALUES,
   SIDEBAR_VARIANT_VALUES,
@@ -14,6 +12,8 @@ import {
   type SidebarVariant,
 } from "@/lib/preferences/layout";
 import { PREFERENCE_DEFAULTS } from "@/lib/preferences/saqr-preferences-config";
+import { auth } from "@/lib/saqr-auth";
+import { getClientCookie } from "@/lib/saqr-cookie.client";
 import { cn } from "@/lib/saqr-utils";
 
 import { MainContent } from "./_components/saqr-main-content";

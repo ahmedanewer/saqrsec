@@ -8,7 +8,14 @@ import { AlertTriangle, ShieldCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/saqr-button";
 import { Checkbox } from "@/components/ui/saqr-checkbox";
-import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/saqr-dialog";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/saqr-dialog";
 import { Input } from "@/components/ui/saqr-input";
 import { Label } from "@/components/ui/saqr-label";
 import { Spinner } from "@/components/ui/saqr-spinner";

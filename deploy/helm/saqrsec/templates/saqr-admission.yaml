@@ -49,7 +49,7 @@ esac; done; echo saqrsec-probe:blocked` }}
       (list "http_proxy" $http) (list "https_proxy" $http) (list "all_proxy" $socks) (list "no_proxy" $noProxy) }}
 {{- $proxyEnv := list "SAQRSEC_TASK_ID" "SAQRSEC_SCOPE_DOMAINS" "SAQRSEC_SCOPE_CIDRS" "SAQRSEC_PROXY_PORT" "SAQRSEC_SOCKS_PORT" "SAQRSEC_EGRESS_LOG_PATH" "SAQRSEC_NEVER_CIDRS" "SAQRSEC_DENY_RULES" }}
 {{- $defaultToleration := "has(t.key) && t.key in ['node.kubernetes.io/not-ready', 'node.kubernetes.io/unreachable'] && has(t.effect) && t.effect == 'NoExecute'" }}
-{{- $taskLabels := "{'saqrsec.managed_by': 'saqrsec-runner', 'saqrsec.task_hash': %s.substring(8, 40), 'saqrsec.component': %s.startsWith('saqrsec-w-') ? 'worker' : 'egress-proxy'}" }}
+{{- $taskLabels := "{'saqrsec.managed_by': 'saqrsec-runner', 'saqrsec.task_hash': %s.substring(10, 42), 'saqrsec.component': %s.startsWith('saqrsec-w-') ? 'worker' : 'egress-proxy'}" }}
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
@@ -207,7 +207,7 @@ spec:
       message: the runner may only touch its own task pods, proxy services and task policies
     # DELETE and UPDATE: the object carries the runner's labels for the task in
     # its name, as owned() in sandbox/saqr-kube.go checks.
-    - expression: "!(request.operation in ['DELETE', 'UPDATE']) || (has(oldObject.metadata.labels) && 'saqrsec.managed_by' in oldObject.metadata.labels && oldObject.metadata.labels['saqrsec.managed_by'] == 'saqrsec-runner' && 'saqrsec.task_hash' in oldObject.metadata.labels && oldObject.metadata.labels['saqrsec.task_hash'] == request.name.substring(8, 40))"
+    - expression: "!(request.operation in ['DELETE', 'UPDATE']) || (has(oldObject.metadata.labels) && 'saqrsec.managed_by' in oldObject.metadata.labels && oldObject.metadata.labels['saqrsec.managed_by'] == 'saqrsec-runner' && 'saqrsec.task_hash' in oldObject.metadata.labels && oldObject.metadata.labels['saqrsec.task_hash'] == request.name.substring(10, 42))"
       message: the runner deletes or replaces only objects labelled as its own for that task
     - expression: {{ printf "!(request.operation in ['CREATE', 'UPDATE']) || request.resource.resource == 'pods' || (has(object.metadata.labels) && object.metadata.labels == %s && has(object.metadata.annotations) && object.metadata.annotations.all(k, k == 'saqrsec.task') && !has(object.metadata.ownerReferences) && !has(object.metadata.finalizers))" (printf $taskLabels "request.name" "request.name") | quote }}
       message: proxy services and task policies carry exactly the labels of their task, the saqrsec.task annotation, and no owner references or finalizers
@@ -261,9 +261,9 @@ spec:
     - name: isWorker
       expression: "object.metadata.name.startsWith('saqrsec-w-')"
     - name: workerSel
-      expression: "{'saqrsec.managed_by': 'saqrsec-runner', 'saqrsec.task_hash': object.metadata.name.substring(8, 40), 'saqrsec.component': 'worker'}"
+      expression: "{'saqrsec.managed_by': 'saqrsec-runner', 'saqrsec.task_hash': object.metadata.name.substring(10, 42), 'saqrsec.component': 'worker'}"
     - name: proxySel
-      expression: "{'saqrsec.managed_by': 'saqrsec-runner', 'saqrsec.task_hash': object.metadata.name.substring(8, 40), 'saqrsec.component': 'egress-proxy'}"
+      expression: "{'saqrsec.managed_by': 'saqrsec-runner', 'saqrsec.task_hash': object.metadata.name.substring(10, 42), 'saqrsec.component': 'egress-proxy'}"
     - name: proxyPorts
       expression: "[3128, 1080]"
     - name: dns

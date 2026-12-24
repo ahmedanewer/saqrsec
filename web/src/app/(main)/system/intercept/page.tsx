@@ -15,18 +15,25 @@ import { Input } from "@/components/ui/saqr-input";
 import { Label } from "@/components/ui/saqr-label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/saqr-select";
 import { Separator } from "@/components/ui/saqr-separator";
-import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/saqr-sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/saqr-sheet";
 import { Switch } from "@/components/ui/saqr-switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/saqr-table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/saqr-tabs";
 import { Textarea } from "@/components/ui/saqr-textarea";
 import { useQueryState } from "@/hooks/saqr-use-query-state";
 import { intlLocale, t } from "@/i18n";
-import { api } from "@/lib/saqr-api";
-import { formatTokens } from "@/lib/saqr-format";
 import { refreshQueries, writeQueryData } from "@/lib/query/saqr-client";
 import { queryKeys } from "@/lib/query/saqr-keys";
 import { useFreshRead, useReadState } from "@/lib/query/saqr-use-fresh-read";
+import { api } from "@/lib/saqr-api";
+import { formatTokens } from "@/lib/saqr-format";
 import type { InterceptAction, InterceptRule, JudgeConfig, JudgeDayUsage, Tool } from "@/lib/saqr-types";
 
 import { initialInterceptPageState, interceptPageReducer, type RuleForm } from "./_state/saqr-intercept-page.reducer";

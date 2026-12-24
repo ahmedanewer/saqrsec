@@ -7,7 +7,7 @@ SAQRSEC supports opt-in, **operator-only** HTTP tampering hooks written in a con
 - **Kill switch (`SAQRSEC_TAMPER_HOOKS_ENABLED=1`, off by default)**: when unset or false, **zero hooks are loaded** onto the capture proxy and the proxy follows the unchanged baseline path.
 - **Operator-only**: hooks are global admin configuration managed only via `/api/traffic/hooks*` and are **never exposed as an agent tool**.
 - **Created disabled**: every hook is created with `enabled: false` and must be explicitly enabled via toggle or update.
-- **Sealed at rest**: `source` and `matchers` on both `traffic_tamper_hooks` and `traffic_tamper_hook_versions` (migration `saqr-0011_traffic_tamper_hooks.sql`) are encrypted at rest with `db/saqr-secrets.go` (AES-256-GCM) because a hook may contain hardcoded signing keys or tokens.
+- **Sealed at rest**: `source` and `matchers` on both `traffic_tamper_hooks` and `traffic_tamper_hook_versions` (migration `0011_traffic_tamper_hooks.sql`) are encrypted at rest with `db/saqr-secrets.go` (AES-256-GCM) because a hook may contain hardcoded signing keys or tokens.
 
 ## Execution Order, Failure Mode & Limits
 

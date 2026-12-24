@@ -22,11 +22,11 @@ import { Label } from "@/components/ui/saqr-label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/saqr-select";
 import { Switch } from "@/components/ui/saqr-switch";
 import { t } from "@/i18n";
-import { api } from "@/lib/saqr-api";
-import { CHAT_SEND_MODE_OPTIONS, type ChatSendMode, setChatSendMode, useChatSendMode } from "@/lib/saqr-chat-send-mode";
 import { writeQueryData } from "@/lib/query/saqr-client";
 import { queryKeys } from "@/lib/query/saqr-keys";
 import { useReadState } from "@/lib/query/saqr-use-fresh-read";
+import { api } from "@/lib/saqr-api";
+import { CHAT_SEND_MODE_OPTIONS, type ChatSendMode, setChatSendMode, useChatSendMode } from "@/lib/saqr-chat-send-mode";
 import type { Settings } from "@/lib/saqr-types";
 
 import { initialSystemSettingsPageState, systemSettingsPageReducer } from "./_state/saqr-system-settings-page.reducer";

@@ -50,16 +50,16 @@ func TestExecInSandboxCarriesCaptureCA(t *testing.T) {
 	if _, err := ExecInSandbox(ctx, []string{"true"}, "", 1000, nil); err != nil {
 		t.Fatal(err)
 	}
-	if len(saqr-runner.got) != 3 {
-		t.Fatalf("%d exec requests", len(saqr-runner.got))
+	if len(runner.got) != 3 {
+		t.Fatalf("%d exec requests", len(runner.got))
 	}
-	if c := saqr - runner.got[0].Capture; c == nil || c.CACertPEM != pem || c.Token != "capture-token" {
+	if c := runner.got[0].Capture; c == nil || c.CACertPEM != pem || c.Token != "capture-token" {
 		t.Fatalf("capture on: Capture = %+v, want the CA and the token", c)
 	}
-	if c := saqr - runner.got[1].Capture; c != nil {
+	if c := runner.got[1].Capture; c != nil {
 		t.Fatalf("capture off: Capture = %+v, want none", c)
 	}
-	if c := saqr - runner.got[2].Capture; c != nil {
+	if c := runner.got[2].Capture; c != nil {
 		t.Fatalf("no capture token: Capture = %+v, want none", c)
 	}
 }

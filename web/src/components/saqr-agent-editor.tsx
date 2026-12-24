@@ -11,7 +11,10 @@ import {
   agentEditorReducer,
   createAgentEditorState,
 } from "@/components/_state/saqr-agent-editor.reducer";
-import { agentTriggersTabReducer, initialAgentTriggersTabState } from "@/components/_state/saqr-agent-triggers-tab.reducer";
+import {
+  agentTriggersTabReducer,
+  initialAgentTriggersTabState,
+} from "@/components/_state/saqr-agent-triggers-tab.reducer";
 import { Markdown } from "@/components/saqr-markdown";
 import { ReadErrorNotice } from "@/components/saqr-read-error-notice";
 import { Badge } from "@/components/ui/saqr-badge";
@@ -34,11 +37,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/saqr-t
 import { Textarea } from "@/components/ui/saqr-textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/saqr-tooltip";
 import { intlLocale, t } from "@/i18n";
-import { ApiError, api } from "@/lib/saqr-api";
 import { refreshQueries, writeQueryData } from "@/lib/query/saqr-client";
 import { queryKeys } from "@/lib/query/saqr-keys";
 import { useFreshRead, useReadState } from "@/lib/query/saqr-use-fresh-read";
 import { usePendingVariables } from "@/lib/query/saqr-use-pending";
+import { ApiError, api } from "@/lib/saqr-api";
 import type { Agent, AgentDetail, AgentTrigger, Tool } from "@/lib/saqr-types";
 import { cn } from "@/lib/saqr-utils";
 

@@ -5,8 +5,8 @@ import * as React from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { t } from "@/i18n";
-import { api } from "@/lib/saqr-api";
 import { queryKeys } from "@/lib/query/saqr-keys";
+import { api } from "@/lib/saqr-api";
 import type { LLMPolicyInput } from "@/lib/saqr-types";
 
 const PLATFORMS: Record<string, string> = {

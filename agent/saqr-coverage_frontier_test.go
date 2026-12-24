@@ -59,7 +59,7 @@ func TestCoverageModeGatesGoalMetAndProveGoal(t *testing.T) {
 	}
 
 	// 2. goal_met must refuse while frontier cells remain uncovered.
-	gm := callGuardTool(t, saqr-tools.goalMet(), `{"reason":"done"}`)
+	gm := callGuardTool(t, tools.goalMet(), `{"reason":"done"}`)
 	if !gm.IsError || tools.GoalMet {
 		t.Fatalf("goal_met must refuse while coverage frontier is open: isErr=%v goalMet=%v out=%s", gm.IsError, tools.GoalMet, gm.Flatten())
 	}
@@ -72,7 +72,7 @@ func TestCoverageModeGatesGoalMetAndProveGoal(t *testing.T) {
 	tools.frontierSummaryFn = func(int64) (*db.CoverageFrontierReport, error) {
 		return closedFrontier, nil
 	}
-	gmOK := callGuardTool(t, saqr-tools.goalMet(), `{"reason":"all frontier cells covered or waived"}`)
+	gmOK := callGuardTool(t, tools.goalMet(), `{"reason":"all frontier cells covered or waived"}`)
 	if gmOK.IsError || !tools.GoalMet {
 		t.Fatalf("expected goal_met to succeed once frontier open_count=0: isErr=%v goalMet=%v out=%s", gmOK.IsError, tools.GoalMet, gmOK.Flatten())
 	}
@@ -89,7 +89,7 @@ func TestCoverageFrontierCapBlocksGoalMet(t *testing.T) {
 			CandidatesOmitted: true,
 		}, nil
 	}
-	gm := callGuardTool(t, saqr-tools.goalMet(), `{"reason":"done"}`)
+	gm := callGuardTool(t, tools.goalMet(), `{"reason":"done"}`)
 	if !gm.IsError || tools.GoalMet || !strings.Contains(gm.Flatten(), "candidate enumeration") {
 		t.Fatalf("goal_met must refuse omitted candidates even with 0 open cells: isErr=%v goalMet=%v out=%s", gm.IsError, tools.GoalMet, gm.Flatten())
 	}
@@ -101,7 +101,7 @@ func TestCoverageFrontierCapBlocksGoalMet(t *testing.T) {
 			Capped:     true,
 		}, nil
 	}
-	gm = callGuardTool(t, saqr-tools.goalMet(), `{"reason":"all cells covered"}`)
+	gm = callGuardTool(t, tools.goalMet(), `{"reason":"all cells covered"}`)
 	if gm.IsError || !tools.GoalMet {
 		t.Fatalf("an exhaustive 2000-cell frontier must be completable: isErr=%v goalMet=%v out=%s", gm.IsError, tools.GoalMet, gm.Flatten())
 	}
@@ -115,7 +115,7 @@ func TestGoalModeUnchangedWithFrontierHook(t *testing.T) {
 			{Surface: "/x", RiskArea: "sqli", State: db.FrontierStateUntested},
 		}, 5), nil
 	}
-	gm := callGuardTool(t, saqr-tools.goalMet(), `{"reason":"goal mode completion"}`)
+	gm := callGuardTool(t, tools.goalMet(), `{"reason":"goal mode completion"}`)
 	if gm.IsError || !tools.GoalMet {
 		t.Fatalf("goal mode must not be blocked by frontier cells: isErr=%v out=%s", gm.IsError, gm.Flatten())
 	}

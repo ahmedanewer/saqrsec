@@ -78,7 +78,7 @@ func TestTargetGateBackfillMigration0022(t *testing.T) {
 	if _, err := d.Exec(`UPDATE tasks SET status='done' WHERE id=$1`, tDone.ID); err != nil {
 		t.Fatalf("mark done: %v", err)
 	}
-	// Remove migration 0022 marker so Open(dsn) re-runs saqr-0022_target_gate_backfill.sql.
+	// Remove migration 0022 marker so Open(dsn) re-runs 0022_target_gate_backfill.sql.
 	if _, err := d.Exec(`DELETE FROM schema_migrations WHERE version >= 22`); err != nil {
 		t.Fatalf("delete migration 22 marker: %v", err)
 	}

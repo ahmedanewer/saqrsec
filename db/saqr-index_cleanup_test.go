@@ -9,7 +9,7 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 )
 
-const indexCleanupMigration = "saqr-0049_drop_unused_indexes.sql"
+const indexCleanupMigration = "0049_drop_unused_indexes.sql"
 
 func TestUnusedIndexesRemoved(t *testing.T) {
 	dsn := scratchDSN(t, "index_cleanup")

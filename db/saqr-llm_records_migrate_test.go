@@ -6,7 +6,7 @@ import (
 )
 
 // The raw-body columns were added after release, so existing installs only get
-// them through the ALTERs in saqr-0001_llm_records.sql. This runs the real migration against the dev
+// them through the ALTERs in 0001_llm_records.sql. This runs the real migration against the dev
 // PG on a table stripped back to its pre-upgrade shape, inside a transaction
 // that is always rolled back — PG does transactional DDL, so nothing persists.
 func TestLLMRecordsMigrateAddsRawColumnsToOldTable(t *testing.T) {

@@ -30,7 +30,11 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { ApprovalExecutionFocus, useApprovalFocus, useApprovalHistory } from "@/components/saqr-approval-execution-focus";
+import {
+  ApprovalExecutionFocus,
+  useApprovalFocus,
+  useApprovalHistory,
+} from "@/components/saqr-approval-execution-focus";
 import { MentionTextarea } from "@/components/saqr-mention-textarea";
 import { ScrollToBottomButton, useStickyBottomScroll } from "@/components/saqr-scroll-to-bottom-button";
 import { SideQuestionButton, SideQuestionWorkspace } from "@/components/saqr-side-question-workspace";
@@ -56,10 +60,10 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { useQueryState } from "@/hooks/saqr-use-query-state";
 import { useSideQuestions } from "@/hooks/saqr-use-side-questions";
 import { intlLocale, t } from "@/i18n";
+import { MOCK } from "@/lib/mock/saqr-enabled";
 import { api, openSSE } from "@/lib/saqr-api";
 import { shouldSubmitOnKey, useChatSendMode } from "@/lib/saqr-chat-send-mode";
 import { formatBytes, formatDurationMs, formatTokens } from "@/lib/saqr-format";
-import { MOCK } from "@/lib/mock/saqr-enabled";
 import { updateQuery } from "@/lib/saqr-navigation";
 import { setVisibleInterval } from "@/lib/saqr-polling";
 import { isBtwCommand } from "@/lib/saqr-side-questions";

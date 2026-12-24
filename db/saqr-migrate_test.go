@@ -292,7 +292,7 @@ func TestPathScopeReviewMigrationReplay(t *testing.T) {
 	// Backfill a legacy request, then replay with current rows that have no note.
 	exec("ALTER TABLE task_path_scope DROP COLUMN request_reason, DROP COLUMN reviewed_at")
 	exec("INSERT INTO task_path_scope(task_id, path, access, reason) VALUES ($1, '/srv/legacy', 'read', 'legacy note')", task.ID)
-	for _, name := range []string{"saqr-0046_task_path_request_reason.sql", "saqr-0047_task_path_scope_decision.sql"} {
+	for _, name := range []string{"0046_task_path_request_reason.sql", "0047_task_path_scope_decision.sql"} {
 		migration, err := fs.ReadFile(migrationsFS(), name)
 		if err != nil {
 			t.Fatal(err)
@@ -488,7 +488,7 @@ func TestLessonWithdrawnMigrationKeepsExistingEvidence(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Open: %v", err)
 	}
-	const migrationName = "saqr-0012_lesson_withdrawn.sql"
+	const migrationName = "0012_lesson_withdrawn.sql"
 	migrationSQL, err := fs.ReadFile(migrationsFS(), migrationName)
 	if err != nil {
 		t.Fatal(err)
@@ -610,7 +610,7 @@ func TestMigrate0040ConversationTurbo(t *testing.T) {
 	}
 
 	// Run the numbered migration runner directly (WITHOUT saqr-schema.sql replay)
-	// so this test verifies saqr-0040_conversation_turbo.sql itself applies the DDL.
+	// so this test verifies 0040_conversation_turbo.sql itself applies the DDL.
 	ctx := context.Background()
 	conn, err := d.DB.Conn(ctx)
 	if err != nil {
@@ -635,13 +635,13 @@ func TestMigrate0040ConversationTurbo(t *testing.T) {
 	before := readApplied(t, d)
 	has40 := false
 	for _, m := range before {
-		if m.version == 40 && m.name == "saqr-0040_conversation_turbo.sql" {
+		if m.version == 40 && m.name == "0040_conversation_turbo.sql" {
 			has40 = true
 			break
 		}
 	}
 	if !has40 {
-		t.Fatalf("applied migrations missing saqr-0040_conversation_turbo.sql: %+v", before)
+		t.Fatalf("applied migrations missing 0040_conversation_turbo.sql: %+v", before)
 	}
 	var constraintOIDBefore uint32
 	if err := d.QueryRow(`SELECT oid FROM pg_constraint WHERE conrelid='task_scope'::regclass AND conname='task_scope_source_check'`).Scan(&constraintOIDBefore); err != nil {

@@ -36,10 +36,10 @@ import { Label } from "@/components/ui/saqr-label";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/saqr-sheet";
 import { Textarea } from "@/components/ui/saqr-textarea";
 import { t } from "@/i18n";
-import { api } from "@/lib/saqr-api";
 import { refreshQueries } from "@/lib/query/saqr-client";
 import { queryKeys } from "@/lib/query/saqr-keys";
 import { useReadState } from "@/lib/query/saqr-use-fresh-read";
+import { api } from "@/lib/saqr-api";
 import type { Agent } from "@/lib/saqr-types";
 
 import { createAgentDialogReducer, initialCreateAgentDialogState } from "./_state/saqr-create-agent-dialog.reducer";

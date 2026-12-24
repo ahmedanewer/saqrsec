@@ -27,7 +27,14 @@ import { Button } from "@/components/ui/saqr-button";
 import { Card, CardContent, CardFooter } from "@/components/ui/saqr-card";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/saqr-hover-card";
 import { Input } from "@/components/ui/saqr-input";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/saqr-select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/saqr-select";
 import { Skeleton } from "@/components/ui/saqr-skeleton";
 import { intlLocale, t } from "@/i18n";
 import { api } from "@/lib/saqr-api";
