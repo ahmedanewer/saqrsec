@@ -886,7 +886,7 @@ export default function SkillsPage() {
               className="w-full"
               disabled={upload.isPending}
               onClick={() => uploadRef.current?.click()}
-              title={t("Upload a .zip archive containing saqr-SKILL.md")}
+              title={t("Upload a .zip archive containing SKILL.md")}
             >
               <UploadIcon className="size-3.5" />
               {upload.isPending ? t("Uploading…") : t("Upload archive")}

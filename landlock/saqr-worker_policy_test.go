@@ -77,7 +77,7 @@ func TestWorkerPolicyInheritedRights(t *testing.T) {
 		{path: "/dev/shm", want: Read},
 		{path: "/dev/pts/0", want: Read | Write},
 		// A path under the skills directory is readable and executable.
-		{path: "/app/skills/patch-diff/saqr-SKILL.md", want: Read | Execute},
+		{path: "/app/skills/patch-diff/SKILL.md", want: Read | Execute},
 		// /app itself and /data are not granted anything.
 		{path: "/app/keys/jwt.key", want: 0},
 		{path: "/data/apps", want: 0},

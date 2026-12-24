@@ -1393,7 +1393,7 @@ func (s *Server) fsCreateSkill(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 500, safeFSErr(err))
 		return
 	}
-	// Build a spec-compliant saqr-SKILL.md (agentskills.io format):
+	// Build a spec-compliant SKILL.md (agentskills.io format):
 	//   YAML frontmatter: name (required), description (required),
 	//                     license, compatibility (optional)
 	//   Markdown body:    step-by-step instructions
@@ -1420,7 +1420,7 @@ func (s *Server) fsCreateSkill(w http.ResponseWriter, r *http.Request) {
 		sb.WriteString("<!-- Describe step-by-step instructions in Markdown. -->\n\n")
 		sb.WriteString("1. \n2. \n3. \n")
 	}
-	if err := os.WriteFile(filepath.Join(skillPath, "saqr-SKILL.md"), []byte(sb.String()), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(skillPath, "SKILL.md"), []byte(sb.String()), 0o644); err != nil {
 		_ = os.RemoveAll(skillPath)
 		writeErr(w, 500, safeFSErr(err))
 		return
@@ -1430,13 +1430,13 @@ func (s *Server) fsCreateSkill(w http.ResponseWriter, r *http.Request) {
 	// a skill whose fields were all empty and whose name came from the directory.
 	if err := verifySkillFile(skillPath, body.Name, cleanStrs(body.MCPs)); err != nil {
 		_ = os.RemoveAll(skillPath)
-		writeErr(w, 400, "generated saqr-SKILL.md does not round-trip through the skill parser: "+err.Error())
+		writeErr(w, 400, "generated SKILL.md does not round-trip through the skill parser: "+err.Error())
 		return
 	}
 	writeJSON(w, 201, map[string]any{"name": body.Name})
 }
 
-// fsUpdateSkillMeta rewrites the saqr-SKILL.md frontmatter fields that are safe to
+// fsUpdateSkillMeta rewrites the SKILL.md frontmatter fields that are safe to
 // change without touching the instruction body: mcps, license, compatibility,
 // description. Only fields present in the request body are updated; omitted
 // fields are left as-is, byte for byte.
@@ -1456,7 +1456,7 @@ func (s *Server) fsUpdateSkillMeta(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 400, err.Error())
 		return
 	}
-	skillExists, cp, err := resolveSkillFile(s.skillDir, name, "saqr-SKILL.md")
+	skillExists, cp, err := resolveSkillFile(s.skillDir, name, "SKILL.md")
 	if err != nil {
 		writeErr(w, 400, "invalid path")
 		return
@@ -1516,7 +1516,7 @@ func yamlNameList(names []string) string {
 	return "[" + strings.Join(quoted, ", ") + "]"
 }
 
-// verifySkillFile re-loads a written saqr-SKILL.md with the real skill parser and
+// verifySkillFile re-loads a written SKILL.md with the real skill parser and
 // asserts the name and the mcps list survived the round trip.
 func verifySkillFile(skillPath, wantName string, wantMCPs []string) error {
 	reg, err := loadSkillsConfined(skillPath)
@@ -1550,7 +1550,7 @@ func warnBrokenSkills(dir string) {
 		if s.Dir == "" || s.Name == filepath.Base(s.Dir) {
 			continue
 		}
-		slog.Warn("[skill] frontmatter did not parse (loaded under directory name; fix YAML in saqr-SKILL.md)", "skill", s.Name, "path", filepath.Join(s.Dir, "saqr-SKILL.md"))
+		slog.Warn("[skill] frontmatter did not parse (loaded under directory name; fix YAML in SKILL.md)", "skill", s.Name, "path", filepath.Join(s.Dir, "SKILL.md"))
 	}
 }
 
@@ -1580,14 +1580,14 @@ func frontmatterKeys(lines []string) (keys map[int]string, indent string) {
 	return keys, ""
 }
 
-// rewriteSkillFrontmatter replaces the saqr-SKILL.md frontmatter fields given as
+// rewriteSkillFrontmatter replaces the SKILL.md frontmatter fields given as
 // non-nil pointers. Every other line, including the instruction body after the
 // closing ---, is preserved verbatim. Returns an error if the file has no
 // recognisable frontmatter, or has valid YAML that a line edit would damage.
 func rewriteSkillFrontmatter(content []byte, mcps *[]string, description, license, compatibility *string) ([]byte, error) {
 	lines := strings.Split(string(content), "\n")
 	if len(lines) < 2 || strings.TrimSpace(lines[0]) != "---" {
-		return nil, fmt.Errorf("saqr-SKILL.md has no YAML frontmatter")
+		return nil, fmt.Errorf("SKILL.md has no YAML frontmatter")
 	}
 	// Close where the skill loader does: an indented --- is block scalar content.
 	fmEnd := -1
@@ -1598,7 +1598,7 @@ func rewriteSkillFrontmatter(content []byte, mcps *[]string, description, licens
 		}
 	}
 	if fmEnd < 0 {
-		return nil, fmt.Errorf("saqr-SKILL.md frontmatter is not closed")
+		return nil, fmt.Errorf("SKILL.md frontmatter is not closed")
 	}
 	// Group the lines into entries: the line of a top-level key plus everything
 	// up to the next one (block scalars, nested maps and lists, comments).
@@ -1695,7 +1695,7 @@ func rewriteSkillFrontmatter(content []byte, mcps *[]string, description, licens
 		got := map[any]any{}
 		// Compared as text, where a NaN equals itself.
 		if err := yaml.Unmarshal([]byte(strings.Join(out[1:], "\n")), &got); err != nil || fmt.Sprintf("%#v", got) != fmt.Sprintf("%#v", want) {
-			return nil, fmt.Errorf("saqr-SKILL.md frontmatter has a layout that cannot be edited here; edit the file directly")
+			return nil, fmt.Errorf("SKILL.md frontmatter has a layout that cannot be edited here; edit the file directly")
 		}
 	}
 	out = append(out, lines[fmEnd:]...)
@@ -1710,7 +1710,7 @@ const (
 	maxSkillEntries    = 4000      // max files in the archive
 )
 
-// skillNameFromFrontmatter extracts the `name:` value from a saqr-SKILL.md's YAML
+// skillNameFromFrontmatter extracts the `name:` value from a SKILL.md's YAML
 // frontmatter (the block between the first two `---` lines). "" if absent.
 func skillNameFromFrontmatter(md []byte) string {
 	lines := strings.Split(string(md), "\n")
@@ -1733,7 +1733,7 @@ func skillNameFromFrontmatter(md []byte) string {
 }
 
 // fsUploadSkill installs a skill from an uploaded .zip. The archive must contain a
-// saqr-SKILL.md (at the root or under a single top-level dir); the skill name is taken
+// SKILL.md (at the root or under a single top-level dir); the skill name is taken
 // from that file's `name:` frontmatter (falling back to the top dir / zip name).
 // Zip-slip is defeated by validating every entry path with skillRelPath, and a set
 // of size/count caps guard against zip bombs. POST ?overwrite=true replaces an
@@ -1763,11 +1763,11 @@ func (s *Server) fsUploadSkill(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// locate the shallowest saqr-SKILL.md → its directory is the skill root inside the zip.
+	// locate the shallowest SKILL.md → its directory is the skill root inside the zip.
 	var skillMD *skillZipEntry
 	for i := range entriesAll {
 		e := &entriesAll[i]
-		if path.Base(e.name) != "saqr-SKILL.md" {
+		if path.Base(e.name) != "SKILL.md" {
 			continue
 		}
 		if skillMD == nil || strings.Count(e.name, "/") < strings.Count(skillMD.name, "/") {
@@ -1775,19 +1775,19 @@ func (s *Server) fsUploadSkill(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if skillMD == nil {
-		writeErr(w, 400, "saqr-SKILL.md not found in the archive")
+		writeErr(w, 400, "SKILL.md not found in the archive")
 		return
 	}
-	root := path.Dir(skillMD.name) // "." when saqr-SKILL.md is at the zip root
+	root := path.Dir(skillMD.name) // "." when SKILL.md is at the zip root
 	prefix := ""
 	if root != "." {
 		prefix = root + "/"
 	}
 
-	// derive + validate the skill name from the saqr-SKILL.md frontmatter.
+	// derive + validate the skill name from the SKILL.md frontmatter.
 	md, err := readZipEntry(skillMD.f)
 	if err != nil {
-		writeErr(w, 400, "failed to read saqr-SKILL.md: "+err.Error())
+		writeErr(w, 400, "failed to read SKILL.md: "+err.Error())
 		return
 	}
 	name := skillNameFromFrontmatter(md)
@@ -1799,7 +1799,7 @@ func (s *Server) fsUploadSkill(w http.ResponseWriter, r *http.Request) {
 		name = strings.TrimSuffix(base, path.Ext(base))
 	}
 	if !validSkillName(name) {
-		writeErr(w, 400, "invalid skill name (taken from the name field of saqr-SKILL.md): "+name+
+		writeErr(w, 400, "invalid skill name (taken from the name field of SKILL.md): "+name+
 			"(max 64 chars, starts with a letter, only lowercase letters/digits/hyphens or non-ASCII letters such as Chinese, no spaces, dots, or path separators)")
 		return
 	}
@@ -1880,8 +1880,8 @@ func (s *Server) fsUploadSkill(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	if _, err := os.Stat(filepath.Join(tmp, "saqr-SKILL.md")); err != nil {
-		writeErr(w, 400, "saqr-SKILL.md missing after extraction")
+	if _, err := os.Stat(filepath.Join(tmp, "SKILL.md")); err != nil {
+		writeErr(w, 400, "SKILL.md missing after extraction")
 		return
 	}
 

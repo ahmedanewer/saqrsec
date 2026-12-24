@@ -28,7 +28,7 @@ path). Change the timeout or action in the console or in `saqr-intercept-rules.s
   downgraded to an approval.
 - **Tripwire, not a boundary.** The regexes match the raw `tool_input` JSON on a
   best effort. They have bypasses and false positives — listed in
-  `skills/third-party-code-review/saqr-SKILL.md`. The real control is the human
+  `skills/third-party-code-review/SKILL.md`. The real control is the human
   decision on what they catch; the skill is what makes the agent behave when they
   do not.
 - **One enforced rule.** Reading `/app/keys/*`, `/proc/<pid>/environ`, or the DSN

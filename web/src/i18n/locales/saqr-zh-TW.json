@@ -2570,7 +2570,7 @@
   "Update failed: {error}": "更新失敗：{error}",
   "Updating…": "正在更新…",
   "Upload": "上傳",
-  "Upload a .zip archive containing saqr-SKILL.md": "上傳包含 saqr-SKILL.md 的 .zip 壓縮包",
+  "Upload a .zip archive containing SKILL.md": "上傳包含 SKILL.md 的 .zip 壓縮包",
   "Upload archive": "上傳壓縮包",
   "Upload failed ({status})": "上傳失敗（{status}）",
   "Upload failed: {error}": "上傳失敗：{error}",

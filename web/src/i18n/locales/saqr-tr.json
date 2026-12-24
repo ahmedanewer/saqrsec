@@ -2570,7 +2570,7 @@
   "Update failed: {error}": "Güncelleme başarısız: {error}",
   "Updating…": "Güncelleniyor…",
   "Upload": "Yükle",
-  "Upload a .zip archive containing saqr-SKILL.md": "saqr-SKILL.md içeren bir .zip arşivi yükleyin",
+  "Upload a .zip archive containing SKILL.md": "SKILL.md içeren bir .zip arşivi yükleyin",
   "Upload archive": "Arşiv yükle",
   "Upload failed ({status})": "Yükleme başarısız ({status})",
   "Upload failed: {error}": "Karşıya yükleme başarısız: {error}",

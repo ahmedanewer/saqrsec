@@ -63,7 +63,7 @@ The attack-surface score is a review prior, not a verdict: it orders what to rea
 4. Start with `ghidra_attack_surface` (`band: critical`, then `high`) and `ghidra_strings`, decompile the candidates, then widen.
 5. Record what is learned as facts, citing the job id and address.
 
-The full playbook is `skills/ghidra/saqr-SKILL.md`.
+The full playbook is `skills/ghidra/SKILL.md`.
 
 ## Resource use
 

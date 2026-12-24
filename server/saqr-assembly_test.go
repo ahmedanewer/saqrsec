@@ -36,7 +36,7 @@ func TestAssembleVisibleSkill(t *testing.T) {
 	}
 	defer pg.Close()
 
-	// Filesystem skill fixture: <skillDir>/t-assemble/saqr-SKILL.md. The directory name
+	// Filesystem skill fixture: <skillDir>/t-assemble/SKILL.md. The directory name
 	// (t-assemble) is the visibility key matched against AgentSkillNames.
 	skillDir := t.TempDir()
 	const skillName = "t-assemble"
@@ -44,7 +44,7 @@ func TestAssembleVisibleSkill(t *testing.T) {
 		t.Fatal(err)
 	}
 	md := "---\nname: t-assemble\ndescription: do the thing\n---\ndo the thing"
-	if err := os.WriteFile(filepath.Join(skillDir, skillName, "saqr-SKILL.md"), []byte(md), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(skillDir, skillName, "SKILL.md"), []byte(md), 0o644); err != nil {
 		t.Fatal(err)
 	}
 

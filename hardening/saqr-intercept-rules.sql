@@ -10,7 +10,7 @@
 -- first, instead of being downgraded to an approval.
 --
 -- These regexes are a best-effort tripwire on the raw tool_input JSON, NOT a
--- security boundary. See skills/third-party-code-review/saqr-SKILL.md for the known
+-- security boundary. See skills/third-party-code-review/SKILL.md for the known
 -- bypasses and false positives, and hardening/rulecheck for the tests.
 BEGIN;
 

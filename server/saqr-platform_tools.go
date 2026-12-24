@@ -200,7 +200,7 @@ func (s *Server) toolDeleteAssetsByHost() actool.CoreTool {
 
 func (s *Server) toolCreateSkill() actool.CoreTool {
 	return wrTool("create_skill",
-		"Create a new skill (writes saqr-SKILL.md, agentskills.io spec). name is lowercase letters/digits/hyphens.",
+		"Create a new skill (writes SKILL.md, agentskills.io spec). name is lowercase letters/digits/hyphens.",
 		objSchema(map[string]any{
 			"name":         strParam("skill name (starts with a lowercase letter; letters/digits/hyphens)"),
 			"description":  strParam("skill description (required; what it does / when to use it)"),
@@ -236,7 +236,7 @@ func (s *Server) toolCreateSkill() actool.CoreTool {
 			} else {
 				fmt.Fprintf(&b, "## %s\n\n1. \n2. \n3. \n", a.Name)
 			}
-			if err := os.WriteFile(filepath.Join(path, "saqr-SKILL.md"), []byte(b.String()), 0o644); err != nil {
+			if err := os.WriteFile(filepath.Join(path, "SKILL.md"), []byte(b.String()), 0o644); err != nil {
 				_ = os.RemoveAll(path)
 				return actool.Errorf(safeFSErr(err)), nil
 			}
@@ -246,10 +246,10 @@ func (s *Server) toolCreateSkill() actool.CoreTool {
 
 func (s *Server) toolUpdateSkillFile() actool.CoreTool {
 	return wrTool("update_skill_file",
-		"Write/overwrite one file inside a skill (saqr-SKILL.md by default). Used to modify skill content or add scripts/references.",
+		"Write/overwrite one file inside a skill (SKILL.md by default). Used to modify skill content or add scripts/references.",
 		objSchema(map[string]any{
 			"name":    strParam("skill name"),
-			"file":    strParam("relative path (optional, saqr-SKILL.md by default, e.g. scripts/run.py)"),
+			"file":    strParam("relative path (optional, SKILL.md by default, e.g. scripts/run.py)"),
 			"content": strParam("full file content"),
 		}, "name", "content"),
 		func(_ context.Context, in json.RawMessage) (actool.Result, error) {
@@ -260,7 +260,7 @@ func (s *Server) toolUpdateSkillFile() actool.CoreTool {
 			}
 			rel := strings.TrimSpace(a.File)
 			if rel == "" {
-				rel = "saqr-SKILL.md"
+				rel = "SKILL.md"
 			}
 			clean, msg := skillRelPath(rel)
 			if msg != "" {

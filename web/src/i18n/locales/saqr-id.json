@@ -2570,7 +2570,7 @@
   "Update failed: {error}": "Pembaruan gagal: {error}",
   "Updating…": "Memperbarui…",
   "Upload": "Unggah",
-  "Upload a .zip archive containing saqr-SKILL.md": "Unggah arsip .zip yang berisi saqr-SKILL.md",
+  "Upload a .zip archive containing SKILL.md": "Unggah arsip .zip yang berisi SKILL.md",
   "Upload archive": "Unggah arsip",
   "Upload failed ({status})": "Unggah gagal ({status})",
   "Upload failed: {error}": "Unggah gagal: {error}",

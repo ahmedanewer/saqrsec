@@ -15,7 +15,7 @@ func TestSkillTools(t *testing.T) {
 	dir := t.TempDir()
 	s := &Server{skillDir: dir}
 
-	// create_skill writes a spec-compliant saqr-SKILL.md.
+	// create_skill writes a spec-compliant SKILL.md.
 	in, _ := json.Marshal(map[string]any{
 		"name": "my-skill", "description": "does X", "instructions": "## do\n1. a",
 	})
@@ -23,12 +23,12 @@ func TestSkillTools(t *testing.T) {
 	if err != nil || res.IsError {
 		t.Fatalf("create_skill: err=%v result=%+v", err, res)
 	}
-	md, err := os.ReadFile(filepath.Join(dir, "my-skill", "saqr-SKILL.md"))
+	md, err := os.ReadFile(filepath.Join(dir, "my-skill", "SKILL.md"))
 	if err != nil {
-		t.Fatalf("saqr-SKILL.md not written: %v", err)
+		t.Fatalf("SKILL.md not written: %v", err)
 	}
 	if !strings.Contains(string(md), "name: my-skill") || !strings.Contains(string(md), "description: does X") || !strings.Contains(string(md), "1. a") {
-		t.Fatalf("saqr-SKILL.md content:\n%s", md)
+		t.Fatalf("SKILL.md content:\n%s", md)
 	}
 
 	// creating the same skill again fails.

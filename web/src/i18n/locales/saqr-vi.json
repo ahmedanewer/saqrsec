@@ -2570,7 +2570,7 @@
   "Update failed: {error}": "Cập nhật thất bại: {error}",
   "Updating…": "Đang cập nhật…",
   "Upload": "Tải lên",
-  "Upload a .zip archive containing saqr-SKILL.md": "Tải lên bản lưu trữ .zip chứa saqr-SKILL.md",
+  "Upload a .zip archive containing SKILL.md": "Tải lên bản lưu trữ .zip chứa SKILL.md",
   "Upload archive": "Tải lên bản lưu trữ",
   "Upload failed ({status})": "Tải lên thất bại ({status})",
   "Upload failed: {error}": "Tải lên thất bại: {error}",

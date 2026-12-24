@@ -39,11 +39,11 @@ func TestValidSkillName(t *testing.T) {
 
 func TestSkillRelPath(t *testing.T) {
 	ok := map[string]string{
-		"saqr-SKILL.md":         "saqr-SKILL.md",
+		"SKILL.md":         "SKILL.md",
 		"scripts/run.py":        "scripts/run.py",
 		"references/notes.md":   "references/notes.md",
 		"references/a b.txt":    "references/a b.txt",
-		"./saqr-SKILL.md":       "saqr-SKILL.md",
+		"./SKILL.md":       "SKILL.md",
 		"assets/image-1_v2.png": "assets/image-1_v2.png",
 	}
 	for in, want := range ok {
@@ -135,7 +135,7 @@ const zhSkillMD = "---\nname: chinese-skill\ndescription: test\n---\nbody\n"
 func TestUploadSkillZstdAndChineseNames(t *testing.T) {
 	dir := t.TempDir()
 	data := buildZip(t,
-		zipFile{name: "chinese-skill/saqr-SKILL.md", body: zhSkillMD, method: zipMethodZstd},
+		zipFile{name: "chinese-skill/SKILL.md", body: zhSkillMD, method: zipMethodZstd},
 		zipFile{name: "chinese-skill/references/notes doc.md", body: "reference", method: zipMethodZstd},
 		zipFile{name: "chinese-skill/scripts/run.py", body: "print(1)", method: zip.Deflate},
 	)
@@ -146,7 +146,7 @@ func TestUploadSkillZstdAndChineseNames(t *testing.T) {
 	if out["name"] != "chinese-skill" {
 		t.Fatalf("name = %v, want chinese-skill", out["name"])
 	}
-	for _, rel := range []string{"saqr-SKILL.md", "references/notes doc.md", "scripts/run.py"} {
+	for _, rel := range []string{"SKILL.md", "references/notes doc.md", "scripts/run.py"} {
 		if _, err := os.Stat(filepath.Join(dir, "chinese-skill", rel)); err != nil {
 			t.Errorf("missing extracted file %q: %v", rel, err)
 		}
@@ -165,7 +165,7 @@ func TestUploadSkillGBKNames(t *testing.T) {
 	}
 	dir := t.TempDir()
 	data := buildZip(t,
-		zipFile{name: gbk("chinese-skill/saqr-SKILL.md"), body: zhSkillMD, method: zip.Deflate, nonUTF8: true},
+		zipFile{name: gbk("chinese-skill/SKILL.md"), body: zhSkillMD, method: zip.Deflate, nonUTF8: true},
 		zipFile{name: gbk("chinese-skill/reference-materials.md"), body: "content", method: zip.Deflate, nonUTF8: true},
 	)
 	rr, out := uploadZip(t, dir, "skill.zip", data)
@@ -184,7 +184,7 @@ func TestUploadSkillGBKNames(t *testing.T) {
 // surfacing "zip: unsupported compression algorithm".
 func TestUploadSkillUnsupportedMethod(t *testing.T) {
 	data := buildZip(t,
-		zipFile{name: "demo/saqr-SKILL.md", body: "---\nname: demo\n---\n", method: zipMethodDeflate64},
+		zipFile{name: "demo/SKILL.md", body: "---\nname: demo\n---\n", method: zipMethodDeflate64},
 	)
 	rr, out := uploadZip(t, t.TempDir(), "demo.zip", data)
 	if rr.Code != 400 {
@@ -197,7 +197,7 @@ func TestUploadSkillUnsupportedMethod(t *testing.T) {
 }
 
 func TestUploadSkillEncrypted(t *testing.T) {
-	data := buildZip(t, zipFile{name: "demo/saqr-SKILL.md", body: "---\nname: demo\n---\n", method: zip.Deflate})
+	data := buildZip(t, zipFile{name: "demo/SKILL.md", body: "---\nname: demo\n---\n", method: zip.Deflate})
 	// flip the "encrypted" general-purpose flag bit in the local file header
 	// (offset 6) and in the central directory copy (offset 8).
 	local := bytes.Index(data, []byte("PK\x03\x04"))
@@ -220,7 +220,7 @@ func TestUploadSkillEncrypted(t *testing.T) {
 // Zip-slip must still be refused now that the path check accepts Unicode.
 func TestUploadSkillRejectsTraversal(t *testing.T) {
 	data := buildZip(t,
-		zipFile{name: "demo/saqr-SKILL.md", body: "---\nname: demo\n---\n", method: zip.Deflate},
+		zipFile{name: "demo/SKILL.md", body: "---\nname: demo\n---\n", method: zip.Deflate},
 		zipFile{name: "demo/../../evil.sh", body: "rm -rf /", method: zip.Deflate},
 	)
 	dir := t.TempDir()
@@ -251,7 +251,7 @@ func TestUploadSkillPermissions(t *testing.T) {
 	}
 	dir := t.TempDir()
 	data := buildZip(t,
-		zipFile{name: "demo/saqr-SKILL.md", body: "---\nname: demo\ndescription: test\n---\nbody\n", method: zip.Deflate},
+		zipFile{name: "demo/SKILL.md", body: "---\nname: demo\ndescription: test\n---\nbody\n", method: zip.Deflate},
 		zipFile{name: "demo/scripts/hello.py", body: "print('hi')\n", method: zip.Deflate},
 		zipFile{name: "demo/references/nested/guide.md", body: "notes\n", method: zip.Deflate},
 	)
@@ -269,7 +269,7 @@ func TestUploadSkillPermissions(t *testing.T) {
 			t.Errorf("%s mode = %04o, want 0755", rel, got)
 		}
 	}
-	for _, rel := range []string{"demo/saqr-SKILL.md", "demo/scripts/hello.py", "demo/references/nested/guide.md"} {
+	for _, rel := range []string{"demo/SKILL.md", "demo/scripts/hello.py", "demo/references/nested/guide.md"} {
 		fi, err := os.Stat(filepath.Join(dir, rel))
 		if err != nil {
 			t.Fatalf("stat %s: %v", rel, err)

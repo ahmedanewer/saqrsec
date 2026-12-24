@@ -72,7 +72,7 @@ func TestGateConstantMultiURLLoopAndExplicitForms(t *testing.T) {
 	if len(targets) != 2 {
 		t.Fatalf("expected 2 expanded loop targets, got %d (%+v)", len(targets), targets)
 	}
-	if targets[0].host != "host" || targets[0].path != "/configuration" || targets[1].host != "host" || targets[1].path != "/configuration/saqr-index" {
+	if targets[0].host != "host" || targets[0].path != "/configuration" || targets[1].host != "host" || targets[1].path != "/configuration/index" {
 		t.Fatalf("unexpected loop targets: %+v", targets)
 	}
 	h0, p0, _, ok := extractProbeTarget("Bash", loopCmd)

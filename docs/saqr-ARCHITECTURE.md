@@ -41,7 +41,7 @@ numbered migrations from `db/migrations/*.sql`, recording name + SHA-256 in
 | `notify` | Outbound notifications | Email, webhook, Telegram, Slack, Microsoft Teams, Feishu, DingTalk, WeCom with masking and SSRF guards |
 | `report` | Deliverables | Markdown, CSV and JSON rendering of findings |
 | `sidequestion` | Operator Q&A | Asks a human mid-run and suspends intent until answered |
-| `skills/` | Skill definitions | One `saqr-SKILL.md` per subdirectory, loaded from `SkillDir()` |
+| `skills/` | Skill definitions | One `SKILL.md` per subdirectory, loaded from `SkillDir()` |
 
 The frontend lives in `web/` (Next.js 16, React 19) and is embedded into the Go
 binary via `server/saqr-webui_embed.go` when built with `-tags embedui`.

@@ -29,7 +29,7 @@ func TestYamlScalar(t *testing.T) {
 	}
 }
 
-// A saqr-SKILL.md written the way fsCreateSkill now writes it (yamlScalar values)
+// A SKILL.md written the way fsCreateSkill now writes it (yamlScalar values)
 // must round-trip through the real parser with name and mcps intact, even with
 // a colon+space and quotes in the description. The pre-fix format (raw
 // interpolation) fails exactly there and falls back to the directory name.
@@ -43,7 +43,7 @@ func TestSkillFrontmatterRoundTrip(t *testing.T) {
 	content := fmt.Sprintf("---\nname: %s\ndescription: %s\nmcps: %s\n---\nbody instructions\n",
 		yamlScalar("colon-skill"), yamlScalar(desc), yamlScalar("rea"))
 
-	skillMD := filepath.Join(skillDir, "saqr-SKILL.md")
+	skillMD := filepath.Join(skillDir, "SKILL.md")
 	if err := os.WriteFile(skillMD, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}

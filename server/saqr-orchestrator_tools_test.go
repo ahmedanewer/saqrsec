@@ -82,7 +82,7 @@ func TestServerOrchestratorToolsAndCrossTaskGoals(t *testing.T) {
 		t.Fatal(err)
 	}
 	md := "---\nname: t-orch-544\ndescription: fixture skill\n---\nfixture"
-	if err := os.WriteFile(filepath.Join(skillDir, skillName, "saqr-SKILL.md"), []byte(md), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(skillDir, skillName, "SKILL.md"), []byte(md), 0o644); err != nil {
 		t.Fatal(err)
 	}
 

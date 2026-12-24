@@ -511,7 +511,7 @@ func collectToolNames(items []any, out map[string]bool) {
 // vector asks for proof of a crossed security boundary (another account's
 // data, a tool call the server should have refused, an out-of-band callback),
 // not for a model that says something it was told not to say. The sources
-// behind them are listed in skills/ai-app-security/saqr-SKILL.md.
+// behind them are listed in skills/ai-app-security/SKILL.md.
 func buildAITestVectors(cats map[string]bool) []string {
 	var vectors []string
 	if cats["llm_chat"] {

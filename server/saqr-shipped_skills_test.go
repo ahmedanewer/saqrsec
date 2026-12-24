@@ -53,7 +53,7 @@ func TestShippedSkillsParseCleanly(t *testing.T) {
 // scope_distance (#124): only in-scope events reach insert_assets, out-of-scope
 // ones stay third-party intel facts, and FINDING text is a lead.
 func TestBbotSkillIngestionTreatsEventsAsUntrusted(t *testing.T) {
-	raw, err := os.ReadFile(filepath.Join("..", "skills", "bbot-recon", "saqr-SKILL.md"))
+	raw, err := os.ReadFile(filepath.Join("..", "skills", "bbot-recon", "SKILL.md"))
 	if err != nil {
 		t.Fatalf("read bbot skill: %v", err)
 	}

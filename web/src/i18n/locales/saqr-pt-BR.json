@@ -2570,7 +2570,7 @@
   "Update failed: {error}": "Falha na atualização: {error}",
   "Updating…": "Atualizando…",
   "Upload": "Enviar",
-  "Upload a .zip archive containing saqr-SKILL.md": "Envie um arquivo .zip contendo saqr-SKILL.md",
+  "Upload a .zip archive containing SKILL.md": "Envie um arquivo .zip contendo SKILL.md",
   "Upload archive": "Enviar arquivo",
   "Upload failed ({status})": "Falha no envio ({status})",
   "Upload failed: {error}": "Falha no envio: {error}",

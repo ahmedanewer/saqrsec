@@ -619,20 +619,20 @@ func newSkillFixture(t *testing.T) skillFixture {
 	if err := os.WriteFile(filepath.Join(outsideDir, "secret.txt"), []byte("DIR_SECRET"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(skillRoot, "saqr-SKILL.md"), []byte("---\nname: demo\ndescription: demo skill\n---\nDEMO_BODY\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(skillRoot, "SKILL.md"), []byte("---\nname: demo\ndescription: demo skill\n---\nDEMO_BODY\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(filepath.Join(refs, "doc.md"), []byte("REF_DOC"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(otherSkill, "saqr-SKILL.md"), []byte("---\nname: other\ndescription: other\n---\nOTHER_SECRET\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(otherSkill, "SKILL.md"), []byte("---\nname: other\ndescription: other\n---\nOTHER_SECRET\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
 	mustSymlink(t, outsideSecret, filepath.Join(skillRoot, "out-file.md"))
 	mustSymlink(t, outsideDir, filepath.Join(skillRoot, "out-dir"))
-	mustSymlink(t, "saqr-SKILL.md", filepath.Join(skillRoot, "in-file-rel.md"))
-	mustSymlink(t, filepath.Join(skillRoot, "saqr-SKILL.md"), filepath.Join(skillRoot, "in-file-abs.md"))
+	mustSymlink(t, "SKILL.md", filepath.Join(skillRoot, "in-file-rel.md"))
+	mustSymlink(t, filepath.Join(skillRoot, "SKILL.md"), filepath.Join(skillRoot, "in-file-abs.md"))
 	mustSymlink(t, "references", filepath.Join(skillRoot, "in-dir-rel"))
 	mustSymlink(t, refs, filepath.Join(skillRoot, "in-dir-abs"))
 	mustSymlink(t, filepath.Join(outside, "missing.md"), filepath.Join(skillRoot, "broken-out.md"))
@@ -641,8 +641,8 @@ func newSkillFixture(t *testing.T) skillFixture {
 	mustSymlink(t, "loop-a", filepath.Join(skillRoot, "loop-b"))
 	mustSymlink(t, filepath.Join("..", "..", "..", "outside", "secret.txt"), filepath.Join(refs, "rel-escape-file.md"))
 	mustSymlink(t, filepath.Join("..", "..", "..", "outside", "dir"), filepath.Join(refs, "rel-escape-dir"))
-	mustSymlink(t, filepath.Join("..", "saqr-SKILL.md"), filepath.Join(refs, "rel-inside.md"))
-	mustSymlink(t, filepath.Join("..", "other", "saqr-SKILL.md"), filepath.Join(skillRoot, "cross-skill.md"))
+	mustSymlink(t, filepath.Join("..", "SKILL.md"), filepath.Join(refs, "rel-inside.md"))
+	mustSymlink(t, filepath.Join("..", "other", "SKILL.md"), filepath.Join(skillRoot, "cross-skill.md"))
 	// Skill directory itself is a symlink pointing outside skillDir.
 	mustSymlink(t, outsideDir, filepath.Join(skillDir, "evil-skill"))
 	// Skill directory itself is a symlink staying inside skillDir.
@@ -716,7 +716,7 @@ func TestSkillReadFileSymlinkConfinement(t *testing.T) {
 		{"demo", "in-dir-rel/doc.md", "REF_DOC"},
 		{"demo", "in-dir-abs/doc.md", "REF_DOC"},
 		{"demo", "references/rel-inside.md", "DEMO_BODY"},
-		{"alias-skill", "saqr-SKILL.md", "DEMO_BODY"},
+		{"alias-skill", "SKILL.md", "DEMO_BODY"},
 	}
 	for _, tc := range allowCases {
 		t.Run("allow_"+tc.skill+"/"+tc.file, func(t *testing.T) {
@@ -785,8 +785,8 @@ func TestSkillWriteFileSymlinkConfinement(t *testing.T) {
 		if rr.Code != http.StatusOK {
 			t.Fatalf("fsWriteFile(in-file-rel.md) = %d (%s), want 200", rr.Code, rr.Body.String())
 		}
-		if got, _ := os.ReadFile(filepath.Join(f.skillRoot, "saqr-SKILL.md")); string(got) != "UPDATED_SKILL" {
-			t.Fatalf("saqr-SKILL.md = %q, want UPDATED_SKILL", got)
+		if got, _ := os.ReadFile(filepath.Join(f.skillRoot, "SKILL.md")); string(got) != "UPDATED_SKILL" {
+			t.Fatalf("SKILL.md = %q, want UPDATED_SKILL", got)
 		}
 	})
 	t.Run("allow_nonexistent_under_inside_symlink_parent", func(t *testing.T) {
@@ -894,8 +894,8 @@ func TestSkillDeleteAndMetaAndListSymlinkConfinement(t *testing.T) {
 		if _, err := os.Lstat(filepath.Join(f.skillRoot, "in-file-rel.md")); !os.IsNotExist(err) {
 			t.Fatalf("in-file-rel.md should be removed")
 		}
-		if _, err := os.Stat(filepath.Join(f.skillRoot, "saqr-SKILL.md")); err != nil {
-			t.Fatalf("saqr-SKILL.md target should be preserved: %v", err)
+		if _, err := os.Stat(filepath.Join(f.skillRoot, "SKILL.md")); err != nil {
+			t.Fatalf("SKILL.md target should be preserved: %v", err)
 		}
 	})
 
@@ -916,13 +916,13 @@ func TestSkillDeleteAndMetaAndListSymlinkConfinement(t *testing.T) {
 		}
 	})
 
-	// fsUpdateSkillMeta rejects escaping saqr-SKILL.md symlink.
+	// fsUpdateSkillMeta rejects escaping SKILL.md symlink.
 	t.Run("update_meta_reject_escaping_skill_md", func(t *testing.T) {
 		badSkill := filepath.Join(f.skillDir, "meta-escape")
 		if err := os.MkdirAll(badSkill, 0o755); err != nil {
 			t.Fatal(err)
 		}
-		mustSymlink(t, f.outsideSecret, filepath.Join(badSkill, "saqr-SKILL.md"))
+		mustSymlink(t, f.outsideSecret, filepath.Join(badSkill, "SKILL.md"))
 
 		desc := "pwned"
 		rr := httptest.NewRecorder()
@@ -981,11 +981,11 @@ func TestSkillLoaderSymlinkConfinement(t *testing.T) {
 	if err := os.MkdirAll(goodDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(goodDir, "saqr-SKILL.md"), []byte("---\nname: good-skill\ndescription: ok\n---\nGOOD_BODY\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(goodDir, "SKILL.md"), []byte("---\nname: good-skill\ndescription: ok\n---\nGOOD_BODY\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
-	// 2. Skill whose saqr-SKILL.md is an in-skill symlink staying inside its directory.
+	// 2. Skill whose SKILL.md is an in-skill symlink staying inside its directory.
 	inLinkDir := filepath.Join(skillDir, "inlink-skill")
 	if err := os.MkdirAll(inLinkDir, 0o755); err != nil {
 		t.Fatal(err)
@@ -993,36 +993,36 @@ func TestSkillLoaderSymlinkConfinement(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(inLinkDir, "real.md"), []byte("---\nname: inlink-skill\ndescription: inside link\n---\nINLINK_BODY\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	mustSymlink(t, "real.md", filepath.Join(inLinkDir, "saqr-SKILL.md"))
+	mustSymlink(t, "real.md", filepath.Join(inLinkDir, "SKILL.md"))
 
-	// 3. Skill whose saqr-SKILL.md is a symlink pointing outside skillDir.
+	// 3. Skill whose SKILL.md is a symlink pointing outside skillDir.
 	evilDir := filepath.Join(skillDir, "evil-skill")
 	if err := os.MkdirAll(evilDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	mustSymlink(t, outsideMD, filepath.Join(evilDir, "saqr-SKILL.md"))
+	mustSymlink(t, outsideMD, filepath.Join(evilDir, "SKILL.md"))
 
-	// 4. Skill whose saqr-SKILL.md is a relative ".." symlink escaping outside skillDir.
+	// 4. Skill whose SKILL.md is a relative ".." symlink escaping outside skillDir.
 	relEscapeDir := filepath.Join(skillDir, "rel-escape-skill")
 	if err := os.MkdirAll(relEscapeDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	mustSymlink(t, filepath.Join("..", "..", "outside", "secret.md"), filepath.Join(relEscapeDir, "saqr-SKILL.md"))
+	mustSymlink(t, filepath.Join("..", "..", "outside", "secret.md"), filepath.Join(relEscapeDir, "SKILL.md"))
 
-	// 5. Skill whose saqr-SKILL.md is a broken symlink.
+	// 5. Skill whose SKILL.md is a broken symlink.
 	brokenDir := filepath.Join(skillDir, "broken-skill")
 	if err := os.MkdirAll(brokenDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	mustSymlink(t, filepath.Join(outside, "missing.md"), filepath.Join(brokenDir, "saqr-SKILL.md"))
+	mustSymlink(t, filepath.Join(outside, "missing.md"), filepath.Join(brokenDir, "SKILL.md"))
 
-	// 6. Skill whose saqr-SKILL.md is a symlink loop.
+	// 6. Skill whose SKILL.md is a symlink loop.
 	loopDir := filepath.Join(skillDir, "loop-skill")
 	if err := os.MkdirAll(loopDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	mustSymlink(t, "loop-b.md", filepath.Join(loopDir, "saqr-SKILL.md"))
-	mustSymlink(t, "saqr-SKILL.md", filepath.Join(loopDir, "loop-b.md"))
+	mustSymlink(t, "loop-b.md", filepath.Join(loopDir, "SKILL.md"))
+	mustSymlink(t, "SKILL.md", filepath.Join(loopDir, "loop-b.md"))
 
 	// 7. Bare .md symlink at top level pointing outside.
 	mustSymlink(t, outsideMD, filepath.Join(skillDir, "bare-evil.md"))
@@ -1055,7 +1055,7 @@ func TestSkillLoaderSymlinkConfinement(t *testing.T) {
 		}
 	}
 
-	// fsListSkills must not expose metadata from escaping saqr-SKILL.md symlinks.
+	// fsListSkills must not expose metadata from escaping SKILL.md symlinks.
 	s := &Server{skillDir: skillDir, m: &Manager{}}
 	req := httptest.NewRequest(http.MethodGet, "/api/skills", nil)
 	rr := httptest.NewRecorder()

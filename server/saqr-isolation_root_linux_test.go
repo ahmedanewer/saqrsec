@@ -225,7 +225,7 @@ func TestIsolationSelfTestDetectsWritableSkillsAsRoot(t *testing.T) {
 	if err := os.MkdirAll(skill, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	md := filepath.Join(skill, "saqr-SKILL.md")
+	md := filepath.Join(skill, "SKILL.md")
 	if err := os.WriteFile(md, []byte("---\nname: recon\n---\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}

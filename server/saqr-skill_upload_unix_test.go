@@ -19,7 +19,7 @@ func TestUploadSkillPermissionsUnderRestrictiveUmask(t *testing.T) {
 
 	dir := t.TempDir()
 	data := buildZip(t,
-		zipFile{name: "demo/saqr-SKILL.md", body: "---\nname: demo\ndescription: test\n---\nbody\n", method: zip.Deflate},
+		zipFile{name: "demo/SKILL.md", body: "---\nname: demo\ndescription: test\n---\nbody\n", method: zip.Deflate},
 		zipFile{name: "demo/scripts/hello.py", body: "print('hi')\n", method: zip.Deflate},
 		zipFile{name: "demo/references/nested/guide.md", body: "notes\n", method: zip.Deflate},
 	)
@@ -37,7 +37,7 @@ func TestUploadSkillPermissionsUnderRestrictiveUmask(t *testing.T) {
 			t.Errorf("%s mode = %04o, want 0755", rel, got)
 		}
 	}
-	for _, rel := range []string{"demo/saqr-SKILL.md", "demo/scripts/hello.py", "demo/references/nested/guide.md"} {
+	for _, rel := range []string{"demo/SKILL.md", "demo/scripts/hello.py", "demo/references/nested/guide.md"} {
 		fi, err := os.Stat(filepath.Join(dir, rel))
 		if err != nil {
 			t.Fatalf("stat %s: %v", rel, err)

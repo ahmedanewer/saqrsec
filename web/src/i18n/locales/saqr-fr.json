@@ -2570,7 +2570,7 @@
   "Update failed: {error}": "Échec de la mise à jour : {error}",
   "Updating…": "Mise à jour…",
   "Upload": "Téléverser",
-  "Upload a .zip archive containing saqr-SKILL.md": "Téléversez une archive .zip contenant saqr-SKILL.md",
+  "Upload a .zip archive containing SKILL.md": "Téléversez une archive .zip contenant SKILL.md",
   "Upload archive": "Téléverser une archive",
   "Upload failed ({status})": "Échec du téléversement ({status})",
   "Upload failed: {error}": "Échec du téléversement : {error}",

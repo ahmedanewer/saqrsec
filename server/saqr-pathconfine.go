@@ -221,7 +221,7 @@ func resolveSkillFile(skillDir, name, relFile string) (skillExists bool, cp conf
 
 // loadSkillsConfined loads skills from dir using skill.LoadDir while refusing
 // to follow symlinks whose real target leaves dir (or leaves its skill
-// subdirectory for <dir>/<name>/saqr-SKILL.md).
+// subdirectory for <dir>/<name>/SKILL.md).
 func loadSkillsConfined(dir string) (*skill.Registry, error) {
 	realRoot, err := resolveRealRoot(dir)
 	if err != nil {
@@ -246,9 +246,9 @@ func loadSkillsConfined(dir string) (*skill.Registry, error) {
 		switch {
 		case e.IsDir():
 			// os.ReadDir reports e.IsDir() == false for symlinks, so <realRoot>/<name>
-			// is a real directory under realRoot. Verify its saqr-SKILL.md stays inside it.
+			// is a real directory under realRoot. Verify its SKILL.md stays inside it.
 			skillRoot := filepath.Join(realRoot, name)
-			cp, rerr := resolveWithinRoot(skillRoot, "saqr-SKILL.md", false)
+			cp, rerr := resolveWithinRoot(skillRoot, "SKILL.md", false)
 			if rerr != nil {
 				hasUnsafe = true
 				continue
@@ -311,7 +311,7 @@ func loadSkillsConfined(dir string) (*skill.Registry, error) {
 			if err := os.MkdirAll(sub, 0o755); err != nil {
 				continue
 			}
-			_ = os.WriteFile(filepath.Join(sub, "saqr-SKILL.md"), data, 0o600)
+			_ = os.WriteFile(filepath.Join(sub, "SKILL.md"), data, 0o600)
 		} else {
 			_ = os.WriteFile(filepath.Join(tmp, item.entryName), data, 0o600)
 		}

@@ -102,7 +102,7 @@ func TestDockerSandboxLandlockPolicy(t *testing.T) {
 		bash -c 'echo nested' >/dev/null
 		python3 -c 'print("py")' >/dev/null
 		mkdir -p /workspace/pc && echo 'print(1)' > /workspace/pc/m.py && python3 -m py_compile /workspace/pc/m.py
-		head -c 32 /app/skills/patch-diff/saqr-SKILL.md >/dev/null && echo SKILLS_READABLE
+		head -c 32 /app/skills/patch-diff/SKILL.md >/dev/null && echo SKILLS_READABLE
 		echo NORMAL_OK
 	`)
 	for _, want := range []string{"replaced", "SKILLS_READABLE", "NORMAL_OK"} {

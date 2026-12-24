@@ -270,7 +270,7 @@ func TestSinkStripsAndMarks(t *testing.T) {
 	}
 	conn := &mproxy.ClientConn{}
 	conn.Id[0] = 1
-	f = flow(http.MethodConnect, "Basic YXJ0ZXgtcGFjZTphcnRleC1wYWNl", conn) // saqrsec-pace:saqrsec-pace
+	f = flow(http.MethodConnect, "Basic c2FxcnNlYy1wYWNlOnNhcXJzZWMtcGFjZQ==", conn) // saqrsec-pace:saqrsec-pace
 	s.Requestheaders(f)
 	if f.Request.Header.Get("Proxy-Authorization") != "" || markedCount(s) != 1 {
 		t.Fatalf("marker on CONNECT: header %q, marks %d", f.Request.Header.Get("Proxy-Authorization"), markedCount(s))

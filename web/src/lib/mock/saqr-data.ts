@@ -3398,7 +3398,7 @@ export const skills: SkillItem[] = [
       "Reconnaissance and authorization bypass surface enumeration on REST/GraphQL APIs; use when new API endpoints are discovered.",
     license: "MIT",
     mcps: [],
-    files: ["saqr-SKILL.md", "scripts/enum.py"],
+    files: ["SKILL.md", "scripts/enum.py"],
     calls: 24,
     tasks: 6,
     usage_agents: ["worker", "planner"],
@@ -3409,7 +3409,7 @@ export const skills: SkillItem[] = [
     description:
       "Drives a browser with Playwright for dynamic crawling and screenshots; use when JS-rendered sites need rendering.",
     mcps: ["playwright"],
-    files: ["saqr-SKILL.md"],
+    files: ["SKILL.md"],
     calls: 7,
     tasks: 3,
     usage_agents: ["worker"],
@@ -3419,7 +3419,7 @@ export const skills: SkillItem[] = [
     name: "scopesentry",
     description:
       "Pulls assets from ScopeSentry and merges them into the company scope; use when importing assets in bulk.",
-    files: ["saqr-SKILL.md", "assets/mapping.md"],
+    files: ["SKILL.md", "assets/mapping.md"],
     calls: 0,
     tasks: 0,
     usage_agents: [],

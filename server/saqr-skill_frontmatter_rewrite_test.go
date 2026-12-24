@@ -272,7 +272,7 @@ func TestRewriteSkillFrontmatterMCPNamesSurviveTheLoader(t *testing.T) {
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(filepath.Join(dir, "saqr-SKILL.md"), out, 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(dir, "SKILL.md"), out, 0o644); err != nil {
 			t.Fatal(err)
 		}
 		if err := verifySkillFile(dir, "demo", names); err != nil {
