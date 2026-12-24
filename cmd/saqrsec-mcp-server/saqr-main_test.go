@@ -106,7 +106,7 @@ func TestMCPStdioServeFullProtocolAndTools(t *testing.T) {
 		`{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}`,
 		`{"jsonrpc":"2.0","method":"notifications/initialized"}`,
 		`{"jsonrpc":"2.0","id":2,"method":"ping"}`,
-		`{"jsonrpc":"2.0","id":3,"method":"tools/saqr-list"}`,
+		`{"jsonrpc":"2.0","id":3,"method":"tools/list"}`,
 		`{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"saqrsec_health","arguments":{}}}`,
 		`{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"saqrsec_create_task","arguments":{"description":"target https://app.test","goal":"audit api","task_mode":"coverage","coverage_profile":"web_api"}}}`,
 		`{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"saqrsec_get_task_frontier","arguments":{"task_id":"12","limit":25}}}`,

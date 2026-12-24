@@ -47,7 +47,7 @@ func TestAISurfaceDetectsChatRAGToolsAndMCP(t *testing.T) {
 	// 3. MCP JSON-RPC endpoint advertising tools/list.
 	seedAISurfaceExchange(t, tr, "POST", "https://mcp.target.test/mcp",
 		http.Header{"Mcp-Session-Id": {"sess-123"}},
-		[]byte(`{"jsonrpc":"2.0","id":1,"method":"tools/saqr-list"}`),
+		[]byte(`{"jsonrpc":"2.0","id":1,"method":"tools/list"}`),
 		200, http.Header{"Content-Type": {"application/json"}, "Mcp-Session-Id": {"sess-123"}},
 		[]byte(`{"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"query_sql"},{"name":"read_file"}]}}`))
 

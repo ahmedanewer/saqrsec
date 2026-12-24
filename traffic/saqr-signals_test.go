@@ -812,7 +812,7 @@ func TestTrafficSignalsNoSecretLeakInErrorsSourceMapsAndPaths(t *testing.T) {
 		},
 		{
 			Method:          "GET",
-			URL:             "https://redact.example.test/record/saqr-list",
+			URL:             "https://redact.example.test/record/list",
 			Status:          500,
 			ResponseHeaders: map[string]string{"Content-Type": "text/plain"},
 			ResponseBody:    "Traceback (most recent call last):\nValueError: boom",
@@ -892,7 +892,7 @@ func TestTrafficSignalsNoSecretLeakInErrorsSourceMapsAndPaths(t *testing.T) {
 			if sig.Template == "/reset/password/{token}" && strings.Contains(sig.Key, "|/reset/password/{token}|") {
 				sawResetPw = true
 			}
-			if sig.Template == "/record/saqr-list" {
+			if sig.Template == "/record/list" {
 				sawRecordList = true
 			}
 		}

@@ -91,7 +91,7 @@ func TestLegacySSEClientDiscoverAndCall(t *testing.T) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	c, err := NewSSE(ctx, "test", srv.URL+"/saqr-sse", map[string]string{"Authorization ": "Bearer test"}, false)
+	c, err := NewSSE(ctx, "test", srv.URL+"/sse", map[string]string{"Authorization ": "Bearer test"}, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -138,7 +138,7 @@ func TestReadLimitedLine(t *testing.T) {
 }
 
 func TestReadSSEEndpointRejectsLongLine(t *testing.T) {
-	base, err := url.Parse("https://mcp.example.com/saqr-sse")
+	base, err := url.Parse("https://mcp.example.com/sse")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -149,7 +149,7 @@ func TestReadSSEEndpointRejectsLongLine(t *testing.T) {
 }
 
 func TestReadSSEEndpointSameOrigin(t *testing.T) {
-	base, err := url.Parse("https://mcp.example.com:8443/saqr-sse")
+	base, err := url.Parse("https://mcp.example.com:8443/sse")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -188,7 +188,7 @@ func TestReadSSEEndpointSameOrigin(t *testing.T) {
 }
 
 func TestReadSSEEndpointDefaultPort(t *testing.T) {
-	base, err := url.Parse("https://mcp.example.com/saqr-sse")
+	base, err := url.Parse("https://mcp.example.com/sse")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -221,7 +221,7 @@ func TestLegacySSERefusesCrossOriginEndpoint(t *testing.T) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	if _, err := NewSSE(ctx, "test", srv.URL+"/saqr-sse", nil, false); err == nil {
+	if _, err := NewSSE(ctx, "test", srv.URL+"/sse", nil, false); err == nil {
 		t.Fatal("cross-origin SSE endpoint accepted")
 	}
 }
@@ -237,12 +237,12 @@ func TestMCPClientRefusesCrossOriginRedirect(t *testing.T) {
 	}))
 	defer src.Close()
 
-	base, err := url.Parse(src.URL + "/saqr-sse")
+	base, err := url.Parse(src.URL + "/sse")
 	if err != nil {
 		t.Fatal(err)
 	}
 	hc := &http.Client{CheckRedirect: redirectPolicy(base)}
-	resp, err := hc.Get(src.URL + "/saqr-sse")
+	resp, err := hc.Get(src.URL + "/sse")
 	if err == nil {
 		resp.Body.Close()
 		t.Fatal("cross-origin redirect accepted")
@@ -254,7 +254,7 @@ func TestMCPClientRefusesCrossOriginRedirect(t *testing.T) {
 
 func TestMCPClientAllowsSameOriginRedirect(t *testing.T) {
 	mux := http.NewServeMux()
-	mux.HandleFunc("/saqr-sse", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/sse", func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/sse2", http.StatusFound)
 	})
 	mux.HandleFunc("/sse2", func(w http.ResponseWriter, r *http.Request) {
@@ -263,12 +263,12 @@ func TestMCPClientAllowsSameOriginRedirect(t *testing.T) {
 	srv := httptest.NewServer(mux)
 	defer srv.Close()
 
-	base, err := url.Parse(srv.URL + "/saqr-sse")
+	base, err := url.Parse(srv.URL + "/sse")
 	if err != nil {
 		t.Fatal(err)
 	}
 	hc := &http.Client{CheckRedirect: redirectPolicy(base)}
-	resp, err := hc.Get(srv.URL + "/saqr-sse")
+	resp, err := hc.Get(srv.URL + "/sse")
 	if err != nil {
 		t.Fatalf("same-origin redirect refused: %v", err)
 	}
@@ -282,7 +282,7 @@ func TestLegacySSECloseUnblocksPendingCall(t *testing.T) {
 	messages := make(chan []byte, 4)
 	callPosted := make(chan struct{})
 	mux := http.NewServeMux()
-	mux.HandleFunc("/saqr-sse", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/sse", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/event-stream")
 		fmt.Fprint(w, "event: endpoint\ndata: /msg\n\n")
 		w.(http.Flusher).Flush()
@@ -317,7 +317,7 @@ func TestLegacySSECloseUnblocksPendingCall(t *testing.T) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	c, err := NewSSE(ctx, "test", srv.URL+"/saqr-sse", nil, false)
+	c, err := NewSSE(ctx, "test", srv.URL+"/sse", nil, false)
 	if err != nil {
 		t.Fatalf("NewSSE: %v", err)
 	}
@@ -381,7 +381,7 @@ func TestNewSSERespectsHandshakeContext(t *testing.T) {
 
 	done := make(chan error, 1)
 	go func() {
-		_, err := NewSSE(ctx, "test", srv.URL+"/saqr-sse", nil, false)
+		_, err := NewSSE(ctx, "test", srv.URL+"/sse", nil, false)
 		done <- err
 	}()
 

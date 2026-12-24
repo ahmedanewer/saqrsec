@@ -577,8 +577,8 @@ keterbatasan bind-mount `0777` yang sama seperti Docker Desktop — gunakan over
 repository ke filesystem ext4 native WSL2.)
 
 Untuk MCP remote kamu bisa memilih `http` (Streamable HTTP) atau `sse` (SSE legacy) di system
-settings. Server SSE legacy biasanya membuka event stream dengan `GET /saqr-sse` dan menerima JSON-RPC
-lewat `/message?sessionId=...`; konfigurasikan URL sebagai `/saqr-sse` dan kirim
+settings. Server SSE legacy biasanya membuka event stream dengan `GET /sse` dan menerima JSON-RPC
+lewat `/message?sessionId=...`; konfigurasikan URL sebagai `/sse` dan kirim
 `Authorization: Bearer <token>`.
 
 ### Opsional: analisis statis binary dengan Ghidra

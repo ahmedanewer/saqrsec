@@ -653,7 +653,7 @@ for line in sys.stdin:
  method=r['method']
  if method=='initialize':
   result={'protocolVersion':'2024-11-05','capabilities':{'tools':{}},'serverInfo':{'name':'fixture','version':'1'}}
- elif method=='tools/saqr-list':
+ elif method=='tools/list':
   result={'tools':[{'name':n,'description':n,'inputSchema':{'type':'object'}} for n in ['step','slow','network','error','crash','oom']]}
  elif method=='tools/call':
   name=r['params']['name']

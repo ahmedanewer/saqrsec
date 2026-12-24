@@ -422,7 +422,7 @@ func isUnsupportedVersion(err error) bool {
 
 // Tools lists the server's tools and adapts them to CoreTools.
 func (c *Client) Tools(ctx context.Context) ([]actool.CoreTool, error) {
-	raw, err := c.call(ctx, "tools/saqr-list", map[string]any{})
+	raw, err := c.call(ctx, "tools/list", map[string]any{})
 	if err != nil {
 		return nil, err
 	}

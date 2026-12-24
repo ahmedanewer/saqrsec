@@ -175,7 +175,7 @@ func TestUntaggedRouteIsForbidden(t *testing.T) {
 		w.WriteHeader(204)
 	})
 	wildcardReached := false
-	s.handle(mux, "GET /api/{kind}/items/saqr-list", perm.Authenticated, func(w http.ResponseWriter, _ *http.Request) {
+	s.handle(mux, "GET /api/{kind}/items/list", perm.Authenticated, func(w http.ResponseWriter, _ *http.Request) {
 		wildcardReached = true
 		w.WriteHeader(204)
 	})
@@ -207,14 +207,14 @@ func TestUntaggedRouteIsForbidden(t *testing.T) {
 		}
 	}
 
-	// "GET /api/{kind}/items/saqr-list" matches /api/auth/items/list, which requireAuth
+	// "GET /api/{kind}/items/list" matches /api/auth/items/list, which requireAuth
 	// exempts by prefix. The recorded permission still requires a session.
 	for _, tc := range []struct {
 		bearer bool
 		want   int
 	}{{false, 401}, {true, 204}} {
 		wildcardReached = false
-		r := httptest.NewRequest("GET", "/api/auth/items/saqr-list", nil)
+		r := httptest.NewRequest("GET", "/api/auth/items/list", nil)
 		if tc.bearer {
 			r.Header.Set("Authorization", "Bearer "+tok)
 		}

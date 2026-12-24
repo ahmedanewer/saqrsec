@@ -31,11 +31,11 @@ func TestPathGrantsValidateAndRender(t *testing.T) {
 	}
 
 	for _, bad := range []PathGrant{
-		{Path: "srv/saqr-data", Access: PathGrantRead},
+		{Path: "srv/data", Access: PathGrantRead},
 		{Path: "/data/panel", Access: PathGrantRead},
 		{Path: "/dev/shm", Access: PathGrantWrite},
-		{Path: "/srv/saqr-data", Access: "execute"},
-		{Path: "/srv/saqr-data", Access: ""},
+		{Path: "/srv/data", Access: "execute"},
+		{Path: "/srv/data", Access: ""},
 	} {
 		req := ExecRequest{Argv: []string{"id"}, PathGrants: []PathGrant{bad}}
 		if err := ValidateExecRequest(&req); err == nil {

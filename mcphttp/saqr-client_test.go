@@ -232,7 +232,7 @@ func TestStreamableClientHostOverrideAcrossSession(t *testing.T) {
 		t.Fatalf("close: %v", err)
 	}
 
-	wantMethods := []string{"initialize", "notifications/initialized", "tools/saqr-list", "tools/call", http.MethodDelete}
+	wantMethods := []string{"initialize", "notifications/initialized", "tools/list", "tools/call", http.MethodDelete}
 	if len(seen) != len(wantMethods) {
 		t.Fatalf("requests = %+v, want %d methods", seen, len(wantMethods))
 	}

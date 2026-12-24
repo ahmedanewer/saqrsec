@@ -13,7 +13,7 @@ import (
 	"sync"
 )
 
-//go:embed data/saqr-attack.json data/saqr-wstg.json data/saqr-cwe.json
+//go:embed data/attack.json data/wstg.json data/cwe.json
 var dataFS embed.FS
 
 // Entry is one taxonomy record. Descriptions are capped by the build script;

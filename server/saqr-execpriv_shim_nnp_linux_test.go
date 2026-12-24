@@ -68,7 +68,7 @@ func TestExecDropShimNoNewPrivsHelper(t *testing.T) {
 	}
 	RunExecShimIfRequested([]string{
 		"saqrsec", execDropArg, strconv.Itoa(DefaultExecUID), strconv.Itoa(DefaultExecGID), "--",
-		"/bin/sh", "-c", "grep NoNewPrivs /proc/self/saqr-status",
+		"/bin/sh", "-c", "grep NoNewPrivs /proc/self/status",
 	})
 	t.Fatal("the drop shim returned instead of exec-ing the target")
 }

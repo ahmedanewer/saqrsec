@@ -385,7 +385,7 @@ func TestSharedBrowserCDPIsolationAndAuth(t *testing.T) {
 	baseHTTP := "http://" + b.cdpProxy.addr
 
 	// 1. Unauthenticated Bash-style probes to /json/version, /json/list, /cdp/wrong -> 401.
-	for _, path := range []string{"/json/version", "/json/saqr-list", "/cdp/badtoken/json/version"} {
+	for _, path := range []string{"/json/version", "/json/list", "/cdp/badtoken/json/version"} {
 		resp, err := http.Get(baseHTTP + path)
 		if err != nil {
 			t.Fatalf("GET %s: %v", path, err)

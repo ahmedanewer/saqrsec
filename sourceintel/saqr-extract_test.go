@@ -50,7 +50,7 @@ func getUser(w http.ResponseWriter, r *http.Request) {
 	_ = q
 	_, _ = exec.Command("sh", "-c", id).Output()
 	_, _ = http.Get(id)
-	_, _ = os.ReadFile(filepath.Join("/var/saqr-data", id))
+	_, _ = os.ReadFile(filepath.Join("/var/data", id))
 	http.Redirect(w, r, id, http.StatusFound)
 }
 `)

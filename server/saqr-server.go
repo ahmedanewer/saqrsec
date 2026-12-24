@@ -1099,7 +1099,7 @@ func (s *Server) apiRoutes() *apiMux {
 	s.handle(mux, "GET /api/tasks/{id}/intent-assets", perm.Authenticated, s.taskIntentAssets)
 
 	// workspace file manager (over workDir)
-	s.handle(mux, "GET /api/workspace/saqr-list", perm.Authenticated, s.wsList)
+	s.handle(mux, "GET /api/workspace/list", perm.Authenticated, s.wsList)
 	s.handle(mux, "GET /api/workspace/read", perm.Authenticated, s.wsRead)
 	s.handle(mux, "POST /api/workspace/write", perm.Authenticated, s.wsWrite)
 	s.handle(mux, "POST /api/workspace/mkdir", perm.Authenticated, s.wsMkdir)

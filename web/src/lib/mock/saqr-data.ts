@@ -3359,7 +3359,7 @@ export const mcpServers: MCPServer[] = [
     id: 1,
     name: "shodan",
     transport: "http",
-    url: "https://mcp.shodan.io/saqr-sse",
+    url: "https://mcp.shodan.io/sse",
     args: [],
     env: {},
     enabled: true,

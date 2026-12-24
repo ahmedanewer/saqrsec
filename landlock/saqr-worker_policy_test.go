@@ -154,7 +154,7 @@ func contains(list []string, want string) bool {
 // directory outside the refused roots, and nothing else.
 func TestValidateGrantPath(t *testing.T) {
 	for _, bad := range []string{
-		"", "srv/saqr-data", "/", "/saqr-data", "/data/x", "/app/saqr-keys", "/root", "/proc/1",
+		"", "srv/data", "/", "/data", "/data/x", "/app/keys", "/root", "/proc/1",
 		"/sys/kernel", "/dev/shm", "/srv/../etc", "/srv/trailing/",
 	} {
 		if _, err := ValidateGrantPath(bad); err == nil {

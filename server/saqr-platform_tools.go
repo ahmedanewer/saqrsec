@@ -459,7 +459,7 @@ func mcpSchema(withID bool) map[string]any {
 		"command":   strParam("launch command for stdio (e.g. npx)"),
 		"args":      map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "description": "array of command arguments"},
 		"env":       map[string]any{"type": "object", "description": "environment variables {KEY:VALUE}"},
-		"url":       strParam("URL for http/saqr-sse"),
+		"url":       strParam("URL for http/sse"),
 		"enabled":   map[string]any{"type": "boolean", "description": "whether enabled (default true)"},
 		"insecure":  map[string]any{"type": "boolean", "description": "http: skip TLS certificate verification (set true for self-signed certificates, default false)"},
 	}

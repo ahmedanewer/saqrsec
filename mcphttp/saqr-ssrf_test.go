@@ -22,7 +22,7 @@ func TestLocalMCPTargetBlockedByDefault(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "refusing to dial loopback") {
 		t.Fatalf("streamable HTTP: want dial refusal, got %v", err)
 	}
-	_, err = NewSSE(ctx, "blocked", srv.URL+"/saqr-sse", nil, false)
+	_, err = NewSSE(ctx, "blocked", srv.URL+"/sse", nil, false)
 	if err == nil || !strings.Contains(err.Error(), "refusing to dial loopback") {
 		t.Fatalf("legacy SSE: want dial refusal, got %v", err)
 	}

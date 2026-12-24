@@ -29,7 +29,7 @@ are unchanged.
 
 ## Files
 
-- `data/saqr-attack.json`, `data/saqr-wstg.json`, `data/saqr-cwe.json`: the embedded entries.
+- `data/attack.json`, `data/wstg.json`, `data/cwe.json`: the embedded entries.
 - `data/saqr-sourcsaqr-es.json`: source URL, license, retrieval date, source SHA-256 and
   entry count for each file.
 - `licenses/`: the license texts.

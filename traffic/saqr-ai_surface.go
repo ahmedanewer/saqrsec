@@ -72,15 +72,15 @@ var aiRAGWeakPathMarkers = []string{
 }
 
 var aiMCPPathMarkers = []string{
-	"/mcp", "/v1/mcp", "/api/mcp", "/mcp/saqr-sse", "/mcp/messages",
+	"/mcp", "/v1/mcp", "/api/mcp", "/mcp/sse", "/mcp/messages",
 }
 
 // aiRAGPathMarkers are matched as whole path segments: /rag, not /ragnarok.
 var aiRAGPathMarkers = []string{"/embeddings", "/rag"}
 
 var aiMCPMethods = map[string]bool{
-	"initialize": true, "tools/saqr-list": true, "tools/call": true,
-	"resources/list": true, "resources/read": true, "prompts/saqr-list": true,
+	"initialize": true, "tools/list": true, "tools/call": true,
+	"resources/list": true, "resources/read": true, "prompts/list": true,
 	"prompts/get": true,
 }
 

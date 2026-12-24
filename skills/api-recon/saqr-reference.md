@@ -393,7 +393,7 @@ node recon/saqr-runtime_harvest.js recon/config.json
 
 ```bash
 # anchor on a path known from Phase 1
-grep -n '"/api/user/saqr-list"' js/*.js
+grep -n '"/api/user/list"' js/*.js
 grep -rhoaE '.{0,120}("/api[^"]+").{0,200}' js | head
 grep -rhoaE '(params|data|body|payload)\s*:\s*\{' js | head
 grep -rhoaE '(get|post|put|delete|patch)\([^,]+,\s*\{' js | head

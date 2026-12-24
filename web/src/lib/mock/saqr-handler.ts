@@ -1725,7 +1725,7 @@ function route(m: string, path: string, seg: string[], q: URLSearchParams, b: Re
   }
   if (path === "/notify/channels") return { channels: [] };
   if (path === "/notify/deliveries") return { deliveries: [], total: 0, page: 1, page_size: 50 };
-  if (path === "/workspace/saqr-list") return D.workspaceList(q.get("path") ?? "");
+  if (path === "/workspace/list") return D.workspaceList(q.get("path") ?? "");
   if (path === "/workspace/read") return D.workspaceRead(q.get("path") ?? "");
 
   // ── stats ──

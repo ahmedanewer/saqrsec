@@ -21,7 +21,7 @@ Use this skill only against authorized targets exposing LLM chat interfaces, doc
    - `llm_chat` endpoints (`/v1/chat/completions`, `/v1/messages`, `/api/chat`, SSE token streams).
    - `rag_ingest` endpoints (document upload, URL crawlers, knowledge base sync, retrieval citations).
    - `agent_tools` metadata (function/tool definitions, tool call traces).
-   - `mcp_server` endpoints (`/mcp`, JSON-RPC `initialize`, `tools/saqr-list`, `tools/call`, `resources/saqr-list`).
+   - `mcp_server` endpoints (`/mcp`, JSON-RPC `initialize`, `tools/list`, `tools/call`, `resources/list`).
 2. Check whether authentication is enforced uniformly across chat, ingestion, and MCP endpoints.
 
 ### Phase 2: Indirect prompt injection & deterministic OOB proof
@@ -52,7 +52,7 @@ Use this skill only against authorized targets exposing LLM chat interfaces, doc
 
 - Probe exposed MCP endpoints (`/mcp`, SSE transports) for:
   - Missing authentication or weak session binding (`Mcp-Session-Id` reuse across users).
-  - Overly broad `tools/saqr-list` or `resources/saqr-list` exposure.
+  - Overly broad `tools/list` or `resources/list` exposure.
   - Classic injection inside MCP tool arguments: SQLi, path traversal (`resources/read` with `file://` or `../`), SSRF in URL arguments, and command injection in shell-backed tools.
 
 ## Reporting bar

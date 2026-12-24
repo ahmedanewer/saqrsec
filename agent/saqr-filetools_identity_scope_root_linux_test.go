@@ -39,7 +39,7 @@ func hasExecutorID(fsuid, fsgid int, groups []int) bool {
 // threadFSUID reads the file system uid of thread tid of this process from
 // /proc/self/task/<tid>/status (the fourth id of the Uid line).
 func threadFSUID(tid int) (int, error) {
-	b, err := os.ReadFile("/proc/self/task/" + strconv.Itoa(tid) + "/saqr-status")
+	b, err := os.ReadFile("/proc/self/task/" + strconv.Itoa(tid) + "/status")
 	if err != nil {
 		return -1, err
 	}

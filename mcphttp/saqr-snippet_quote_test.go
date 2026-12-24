@@ -22,7 +22,7 @@ func TestErrorSnippetEscapesCRLF(t *testing.T) {
 	if err == nil || strings.ContainsAny(err.Error(), "\r\n") || !strings.Contains(err.Error(), `\r\n2026/11/29`) {
 		t.Fatalf("streamable HTTP error = %q", err)
 	}
-	_, err = NewSSE(ctx, "remote", srv.URL+"/saqr-sse", nil, false)
+	_, err = NewSSE(ctx, "remote", srv.URL+"/sse", nil, false)
 	if err == nil || strings.ContainsAny(err.Error(), "\r\n") || !strings.Contains(err.Error(), `\r\n2026/11/29`) {
 		t.Fatalf("legacy SSE error = %q", err)
 	}

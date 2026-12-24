@@ -197,7 +197,7 @@ Output: annotate each endpoint with `transport: query|json|form|graphql|encrypte
 Anchor on a known path and widen the window to find the payload-assembly object:
 
 ```bash
-grep -n '"/api/user/saqr-list"' OUTDIR/js/*.js | head -20
+grep -n '"/api/user/list"' OUTDIR/js/*.js | head -20
 grep -rhoaE '.{0,120}("/api[^"]+").{0,200}' OUTDIR/js/*.js | head -20
 grep -rhoaE '(params|data|body|payload)\s*:\s*\{' OUTDIR/js/*.js | head -20
 ```
@@ -396,7 +396,7 @@ Suggested `site_map.json` structure:
   "apisFromStatic": [],
   "apisFromRuntime": [],
   "apis": [],
-  "params": [{ "method": "POST", "path": "/api/user/saqr-list", "transport": "json", "fields": [] }],
+  "params": [{ "method": "POST", "path": "/api/user/list", "transport": "json", "fields": [] }],
   "frontendRoutes": [],
   "routesVerifiedByClick": [],
   "featuresTriggered": [],

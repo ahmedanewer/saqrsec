@@ -97,7 +97,7 @@ func WorkerPolicy() Policy {
 // grantRefusedRoots may never be granted through an extra path grant. The worker
 // policy already denies them, and a grant is exactly how an operator could
 // accidentally reopen panel data, keys or the kernel trees.
-var grantRefusedRoots = []string{"/app", "/saqr-data", "/saqr-keys", "/root", "/proc", "/sys", "/dev"}
+var grantRefusedRoots = []string{"/app", "/data", "/keys", "/root", "/proc", "/sys", "/dev"}
 
 // ValidateGrantPath normalizes one extra path an operator approved for a task:
 // absolute, clean, not a filesystem root, and outside the refused roots. It is

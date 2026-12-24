@@ -511,7 +511,7 @@ func perceiveUnlockedChains(facts, findings, openIntents []*db.Node, creds []map
 		if containsAny(low, "admin", "staff", "moderator", "privileged", "session cookie", "csrf") {
 			addSurface("auth_admin", host, f.ID)
 		}
-		if containsWord(low, "rag", "llm", "mcp", "chatbot") || containsAny(low, "/v1/chat", "tools/saqr-list", "embeddings", "prompt injection", "system prompt", "chat completion", "language model", "ai assistant", "copilot") {
+		if containsWord(low, "rag", "llm", "mcp", "chatbot") || containsAny(low, "/v1/chat", "tools/list", "embeddings", "prompt injection", "system prompt", "chat completion", "language model", "ai assistant", "copilot") {
 			addSurface("ai_llm_mcp", host, f.ID)
 		}
 		if containsAny(low, "upload", "multipart/form-data", "avatar", "attachment") {

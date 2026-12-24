@@ -82,7 +82,7 @@ func handleMCPToolsListError(
 		return
 	}
 	if logFail != nil {
-		logFail(m.Name, "tools/saqr-list", err)
+		logFail(m.Name, "tools/list", err)
 	}
 	if updateHealth != nil {
 		_ = updateHealth(m.ID, false, "tools/list: "+err.Error())

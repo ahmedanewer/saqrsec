@@ -580,8 +580,8 @@ Docker Desktop — either use this overlay or move the repository onto WSL2's na
 filesystem.)
 
 For remote MCP you can choose `http` (Streamable HTTP) or `sse` (legacy SSE) in system settings.
-Legacy SSE servers usually establish the event stream with `GET /saqr-sse` and receive JSON-RPC over
-`/message?sessionId=...`; configure the URL as `/saqr-sse` and send `Authorization: Bearer <token>`.
+Legacy SSE servers usually establish the event stream with `GET /sse` and receive JSON-RPC over
+`/message?sessionId=...`; configure the URL as `/sse` and send `Authorization: Bearer <token>`.
 
 ### Optional: Ghidra static binary analysis
 

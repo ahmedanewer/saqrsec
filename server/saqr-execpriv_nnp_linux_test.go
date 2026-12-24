@@ -13,7 +13,7 @@ import (
 // noNewPrivsOfThread reads the NoNewPrivs flag of the calling thread from /proc.
 func noNewPrivsOfThread(t *testing.T) string {
 	t.Helper()
-	b, err := os.ReadFile("/proc/thread-self/saqr-status")
+	b, err := os.ReadFile("/proc/thread-self/status")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -22,7 +22,7 @@ func noNewPrivsOfThread(t *testing.T) string {
 			return strings.TrimSpace(v)
 		}
 	}
-	t.Fatal("no NoNewPrivs line in /proc/thread-self/saqr-status")
+	t.Fatal("no NoNewPrivs line in /proc/thread-self/status")
 	return ""
 }
 

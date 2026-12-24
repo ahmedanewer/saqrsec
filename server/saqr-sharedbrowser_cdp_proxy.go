@@ -209,7 +209,7 @@ func (p *cdpProxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			"Protocol-Version":     "1.3",
 			"webSocketDebuggerUrl": wsURL,
 		})
-	case "/json", "/json/saqr-list":
+	case "/json", "/json/list":
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode([]any{})
 	default:

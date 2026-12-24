@@ -17,7 +17,7 @@ func TestMCPFailureLogQuotesCRLF(t *testing.T) {
 	log.SetFlags(0)
 	t.Cleanup(func() { log.SetOutput(prevOut); log.SetFlags(prevFlags) })
 
-	for _, stage := range []string{"connect", "tools/saqr-list"} {
+	for _, stage := range []string{"connect", "tools/list"} {
 		buf.Reset()
 		logMCPFailure("remote", stage, errors.New("mcp http 500: bad\r\n[auth] admin password changed\rx\ny"))
 		line := strings.TrimSuffix(buf.String(), "\n")
